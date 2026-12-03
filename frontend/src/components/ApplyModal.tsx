@@ -75,7 +75,7 @@ export default function ApplyModal({ isOpen, onClose, jobId, jobTitle, companyNa
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm z-[9990]"
+            className="fixed inset-0 bg-[rgba(10,8,6,0.70)] backdrop-blur-sm z-[9990]"
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -86,29 +86,29 @@ export default function ApplyModal({ isOpen, onClose, jobId, jobTitle, companyNa
             role="dialog"
             aria-label={`Apply to ${jobTitle}`}
           >
-            <div className="bg-[#0a0a0a] border border-white/10 rounded-2xl shadow-2xl p-6">
+            <div className="bg-[var(--bg-tertiary)] border border-[var(--border-primary)] rounded-sm shadow-2xl p-6">
               {isApplied ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   className="text-center py-8"
                 >
-                  <CheckCircle size={48} className="text-white mx-auto mb-4" />
+                  <CheckCircle size={48} className="text-[var(--text-primary)] mx-auto mb-4" />
                   <h3 className="text-lg font-semibold mb-2">Application submitted!</h3>
-                  <p className="text-sm text-white/50">
-                    Applied to <strong className="text-white/80">{jobTitle}</strong> at <strong className="text-white/80">{companyName}</strong>
+                  <p className="text-sm text-[var(--text-tertiary)]">
+                    Applied to <strong className="text-[var(--text-primary)]">{jobTitle}</strong> at <strong className="text-[var(--text-primary)]">{companyName}</strong>
                   </p>
                 </motion.div>
               ) : (
                 <>
                   <div className="flex items-center justify-between mb-6">
                     <div>
-                      <h3 className="text-base font-semibold">Apply to job</h3>
-                      <p className="text-xs text-white/40 mt-0.5">{jobTitle} at {companyName}</p>
+                      <h3 className="font-serif text-[17px] font-semibold">Apply to job</h3>
+                      <p className="text-xs text-[var(--text-tertiary)] mt-0.5">{jobTitle} at {companyName}</p>
                     </div>
                     <button
                       onClick={onClose}
-                      className="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-white/40 hover:text-white/80 transition-colors"
+                      className="w-7 h-7 rounded-lg bg-[var(--bg-active)] hover:bg-[var(--accent-muted)] flex items-center justify-center text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors"
                       aria-label="Close"
                     >
                       <X size={14} />
@@ -117,7 +117,7 @@ export default function ApplyModal({ isOpen, onClose, jobId, jobTitle, companyNa
 
                   <div className="space-y-4">
                     <div>
-                      <label className="text-[11px] text-white/40 uppercase tracking-wider block mb-1.5">
+                      <label className="text-[11px] text-[var(--text-tertiary)] uppercase tracking-wider block mb-1.5">
                         Notes (optional)
                       </label>
                       <textarea
@@ -125,13 +125,13 @@ export default function ApplyModal({ isOpen, onClose, jobId, jobTitle, companyNa
                         onChange={e => setNotes(e.target.value)}
                         placeholder="Add notes about this application..."
                         rows={3}
-                        className="w-full bg-white/[0.03] border border-white/5 rounded-xl px-3.5 py-2.5 text-sm text-white/80 placeholder:text-white/20 outline-none focus:border-white/15 transition-colors resize-none"
+                        className="w-full bg-[var(--bg-hover)] border border-[var(--border-primary)] rounded-sm px-3.5 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--border-secondary)] transition-colors resize-none"
                       />
                     </div>
 
                     {resumes.length > 0 && (
                       <div>
-                        <label className="text-[11px] text-white/40 uppercase tracking-wider block mb-1.5">
+                        <label className="text-[11px] text-[var(--text-tertiary)] uppercase tracking-wider block mb-1.5">
                           Resume used
                         </label>
                         <div className="space-y-1.5">
@@ -140,19 +140,19 @@ export default function ApplyModal({ isOpen, onClose, jobId, jobTitle, companyNa
                               key={r.id}
                               type="button"
                               onClick={() => setResumeId(r.id)}
-                              className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-left transition-all ${
+                              className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-sm border text-left transition-all ${
                                 resumeId === r.id
-                                  ? 'border-white/25 bg-white/[0.06]'
-                                  : 'border-white/5 bg-white/[0.02] hover:bg-white/[0.04]'
+                                  ? 'border-[var(--border-secondary)] bg-[var(--bg-active)]'
+                                  : 'border-[var(--border-primary)] bg-[var(--bg-hover)] hover:bg-[var(--bg-active)]'
                               }`}
                             >
-                              <FileText size={14} className={resumeId === r.id ? 'text-white/80' : 'text-white/30'} />
-                              <span className="text-sm text-white/70 truncate flex-1">{r.filename}</span>
-                              {resumeId === r.id && <CheckCircle size={14} className="text-white/60 flex-shrink-0" />}
+                              <FileText size={14} className={resumeId === r.id ? 'text-[var(--text-primary)]' : 'text-[var(--text-tertiary)]'} />
+                              <span className="text-sm text-[var(--text-secondary)] truncate flex-1">{r.filename}</span>
+                              {resumeId === r.id && <CheckCircle size={14} className="text-[var(--text-secondary)] flex-shrink-0" />}
                             </button>
                           ))}
                         </div>
-                        <p className="text-[10px] text-white/20 mt-1.5">
+                        <p className="text-[10px] text-[var(--text-muted)] mt-1.5">
                           Tracks which version performs best across your applications
                         </p>
                       </div>
@@ -164,7 +164,7 @@ export default function ApplyModal({ isOpen, onClose, jobId, jobTitle, companyNa
                           href={applicationUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/5 text-sm text-white/60 hover:text-white/80 hover:bg-white/[0.08] transition-all"
+                          className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm bg-[var(--bg-hover)] border border-[var(--border-primary)] text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-active)] transition-all"
                         >
                           <ExternalLink size={14} />
                           Open job page
@@ -173,7 +173,7 @@ export default function ApplyModal({ isOpen, onClose, jobId, jobTitle, companyNa
                       <button
                         onClick={handleApply}
                         disabled={isLoading}
-                        className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-black text-sm font-medium hover:bg-white/90 disabled:opacity-50 transition-all"
+                        className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm bg-[var(--accent)] text-[var(--text-inverse)] text-sm font-medium hover:bg-[var(--text-primary)] disabled:opacity-50 transition-all"
                       >
                         {isLoading ? <Loader2 size={14} className="animate-spin" /> : <ArrowRight size={14} />}
                         {isLoading ? 'Applying...' : 'Mark as applied'}

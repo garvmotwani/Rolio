@@ -45,12 +45,12 @@ interface KanbanData {
 }
 
 const STAGE_CONFIG: Record<string, { label: string; icon: any; color: string; dotColor: string; bgColor: string }> = {
-  saved:     { label: 'Saved',       icon: Eye,          color: 'bg-white/[0.02]',   dotColor: 'bg-white/20',    bgColor: 'border-white/[0.04]' },
-  applied:   { label: 'Applied',     icon: Send,         color: 'bg-blue-500/[0.03]', dotColor: 'bg-blue-400',    bgColor: 'border-blue-500/10' },
-  screening: { label: 'Screening',   icon: Clock,        color: 'bg-amber-500/[0.03]',dotColor: 'bg-amber-400',   bgColor: 'border-amber-500/10' },
-  interview: { label: 'Interview',   icon: Briefcase,    color: 'bg-emerald-500/[0.03]',dotColor: 'bg-emerald-400', bgColor: 'border-emerald-500/10' },
-  offer:     { label: 'Offer',       icon: CheckCircle2, color: 'bg-green-500/[0.03]',dotColor: 'bg-green-400',   bgColor: 'border-green-500/10' },
-  rejected:  { label: 'Rejected',    icon: XCircle,      color: 'bg-red-500/[0.03]', dotColor: 'bg-red-400',     bgColor: 'border-red-500/10' },
+  saved:     { label: 'Saved',       icon: Eye,          color: 'bg-[var(--bg-hover)]',   dotColor: 'bg-[var(--bg-active)]',    bgColor: 'border-[var(--border-primary)]' },
+  applied:   { label: 'Applied',     icon: Send,         color: 'bg-[var(--bg-active)]/[0.03]', dotColor: 'bg-[var(--bg-active)]',    bgColor: 'border-[rgb(var(--border-secondary-rgb)/0.10)]' },
+  screening: { label: 'Screening',   icon: Clock,        color: 'bg-[var(--ember)]/[0.03]',dotColor: 'bg-[var(--ember)]',   bgColor: 'border-[rgb(var(--border-secondary-rgb)/0.10)]' },
+  interview: { label: 'Interview',   icon: Briefcase,    color: 'bg-[var(--accent)]/[0.03]',dotColor: 'bg-[var(--accent)]', bgColor: 'border-[rgb(var(--border-secondary-rgb)/0.10)]' },
+  offer:     { label: 'Offer',       icon: CheckCircle2, color: 'bg-[var(--accent)]/[0.03]',dotColor: 'bg-[var(--accent)]',   bgColor: 'border-[rgb(var(--border-secondary-rgb)/0.10)]' },
+  rejected:  { label: 'Rejected',    icon: XCircle,      color: 'bg-[var(--ember)]/[0.03]', dotColor: 'bg-[var(--ember)]',     bgColor: 'border-[rgb(var(--border-secondary-rgb)/0.10)]' },
 };
 
 /* ─── Sortable Card ─── */
@@ -68,19 +68,19 @@ function SortableCard({ card }: { card: KanbanCard }) {
 
   return (
     <div ref={setNodeRef} style={style} {...attributes}>
-      <div className={`bg-[#080808] border border-white/[0.04] hover:border-white/[0.08] rounded-xl p-3.5 group transition-all duration-200 relative ${isDragging ? 'shadow-2xl shadow-black/50 ring-1 ring-white/10' : ''}`}>
+      <div className={`bg-[#080808] border border-[var(--border-primary)] hover:border-[var(--border-secondary)] rounded-sm p-3.5 group transition-all duration-200 relative ${isDragging ? 'shadow-2xl shadow-black/50 ring-1 ring-[var(--border-secondary)]' : ''}`}>
         {/* Drag handle */}
         <div {...listeners} className="absolute top-3 right-8 p-1 rounded opacity-0 group-hover:opacity-100 cursor-grab active:cursor-grabbing transition-opacity">
-          <GripVertical size={12} className="text-white/20" />
+          <GripVertical size={12} className="text-[var(--text-muted)]" />
         </div>
 
         {/* Match score badge */}
         {card.match_score > 0 && (
           <div className="absolute top-2.5 right-10">
             <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-full ${
-              card.match_score >= 80 ? 'bg-white/10 text-white/70' :
-              card.match_score >= 60 ? 'bg-white/[0.06] text-white/45' :
-              'bg-white/[0.03] text-white/25'
+              card.match_score >= 80 ? 'bg-[var(--bg-active)] text-[var(--text-secondary)]' :
+              card.match_score >= 60 ? 'bg-[var(--bg-active)] text-[var(--text-tertiary)]' :
+              'bg-[var(--bg-hover)] text-[var(--text-muted)]'
             }`}>
               {Math.round(card.match_score)}%
             </span>
@@ -90,21 +90,21 @@ function SortableCard({ card }: { card: KanbanCard }) {
         {/* Card content */}
         <Link href={`/jobs/${card.job_id}`} className="block">
           <div className="flex items-start gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-white/[0.04] border border-white/[0.06] flex items-center justify-center flex-shrink-0 overflow-hidden">
+            <div className="w-8 h-8 rounded-lg bg-[var(--bg-hover)] border border-[var(--border-secondary)] flex items-center justify-center flex-shrink-0 overflow-hidden">
               {card.company_logo ? (
                 <img src={card.company_logo} alt="" className="w-full h-full object-cover" />
               ) : (
-                <span className="text-[10px] font-semibold text-white/30">{card.company_name?.[0]}</span>
+                <span className="text-[10px] font-semibold text-[var(--text-tertiary)]">{card.company_name?.[0]}</span>
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-[13px] font-medium text-white/80 truncate leading-tight">{card.job_title}</p>
-              <p className="text-[11px] text-white/30 mt-0.5 truncate">{card.company_name}</p>
+              <p className="text-[13px] font-medium text-[var(--text-primary)] truncate leading-tight">{card.job_title}</p>
+              <p className="text-[11px] text-[var(--text-tertiary)] mt-0.5 truncate">{card.company_name}</p>
             </div>
           </div>
         </Link>
 
-        <div className="mt-2.5 flex flex-wrap gap-2 text-[10px] text-white/20">
+        <div className="mt-2.5 flex flex-wrap gap-2 text-[10px] text-[var(--text-muted)]">
           {card.location && (
             <span className="flex items-center gap-0.5">
               <MapPin size={9} />{card.location.length > 18 ? card.location.slice(0, 18) + '...' : card.location}
@@ -118,10 +118,10 @@ function SortableCard({ card }: { card: KanbanCard }) {
         </div>
 
         {card.applied_at && (
-          <p className="text-[9px] text-white/12 mt-1.5">{new Date(card.applied_at).toLocaleDateString()}</p>
+          <p className="text-[9px] text-[var(--text-muted)] mt-1.5">{new Date(card.applied_at).toLocaleDateString()}</p>
         )}
         {card.interview_date && (
-          <div className="mt-1.5 flex items-center gap-1 text-[10px] text-emerald-400/60">
+          <div className="mt-1.5 flex items-center gap-1 text-[10px] text-[rgb(var(--accent-rgb)/0.60)]">
             <Calendar size={9} />{new Date(card.interview_date).toLocaleDateString()}
           </div>
         )}
@@ -133,18 +133,18 @@ function SortableCard({ card }: { card: KanbanCard }) {
 /* ─── Drag Overlay Card ─── */
 function OverlayCard({ card }: { card: KanbanCard }) {
   return (
-    <div className="bg-[#0a0a0a] border border-white/10 rounded-xl p-3.5 shadow-2xl shadow-black/60 ring-1 ring-white/10 w-[280px] rotate-2">
+    <div className="bg-[var(--bg-tertiary)] border border-[var(--border-primary)] rounded-sm p-3.5 shadow-2xl shadow-black/60 ring-1 ring-[var(--border-secondary)] w-[280px] rotate-2">
       <div className="flex items-start gap-2.5">
-        <div className="w-8 h-8 rounded-lg bg-white/[0.06] flex items-center justify-center flex-shrink-0 overflow-hidden">
+        <div className="w-8 h-8 rounded-lg bg-[var(--bg-active)] flex items-center justify-center flex-shrink-0 overflow-hidden">
           {card.company_logo ? (
             <img src={card.company_logo} alt="" className="w-full h-full object-cover" />
           ) : (
-            <span className="text-[10px] font-semibold text-white/40">{card.company_name?.[0]}</span>
+            <span className="text-[10px] font-semibold text-[var(--text-tertiary)]">{card.company_name?.[0]}</span>
           )}
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-[13px] font-medium text-white/90 truncate leading-tight">{card.job_title}</p>
-          <p className="text-[11px] text-white/40 mt-0.5 truncate">{card.company_name}</p>
+          <p className="text-[13px] font-medium text-[var(--text-primary)] truncate leading-tight">{card.job_title}</p>
+          <p className="text-[11px] text-[var(--text-tertiary)] mt-0.5 truncate">{card.company_name}</p>
         </div>
       </div>
     </div>
@@ -157,13 +157,13 @@ function DroppableColumn({ stage, cards }: { stage: string; cards: KanbanCard[] 
   const Icon = config.icon;
 
   return (
-    <div className={`flex flex-col min-w-[280px] max-w-[300px] w-full flex-shrink-0 rounded-xl border ${config.bgColor} ${config.color}`}>
+    <div className={`flex flex-col min-w-[280px] max-w-[300px] w-full flex-shrink-0 rounded-sm border ${config.bgColor} ${config.color}`}>
       {/* Column header */}
       <div className="flex items-center gap-2 px-4 pt-3.5 pb-2">
         <div className={`w-2 h-2 rounded-full ${config.dotColor}`} />
-        <Icon size={12} className="text-white/25" />
-        <span className="text-[11px] font-semibold text-white/50 uppercase tracking-wider">{config.label}</span>
-        <span className="text-[10px] text-white/15 ml-auto bg-white/[0.04] px-2 py-0.5 rounded-full font-mono">{cards.length}</span>
+        <Icon size={12} className="text-[var(--text-muted)]" />
+        <span className="text-[11px] font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">{config.label}</span>
+        <span className="text-[10px] text-[var(--text-muted)] ml-auto bg-[var(--bg-hover)] px-2 py-0.5 rounded-full font-mono">{cards.length}</span>
       </div>
 
       {/* Droppable area */}
@@ -173,7 +173,7 @@ function DroppableColumn({ stage, cards }: { stage: string; cards: KanbanCard[] 
             <SortableCard key={card.id} card={card} />
           ))}
           {cards.length === 0 && (
-            <div className="flex items-center justify-center h-20 text-[11px] text-white/10 border border-dashed border-white/[0.04] rounded-lg">
+            <div className="flex items-center justify-center h-20 text-[11px] text-[var(--text-muted)] border border-dashed border-[var(--border-primary)] rounded-lg">
               Drop here
             </div>
           )}
@@ -301,7 +301,7 @@ export default function KanbanPage() {
         <div className="space-y-6">
           <div className="skeleton h-10 w-60" />
           <div className="flex gap-4 overflow-hidden">
-            {[1, 2, 3, 4].map(i => <div key={i} className="skeleton h-80 w-72 rounded-xl" />)}
+            {[1, 2, 3, 4].map(i => <div key={i} className="skeleton h-80 w-72 rounded-sm" />)}
           </div>
         </div>
       </div>
@@ -318,12 +318,12 @@ export default function KanbanPage() {
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Application Pipeline</h1>
-            <p className="text-white/25 text-sm mt-1">
+            <h1 className="font-serif text-[30px] font-semibold tracking-tight">Application Pipeline</h1>
+            <p className="text-[var(--text-muted)] text-sm mt-1">
               Drag cards between columns to update status · {data.total} application{data.total !== 1 ? 's' : ''}
             </p>
           </div>
-          <Link href="/jobs" className="flex items-center gap-2 bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.06] rounded-lg px-4 py-2 text-xs font-medium text-white/60 hover:text-white/80 transition-all">
+          <Link href="/jobs" className="flex items-center gap-2 bg-[var(--bg-active)] hover:bg-[var(--accent-muted)] border border-[var(--border-secondary)] rounded-lg px-4 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all">
             <Plus size={14} /> Find jobs
           </Link>
         </div>

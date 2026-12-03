@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 
 export function SkeletonPulse({ className = '' }: { className?: string }) {
   return (
-    <div className={`relative overflow-hidden bg-white/[0.04] rounded-xl ${className}`}>
+    <div className={`relative overflow-hidden bg-[var(--bg-hover)] rounded-sm ${className}`}>
       <motion.div
         className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/[0.06] to-transparent"
         animate={{ translateX: ['100%', '-100%'] }}
@@ -16,9 +16,9 @@ export function SkeletonPulse({ className = '' }: { className?: string }) {
 
 export function JobCardSkeleton() {
   return (
-    <div className="bg-white/[0.03] border border-white/5 rounded-2xl p-5 space-y-4">
+    <div className="bg-[var(--bg-hover)] border border-[var(--border-primary)] rounded-sm p-5 space-y-4">
       <div className="flex items-start gap-3">
-        <SkeletonPulse className="w-10 h-10 rounded-xl shrink-0" />
+        <SkeletonPulse className="w-10 h-10 rounded-sm shrink-0" />
         <div className="flex-1 space-y-2">
           <SkeletonPulse className="h-4 w-3/4" />
           <SkeletonPulse className="h-3 w-1/2" />
@@ -44,7 +44,7 @@ export function DashboardSkeleton() {
       <SkeletonPulse className="h-8 w-64" />
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[1, 2, 3, 4].map(i => (
-          <div key={i} className="bg-white/[0.03] border border-white/5 rounded-2xl p-5 space-y-3">
+          <div key={i} className="bg-[var(--bg-hover)] border border-[var(--border-primary)] rounded-sm p-5 space-y-3">
             <SkeletonPulse className="h-4 w-20" />
             <SkeletonPulse className="h-8 w-16" />
             <SkeletonPulse className="h-3 w-24" />
@@ -66,14 +66,14 @@ export function ProfileSkeleton() {
     <div className="space-y-6">
       <SkeletonPulse className="h-8 w-48" />
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-1 bg-white/[0.03] border border-white/5 rounded-2xl p-6 space-y-4">
+        <div className="lg:col-span-1 bg-[var(--bg-hover)] border border-[var(--border-primary)] rounded-sm p-6 space-y-4">
           <SkeletonPulse className="h-20 w-20 rounded-full mx-auto" />
           <SkeletonPulse className="h-5 w-32 mx-auto" />
           <SkeletonPulse className="h-3 w-48 mx-auto" />
         </div>
         <div className="lg:col-span-2 space-y-4">
           {[1, 2, 3].map(i => (
-            <div key={i} className="bg-white/[0.03] border border-white/5 rounded-2xl p-6 space-y-3">
+            <div key={i} className="bg-[var(--bg-hover)] border border-[var(--border-primary)] rounded-sm p-6 space-y-3">
               <SkeletonPulse className="h-5 w-32" />
               <SkeletonPulse className="h-3 w-full" />
               <SkeletonPulse className="h-3 w-3/4" />

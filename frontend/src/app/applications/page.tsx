@@ -61,12 +61,12 @@ interface AppReminder {
 }
 
 const statusGroups = [
-  { key: 'applied', label: 'Applied', color: 'bg-white/10', dotColor: 'bg-white/40' },
-  { key: 'screening', label: 'Screening', color: 'bg-white/8', dotColor: 'bg-white/30' },
-  { key: 'interview', label: 'Interview', color: 'bg-white/15', dotColor: 'bg-white/60' },
-  { key: 'offer', label: 'Offer', color: 'bg-white/20', dotColor: 'bg-white/80' },
-  { key: 'rejected', label: 'Rejected', color: 'bg-white/5', dotColor: 'bg-white/15' },
-  { key: 'withdrawn', label: 'Withdrawn', color: 'bg-white/3', dotColor: 'bg-white/10' },
+  { key: 'applied', label: 'Applied', color: 'bg-[var(--bg-active)]', dotColor: 'bg-[var(--bg-active)]' },
+  { key: 'screening', label: 'Screening', color: 'bg-[var(--bg-active)]', dotColor: 'bg-[var(--bg-active)]' },
+  { key: 'interview', label: 'Interview', color: 'bg-[var(--bg-active)]', dotColor: 'bg-[var(--bg-active)]' },
+  { key: 'offer', label: 'Offer', color: 'bg-[var(--bg-active)]', dotColor: 'bg-[var(--bg-active)]' },
+  { key: 'rejected', label: 'Rejected', color: 'bg-[rgb(var(--accent-rgb)/0.05)]', dotColor: 'bg-[var(--bg-active)]' },
+  { key: 'withdrawn', label: 'Withdrawn', color: 'bg-[rgb(var(--accent-rgb)/0.03)]', dotColor: 'bg-[var(--bg-active)]' },
 ];
 
 const statusOptions = ['applied', 'screening', 'interview', 'offer', 'rejected', 'withdrawn'];
@@ -250,18 +250,18 @@ export default function ApplicationsPage() {
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
             <div className="flex items-center justify-between">
               <div>
-                <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Applications</h1>
-                <p className="text-white/30 text-sm mt-1">
+                <h1 className="text-2xl md:font-serif text-[32px] font-semibold tracking-tight">Applications</h1>
+                <p className="text-[var(--text-tertiary)] text-sm mt-1">
                   {applications.length} total application{applications.length !== 1 ? 's' : ''}
                 </p>
               </div>
             <div className="flex items-center gap-3">
               {/* View toggle */}
-              <div className="flex items-center bg-white/[0.04] border border-white/[0.06] rounded-lg p-0.5">
+              <div className="flex items-center bg-[var(--bg-hover)] border border-[var(--border-secondary)] rounded-lg p-0.5">
                 <button
                   onClick={() => setViewMode('kanban')}
                   className={`p-1.5 rounded-md transition-all ${
-                    viewMode === 'kanban' ? 'bg-white/10 text-white/70' : 'text-white/20 hover:text-white/40'
+                    viewMode === 'kanban' ? 'bg-[var(--bg-active)] text-[var(--text-secondary)]' : 'text-[var(--text-muted)] hover:text-[var(--text-tertiary)]'
                   }`}
                   title="Kanban view"
                 >
@@ -270,7 +270,7 @@ export default function ApplicationsPage() {
                 <button
                   onClick={() => setViewMode('list')}
                   className={`p-1.5 rounded-md transition-all ${
-                    viewMode === 'list' ? 'bg-white/10 text-white/70' : 'text-white/20 hover:text-white/40'
+                    viewMode === 'list' ? 'bg-[var(--bg-active)] text-[var(--text-secondary)]' : 'text-[var(--text-muted)] hover:text-[var(--text-tertiary)]'
                   }`}
                   title="List view"
                 >
@@ -292,14 +292,14 @@ export default function ApplicationsPage() {
                   }
                 }}
                 disabled={exporting}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-white/[0.04] border border-white/[0.06] rounded-full text-xs text-white/40 hover:text-white/60 hover:bg-white/[0.06] transition-all disabled:opacity-50"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bg-hover)] border border-[var(--border-secondary)] rounded-full text-xs text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] hover:bg-[var(--bg-active)] transition-all disabled:opacity-50"
               >
                 <Download size={12} className={exporting ? 'animate-bounce' : ''} />
                 {exporting ? 'Exporting...' : 'Export CSV'}
               </button>
               <Link
                 href="/settings"
-                className="flex items-center gap-1.5 text-xs text-white/30 hover:text-white/50 transition-colors"
+                className="flex items-center gap-1.5 text-xs text-[var(--text-tertiary)] hover:text-[var(--text-tertiary)] transition-colors"
               >
                 <Mail size={14} />
                 Gmail sync
@@ -314,7 +314,7 @@ export default function ApplicationsPage() {
           <button
             onClick={() => setFilter('all')}
             className={`px-3.5 py-1.5 rounded-full text-xs transition-all duration-300 ${
-              filter === 'all' ? 'bg-white text-black font-medium' : 'bg-white/[0.04] text-white/35 hover:text-white/55 hover:bg-white/[0.06]'
+              filter === 'all' ? 'bg-[var(--accent)] text-[var(--text-inverse)] font-medium' : 'bg-[var(--bg-hover)] text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] hover:bg-[var(--bg-active)]'
             }`}
           >
             All ({applications.length})
@@ -327,7 +327,7 @@ export default function ApplicationsPage() {
                 key={sg.key}
                 onClick={() => setFilter(sg.key)}
                 className={`px-3.5 py-1.5 rounded-full text-xs capitalize transition-all duration-300 ${
-                  filter === sg.key ? 'bg-white text-black font-medium' : 'bg-white/[0.04] text-white/35 hover:text-white/55 hover:bg-white/[0.06]'
+                  filter === sg.key ? 'bg-[var(--accent)] text-[var(--text-inverse)] font-medium' : 'bg-[var(--bg-hover)] text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] hover:bg-[var(--bg-active)]'
                 }`}
               >
                 {sg.label} ({count})
@@ -348,14 +348,14 @@ export default function ApplicationsPage() {
 
         {!hasApps ? (
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center py-24">
-            <div className="w-16 h-16 rounded-2xl bg-white/[0.03] border border-white/[0.05] flex items-center justify-center mx-auto mb-5">
-              <FileText size={28} className="text-white/10" />
+            <div className="w-16 h-16 rounded-sm bg-[var(--bg-hover)] border border-[var(--border-primary)] flex items-center justify-center mx-auto mb-5">
+              <FileText size={28} className="text-[var(--text-muted)]" />
             </div>
             <h3 className="text-lg font-semibold mb-2">No applications yet</h3>
-            <p className="text-white/25 text-sm max-w-sm mx-auto leading-relaxed mb-6">
+            <p className="text-[var(--text-muted)] text-sm max-w-sm mx-auto leading-relaxed mb-6">
               Browse matched jobs and start applying to track your progress here.
             </p>
-            <Link href="/jobs" className="btn-premium inline-flex items-center gap-2 bg-white text-black px-6 py-2.5 rounded-full text-sm font-medium">
+            <Link href="/jobs" className="btn-premium inline-flex items-center gap-2 bg-[var(--accent)] text-[var(--text-inverse)] px-6 py-2.5 rounded-full text-sm font-medium">
               Browse jobs <ArrowRight size={14} />
             </Link>
           </motion.div>
@@ -378,19 +378,19 @@ export default function ApplicationsPage() {
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ delay: i * 0.03 }}
                   >
-                    <div className="bg-[#050505] border border-white/[0.04] hover:border-white/[0.08] rounded-xl overflow-hidden transition-all duration-300">
+                    <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] hover:border-[var(--border-secondary)] rounded-sm overflow-hidden transition-all duration-300">
                       {/* Main row */}
                       <div className="p-4">
                         <div className="flex items-center gap-3">
                           <CompanyLogo src={app.company_logo} name={app.company_name || ''} size="md" />
                           <div className="flex-1 min-w-0">
-                            <Link href={`/jobs/${app.job_id}`} className="font-medium text-sm hover:text-white/80 transition-colors">
+                            <Link href={`/jobs/${app.job_id}`} className="font-medium text-sm hover:text-[var(--text-primary)] transition-colors">
                               {app.job_title}
                             </Link>
                             <div className="flex items-center gap-2 mt-0.5">
-                              <p className="text-xs text-white/30">{app.company_name}</p>
+                              <p className="text-xs text-[var(--text-tertiary)]">{app.company_name}</p>
                               {app.job_location && (
-                                <span className="text-[10px] text-white/15">· {app.job_location}</span>
+                                <span className="text-[10px] text-[var(--text-muted)]">· {app.job_location}</span>
                               )}
                             </div>
                           </div>
@@ -402,14 +402,14 @@ export default function ApplicationsPage() {
                                 <select
                                   value={editStatus}
                                   onChange={(e) => setEditStatus(e.target.value)}
-                                  className="text-[11px] py-1 px-2 bg-white/[0.04] border border-white/[0.06] rounded-lg"
+                                  className="text-[11px] py-1 px-2 bg-[var(--bg-hover)] border border-[var(--border-secondary)] rounded-lg"
                                 >
                                   {statusOptions.map((s) => <option key={s} value={s}>{s}</option>)}
                                 </select>
-                                <button onClick={() => handleStatusChange(app.id, editStatus)} className="text-green-400 hover:text-green-300 p-1">
+                                <button onClick={() => handleStatusChange(app.id, editStatus)} className="text-[var(--accent)] hover:text-[var(--accent)] p-1">
                                   <Check size={14} />
                                 </button>
-                                <button onClick={() => setEditingId(null)} className="text-white/30 hover:text-white/60 p-1">
+                                <button onClick={() => setEditingId(null)} className="text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] p-1">
                                   <X size={14} />
                                 </button>
                               </div>
@@ -417,7 +417,7 @@ export default function ApplicationsPage() {
                               <>
                                 <AnimatedStatusPill status={app.status} />
                                 {app.match_score > 0 && (
-                                  <span className="text-[10px] font-mono text-white/20">{Math.round(app.match_score)}%</span>
+                                  <span className="text-[10px] font-mono text-[var(--text-muted)]">{Math.round(app.match_score)}%</span>
                                 )}
                               </>
                             )}
@@ -425,33 +425,33 @@ export default function ApplicationsPage() {
                         </div>
 
                         {/* Action buttons row */}
-                        <div className="flex items-center gap-1 mt-3 pt-2 border-t border-white/[0.03]">
-                          <span className="text-[10px] text-white/15 mr-auto">
+                        <div className="flex items-center gap-1 mt-3 pt-2 border-t border-[var(--border-primary)]">
+                          <span className="text-[10px] text-[var(--text-muted)] mr-auto">
                             Applied {new Date(app.applied_at).toLocaleDateString()}
                           </span>
                           <button
                             onClick={() => toggleExpand(app.id)}
-                            className="flex items-center gap-1 text-[11px] text-white/25 hover:text-white/50 transition-colors px-2 py-1 rounded-lg hover:bg-white/[0.03]"
+                            className="flex items-center gap-1 text-[11px] text-[var(--text-muted)] hover:text-[var(--text-tertiary)] transition-colors px-2 py-1 rounded-lg hover:bg-[var(--bg-hover)]"
                           >
                             {isExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
-                            Timeline {appEvents.length > 0 && <span className="text-[9px] text-white/15">({appEvents.length})</span>}
+                            Timeline {appEvents.length > 0 && <span className="text-[9px] text-[var(--text-muted)]">({appEvents.length})</span>}
                           </button>
                           <button
                             onClick={() => { setEditingId(app.id); setEditStatus(app.status); }}
-                            className="p-1.5 text-white/15 hover:text-white/40 transition-colors rounded-lg hover:bg-white/[0.03]"
+                            className="p-1.5 text-[var(--text-muted)] hover:text-[var(--text-tertiary)] transition-colors rounded-lg hover:bg-[var(--bg-hover)]"
                           >
                             <Edit3 size={12} />
                           </button>
                           <button
                             onClick={() => setAddNoteId(app.id)}
-                            className="p-1.5 text-white/15 hover:text-white/40 transition-colors rounded-lg hover:bg-white/[0.03]"
+                            className="p-1.5 text-[var(--text-muted)] hover:text-[var(--text-tertiary)] transition-colors rounded-lg hover:bg-[var(--bg-hover)]"
                             title="Add note"
                           >
                             <MessageSquare size={12} />
                           </button>
                           <button
                             onClick={() => setAddReminderId(app.id)}
-                            className="p-1.5 text-white/15 hover:text-white/40 transition-colors rounded-lg hover:bg-white/[0.03]"
+                            className="p-1.5 text-[var(--text-muted)] hover:text-[var(--text-tertiary)] transition-colors rounded-lg hover:bg-[var(--bg-hover)]"
                             title="Set reminder"
                           >
                             <Bell size={12} />
@@ -461,14 +461,14 @@ export default function ApplicationsPage() {
                               href={app.external_url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="p-1.5 text-white/15 hover:text-white/40 transition-colors rounded-lg hover:bg-white/[0.03]"
+                              className="p-1.5 text-[var(--text-muted)] hover:text-[var(--text-tertiary)] transition-colors rounded-lg hover:bg-[var(--bg-hover)]"
                             >
                               <ExternalLink size={12} />
                             </a>
                           )}
                           <button
                             onClick={() => handleDelete(app.id)}
-                            className="p-1.5 text-white/15 hover:text-red-400 transition-colors rounded-lg hover:bg-white/[0.03]"
+                            className="p-1.5 text-[var(--text-muted)] hover:text-[var(--ember)] transition-colors rounded-lg hover:bg-[var(--bg-hover)]"
                           >
                             <Trash2 size={12} />
                           </button>
@@ -485,7 +485,7 @@ export default function ApplicationsPage() {
                             transition={{ duration: 0.3 }}
                             className="overflow-hidden"
                           >
-                            <div className="px-4 pb-4 border-t border-white/[0.03]">
+                            <div className="px-4 pb-4 border-t border-[var(--border-primary)]">
                               {/* Add Note Input */}
                               {addNoteId === app.id && (
                                 <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="pt-3 pb-2">
@@ -495,18 +495,18 @@ export default function ApplicationsPage() {
                                       value={noteText}
                                       onChange={(e) => setNoteText(e.target.value)}
                                       placeholder="Add a note..."
-                                      className="flex-1 text-xs py-2 px-3 bg-white/[0.03] border border-white/[0.06] rounded-lg placeholder:text-white/15"
+                                      className="flex-1 text-xs py-2 px-3 bg-[var(--bg-hover)] border border-[var(--border-secondary)] rounded-lg placeholder:text-[var(--text-muted)]"
                                       onKeyDown={(e) => e.key === 'Enter' && handleAddNote(app.id)}
                                     />
                                     <button
                                       onClick={() => handleAddNote(app.id)}
-                                      className="px-3 py-2 bg-white/[0.06] hover:bg-white/[0.1] rounded-lg text-xs transition-colors"
+                                      className="px-3 py-2 bg-[var(--bg-active)] hover:bg-[var(--accent-muted)] rounded-lg text-xs transition-colors"
                                     >
                                       <Send size={12} />
                                     </button>
                                     <button
                                       onClick={() => { setAddNoteId(null); setNoteText(''); }}
-                                      className="px-2 py-2 text-white/20 hover:text-white/40 transition-colors"
+                                      className="px-2 py-2 text-[var(--text-muted)] hover:text-[var(--text-tertiary)] transition-colors"
                                     >
                                       <X size={12} />
                                     </button>
@@ -522,17 +522,17 @@ export default function ApplicationsPage() {
                                       type="datetime-local"
                                       value={reminderDate}
                                       onChange={(e) => setReminderDate(e.target.value)}
-                                      className="flex-1 text-xs py-2 px-3 bg-white/[0.03] border border-white/[0.06] rounded-lg"
+                                      className="flex-1 text-xs py-2 px-3 bg-[var(--bg-hover)] border border-[var(--border-secondary)] rounded-lg"
                                     />
                                     <button
                                       onClick={() => handleAddReminder(app.id)}
-                                      className="px-3 py-2 bg-white/[0.06] hover:bg-white/[0.1] rounded-lg text-xs transition-colors flex items-center gap-1"
+                                      className="px-3 py-2 bg-[var(--bg-active)] hover:bg-[var(--accent-muted)] rounded-lg text-xs transition-colors flex items-center gap-1"
                                     >
                                       <Bell size={12} /> Set
                                     </button>
                                     <button
                                       onClick={() => { setAddReminderId(null); setReminderDate(''); }}
-                                      className="px-2 py-2 text-white/20 hover:text-white/40 transition-colors"
+                                      className="px-2 py-2 text-[var(--text-muted)] hover:text-[var(--text-tertiary)] transition-colors"
                                     >
                                       <X size={12} />
                                     </button>
@@ -543,15 +543,15 @@ export default function ApplicationsPage() {
                               {/* Reminders */}
                               {appReminders.filter(r => !r.is_completed).length > 0 && (
                                 <div className="pt-3">
-                                  <p className="text-[10px] uppercase tracking-wider text-white/20 mb-2 flex items-center gap-1">
+                                  <p className="text-[10px] uppercase tracking-wider text-[var(--text-muted)] mb-2 flex items-center gap-1">
                                     <Bell size={10} /> Reminders
                                   </p>
                                   {appReminders.filter(r => !r.is_completed).map(reminder => (
-                                    <div key={reminder.id} className="flex items-center gap-2 py-1.5 text-xs text-white/35">
-                                      <Clock size={10} className="text-white/20" />
+                                    <div key={reminder.id} className="flex items-center gap-2 py-1.5 text-xs text-[var(--text-tertiary)]">
+                                      <Clock size={10} className="text-[var(--text-muted)]" />
                                       <span>{reminder.title}</span>
-                                      <span className="text-white/15">·</span>
-                                      <span className="text-white/20">
+                                      <span className="text-[var(--text-muted)]">·</span>
+                                      <span className="text-[var(--text-muted)]">
                                         {new Date(reminder.remind_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                                       </span>
                                     </div>
@@ -561,15 +561,15 @@ export default function ApplicationsPage() {
 
                               {/* Timeline */}
                               <div className="pt-3">
-                                <p className="text-[10px] uppercase tracking-wider text-white/20 mb-3 flex items-center gap-1">
+                                <p className="text-[10px] uppercase tracking-wider text-[var(--text-muted)] mb-3 flex items-center gap-1">
                                   <Clock size={10} /> Timeline
                                 </p>
                                 {appEvents.length === 0 ? (
-                                  <p className="text-[11px] text-white/15 py-2">No events yet</p>
+                                  <p className="text-[11px] text-[var(--text-muted)] py-2">No events yet</p>
                                 ) : (
                                   <div className="space-y-0 relative ml-1">
                                     {/* Vertical line */}
-                                    <div className="absolute left-[5px] top-2 bottom-2 w-px bg-white/[0.04]" />
+                                    <div className="absolute left-[5px] top-2 bottom-2 w-px bg-[var(--bg-hover)]" />
 
                                     {appEvents.map((event, ei) => {
                                       const Icon = eventTypeIcons[event.event_type] || Clock;
@@ -583,30 +583,30 @@ export default function ApplicationsPage() {
                                           className="flex items-start gap-2.5 py-2 relative"
                                         >
                                           <div className={`w-[11px] h-[11px] rounded-full border flex-shrink-0 mt-0.5 z-10 flex items-center justify-center ${
-                                            isEmail ? 'bg-blue-400/20 border-blue-400/30' :
-                                            event.event_type === 'status_change' ? 'bg-white/[0.08] border-white/[0.15]' :
-                                            event.event_type === 'note_added' ? 'bg-white/[0.06] border-white/[0.1]' :
-                                            'bg-white/[0.04] border-white/[0.08]'
+                                            isEmail ? 'bg-[rgb(var(--bg-active-rgb)/0.20)] border-[rgb(var(--border-secondary-rgb)/0.30)]' :
+                                            event.event_type === 'status_change' ? 'bg-[var(--bg-active)] border-[var(--border-secondary)]' :
+                                            event.event_type === 'note_added' ? 'bg-[var(--bg-active)] border-[var(--border-secondary)]' :
+                                            'bg-[var(--bg-hover)] border-[var(--border-secondary)]'
                                           }`}>
-                                            <Icon size={6} className={isEmail ? 'text-blue-400/60' : 'text-white/30'} />
+                                            <Icon size={6} className={isEmail ? 'text-[rgb(var(--text-secondary-rgb)/0.60)]' : 'text-[var(--text-tertiary)]'} />
                                           </div>
                                           <div className="flex-1 min-w-0">
-                                            <p className="text-[11px] text-white/50 leading-tight">{event.title}</p>
+                                            <p className="text-[11px] text-[var(--text-tertiary)] leading-tight">{event.title}</p>
                                             {event.description && (
-                                              <p className="text-[10px] text-white/20 mt-0.5 leading-relaxed truncate">{event.description}</p>
+                                              <p className="text-[10px] text-[var(--text-muted)] mt-0.5 leading-relaxed truncate">{event.description}</p>
                                             )}
                                             {event.old_value && event.new_value && (
-                                              <p className="text-[10px] text-white/15 mt-0.5">
+                                              <p className="text-[10px] text-[var(--text-muted)] mt-0.5">
                                                 {event.old_value} → {event.new_value}
                                               </p>
                                             )}
                                             {event.email && (
-                                              <div className="mt-1 text-[10px] text-white/15 bg-white/[0.02] rounded px-2 py-1">
-                                                <span className="text-blue-400/40">📧</span> {event.email.sender} — {event.email.subject?.slice(0, 60)}
+                                              <div className="mt-1 text-[10px] text-[var(--text-muted)] bg-[var(--bg-hover)] rounded px-2 py-1">
+                                                <span className="text-[rgb(var(--text-secondary-rgb)/0.40)]">📧</span> {event.email.sender} — {event.email.subject?.slice(0, 60)}
                                               </div>
                                             )}
                                           </div>
-                                          <span className="text-[9px] text-white/10 flex-shrink-0 mt-0.5">
+                                          <span className="text-[9px] text-[var(--text-muted)] flex-shrink-0 mt-0.5">
                                             {formatTimeAgo(event.created_at)}
                                           </span>
                                         </motion.div>

@@ -42,7 +42,7 @@ export default function AnimatedScoreRing({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="rgba(255,255,255,0.06)"
+          stroke="rgba(222,201,167,0.08)"
           strokeWidth={strokeWidth}
         />
         {/* Animated fill */}
@@ -51,20 +51,20 @@ export default function AnimatedScoreRing({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke={isHigh ? 'rgba(255,255,255,0.85)' : isMed ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.25)'}
+          stroke={isHigh ? 'rgba(222,201,167,0.08)' : isMed ? 'rgba(222,201,167,0.08)' : 'rgba(222,201,167,0.08)'}
           strokeWidth={strokeWidth}
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={animate ? offset : circumference}
           style={{
             transition: 'stroke-dashoffset 1.2s cubic-bezier(0.16, 1, 0.3, 1)',
-            filter: isHigh ? 'drop-shadow(0 0 4px rgba(255,255,255,0.2))' : undefined,
+            filter: isHigh ? 'drop-shadow(0 0 4px rgba(222,201,167,0.08))' : undefined,
           }}
         />
       </svg>
       <span
         className={`absolute text-[11px] font-semibold ${
-          isHigh ? 'text-white' : isMed ? 'text-white/60' : 'text-white/35'
+          isHigh ? 'text-[var(--text-primary)]' : isMed ? 'text-[var(--text-secondary)]' : 'text-[var(--text-tertiary)]'
         }`}
       >
         {score}

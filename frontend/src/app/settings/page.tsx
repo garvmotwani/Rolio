@@ -130,8 +130,8 @@ function SettingsPage() {
       <div className="max-w-4xl mx-auto px-6 py-10">
         <div className="space-y-6">
           <div className="skeleton h-10 w-48" />
-          <div className="skeleton h-48 rounded-xl" />
-          <div className="skeleton h-32 rounded-xl" />
+          <div className="skeleton h-48 rounded-sm" />
+          <div className="skeleton h-32 rounded-sm" />
         </div>
       </div>
     );
@@ -145,28 +145,28 @@ function SettingsPage() {
         {/* Header */}
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-10">
           <div className="flex items-center gap-3 mb-2">
-            <Settings2 size={24} className="text-white/40" />
-            <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Settings</h1>
+            <Settings2 size={24} className="text-[var(--text-tertiary)]" />
+            <h1 className="text-2xl md:font-serif text-[32px] font-semibold tracking-tight">Settings</h1>
           </div>
-          <p className="text-white/30 text-sm">Manage your account and integrations</p>
+          <p className="text-[var(--text-tertiary)] text-sm">Manage your account and integrations</p>
         </motion.div>
 
         {/* Gmail Integration Card */}
         <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
           <TiltCard>
-            <div className="bg-[#050505] border border-white/[0.04] rounded-2xl overflow-hidden">
+            <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm overflow-hidden">
               {/* Card header */}
-              <div className="px-6 py-5 border-b border-white/[0.04]">
+              <div className="px-6 py-5 border-b border-[var(--border-primary)]">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                      gmailStatus?.connected ? 'bg-white/[0.08]' : 'bg-white/[0.03]'
+                    <div className={`w-10 h-10 rounded-sm flex items-center justify-center ${
+                      gmailStatus?.connected ? 'bg-[var(--bg-active)]' : 'bg-[var(--bg-hover)]'
                     }`}>
-                      <Mail size={20} className={gmailStatus?.connected ? 'text-white/70' : 'text-white/25'} />
+                      <Mail size={20} className={gmailStatus?.connected ? 'text-[var(--text-secondary)]' : 'text-[var(--text-muted)]'} />
                     </div>
                     <div>
-                      <h2 className="text-base font-semibold">Gmail Auto-Sync</h2>
-                      <p className="text-xs text-white/30 mt-0.5">
+                      <h2 className="font-serif text-[17px] font-semibold">Gmail Auto-Sync</h2>
+                      <p className="text-xs text-[var(--text-tertiary)] mt-0.5">
                         {gmailStatus?.connected
                           ? `Connected to ${gmailStatus.gmail_address}`
                           : 'Connect Gmail to auto-track applications'
@@ -176,7 +176,7 @@ function SettingsPage() {
                   </div>
                   {gmailStatus?.connected ? (
                     <div className="flex items-center gap-2">
-                      <span className="flex items-center gap-1.5 text-xs text-green-400/80 bg-green-400/10 px-2.5 py-1 rounded-full">
+                      <span className="flex items-center gap-1.5 text-xs text-[rgb(var(--accent-rgb)/0.80)] bg-[rgb(var(--accent-rgb)/0.10)] px-2.5 py-1 rounded-full">
                         <CheckCircle2 size={12} />
                         Connected
                       </span>
@@ -185,7 +185,7 @@ function SettingsPage() {
                     <button
                       onClick={handleConnect}
                       disabled={connecting}
-                      className="btn-premium bg-white text-black px-4 py-2 rounded-full text-xs font-medium flex items-center gap-2 disabled:opacity-50"
+                      className="btn-premium bg-[var(--accent)] text-[var(--text-inverse)] px-4 py-2 rounded-full text-xs font-medium flex items-center gap-2 disabled:opacity-50"
                     >
                       {connecting ? <Loader2 size={14} className="animate-spin" /> : <Link2 size={14} />}
                       {connecting ? 'Connecting...' : 'Connect Gmail'}
@@ -196,11 +196,11 @@ function SettingsPage() {
 
               {/* Connection error banner */}
               {gmailError && (
-                <div className="mx-6 mt-4 flex items-center justify-between gap-3 bg-red-500/[0.08] border border-red-500/20 rounded-xl px-4 py-3">
-                  <p className="text-xs text-red-300/90">{gmailError}</p>
+                <div className="mx-6 mt-4 flex items-center justify-between gap-3 bg-[var(--ember)]/[0.08] border border-[rgb(var(--border-secondary-rgb)/0.20)] rounded-sm px-4 py-3">
+                  <p className="text-xs text-[rgb(var(--ember-rgb)/0.90)]">{gmailError}</p>
                   <button
                     onClick={() => setGmailError(null)}
-                    className="text-red-300/50 hover:text-red-300 text-xs flex-shrink-0"
+                    className="text-[rgb(var(--ember-rgb)/0.50)] hover:text-[var(--ember)] text-xs flex-shrink-0"
                     aria-label="Dismiss"
                   >
                     Dismiss
@@ -213,22 +213,22 @@ function SettingsPage() {
                 <div className="px-6 py-5">
                   {/* Stats */}
                   <div className="grid grid-cols-3 gap-3 mb-5">
-                    <div className="bg-white/[0.02] border border-white/[0.04] rounded-xl p-3 text-center">
+                    <div className="bg-[var(--bg-hover)] border border-[var(--border-primary)] rounded-sm p-3 text-center">
                       <p className="text-xl font-bold">{gmailStatus.total_emails}</p>
-                      <p className="text-[10px] text-white/30 uppercase tracking-wider mt-1">Emails synced</p>
+                      <p className="text-[10px] text-[var(--text-tertiary)] uppercase tracking-wider mt-1">Emails synced</p>
                     </div>
-                    <div className="bg-white/[0.02] border border-white/[0.04] rounded-xl p-3 text-center">
-                      <p className="text-xl font-bold text-green-400/80">{gmailStatus.matched_emails}</p>
-                      <p className="text-[10px] text-white/30 uppercase tracking-wider mt-1">Matched</p>
+                    <div className="bg-[var(--bg-hover)] border border-[var(--border-primary)] rounded-sm p-3 text-center">
+                      <p className="text-xl font-bold text-[rgb(var(--accent-rgb)/0.80)]">{gmailStatus.matched_emails}</p>
+                      <p className="text-[10px] text-[var(--text-tertiary)] uppercase tracking-wider mt-1">Matched</p>
                     </div>
-                    <div className="bg-white/[0.02] border border-white/[0.04] rounded-xl p-3 text-center">
+                    <div className="bg-[var(--bg-hover)] border border-[var(--border-primary)] rounded-sm p-3 text-center">
                       <p className="text-xl font-bold">
                         {gmailStatus.last_sync
                           ? new Date(gmailStatus.last_sync).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
                           : '—'
                         }
                       </p>
-                      <p className="text-[10px] text-white/30 uppercase tracking-wider mt-1">Last sync</p>
+                      <p className="text-[10px] text-[var(--text-tertiary)] uppercase tracking-wider mt-1">Last sync</p>
                     </div>
                   </div>
 
@@ -237,7 +237,7 @@ function SettingsPage() {
                     <button
                       onClick={handleSync}
                       disabled={syncing}
-                      className="flex-1 bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.08] rounded-xl py-3 text-sm font-medium flex items-center justify-center gap-2 transition-all disabled:opacity-50"
+                      className="flex-1 bg-[var(--bg-active)] hover:bg-[var(--accent-muted)] border border-[var(--border-secondary)] rounded-sm py-3 text-sm font-medium flex items-center justify-center gap-2 transition-all disabled:opacity-50"
                     >
                       {syncing ? (
                         <>
@@ -253,7 +253,7 @@ function SettingsPage() {
                     </button>
                     <button
                       onClick={handleDisconnect}
-                      className="px-4 py-3 rounded-xl border border-white/[0.04] text-white/25 hover:text-red-400/80 hover:border-red-400/20 transition-all"
+                      className="px-4 py-3 rounded-sm border border-[var(--border-primary)] text-[var(--text-muted)] hover:text-[rgb(var(--ember-rgb)/0.80)] hover:border-[rgb(var(--border-secondary-rgb)/0.20)] transition-all"
                       title="Disconnect Gmail"
                     >
                       <Unplug size={16} />
@@ -269,23 +269,23 @@ function SettingsPage() {
                         exit={{ opacity: 0, height: 0 }}
                         className="mt-4 overflow-hidden"
                       >
-                        <div className="bg-white/[0.02] border border-white/[0.06] rounded-xl p-4">
+                        <div className="bg-[var(--bg-hover)] border border-[var(--border-secondary)] rounded-sm p-4">
                           <div className="flex items-center gap-2 mb-2">
-                            <CheckCircle2 size={14} className="text-green-400/80" />
-                            <span className="text-xs font-medium text-green-400/80">Sync complete</span>
+                            <CheckCircle2 size={14} className="text-[rgb(var(--accent-rgb)/0.80)]" />
+                            <span className="text-xs font-medium text-[rgb(var(--accent-rgb)/0.80)]">Sync complete</span>
                           </div>
                           <div className="grid grid-cols-3 gap-2 text-center">
                             <div>
                               <p className="text-lg font-bold">{syncResult.emails_fetched}</p>
-                              <p className="text-[10px] text-white/25">Fetched</p>
+                              <p className="text-[10px] text-[var(--text-muted)]">Fetched</p>
                             </div>
                             <div>
                               <p className="text-lg font-bold">{syncResult.new_emails}</p>
-                              <p className="text-[10px] text-white/25">New</p>
+                              <p className="text-[10px] text-[var(--text-muted)]">New</p>
                             </div>
                             <div>
-                              <p className="text-lg font-bold text-green-400/80">{syncResult.matched_emails}</p>
-                              <p className="text-[10px] text-white/25">Matched</p>
+                              <p className="text-lg font-bold text-[rgb(var(--accent-rgb)/0.80)]">{syncResult.matched_emails}</p>
+                              <p className="text-[10px] text-[var(--text-muted)]">Matched</p>
                             </div>
                           </div>
                         </div>
@@ -333,9 +333,9 @@ function SettingsPage() {
           transition={{ delay: 0.2 }}
           className="mt-8"
         >
-          <div className="bg-[#050505] border border-white/[0.04] rounded-2xl p-6">
-            <h3 className="text-sm font-semibold mb-4 flex items-center gap-2">
-              <Search size={14} className="text-white/30" />
+          <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm p-6">
+            <h3 className="font-serif text-[15px] font-semibold mb-4 flex items-center gap-2">
+              <Search size={14} className="text-[var(--text-tertiary)]" />
               How email sync works
             </h3>
             <div className="space-y-4">
@@ -347,10 +347,10 @@ function SettingsPage() {
                 { step: '5', text: 'All email data stays on your device — nothing is sent to external servers' },
               ].map((item) => (
                 <div key={item.step} className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-white/[0.06] border border-white/[0.08] flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <span className="text-[10px] font-mono text-white/40">{item.step}</span>
+                  <div className="w-5 h-5 rounded-full bg-[var(--bg-active)] border border-[var(--border-secondary)] flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <span className="text-[10px] font-mono text-[var(--text-tertiary)]">{item.step}</span>
                   </div>
-                  <p className="text-xs text-white/40 leading-relaxed">{item.text}</p>
+                  <p className="text-xs text-[var(--text-tertiary)] leading-relaxed">{item.text}</p>
                 </div>
               ))}
             </div>
@@ -364,9 +364,9 @@ function SettingsPage() {
           transition={{ delay: 0.3 }}
           className="mt-8"
         >
-          <div className="bg-[#050505] border border-white/[0.04] rounded-2xl p-6">
-            <h3 className="text-sm font-semibold mb-4 flex items-center gap-2">
-              <Link2 size={14} className="text-white/30" />
+          <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm p-6">
+            <h3 className="font-serif text-[15px] font-semibold mb-4 flex items-center gap-2">
+              <Link2 size={14} className="text-[var(--text-tertiary)]" />
               Application Tracking
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -397,12 +397,12 @@ function SettingsPage() {
 function FeatureItem({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) {
   return (
     <div className="flex items-start gap-3">
-      <div className="w-7 h-7 rounded-lg bg-white/[0.04] border border-white/[0.06] flex items-center justify-center flex-shrink-0 text-white/30">
+      <div className="w-7 h-7 rounded-lg bg-[var(--bg-hover)] border border-[var(--border-secondary)] flex items-center justify-center flex-shrink-0 text-[var(--text-tertiary)]">
         {icon}
       </div>
       <div>
-        <p className="text-xs font-medium text-white/60">{title}</p>
-        <p className="text-[11px] text-white/25 mt-0.5 leading-relaxed">{description}</p>
+        <p className="text-xs font-medium text-[var(--text-secondary)]">{title}</p>
+        <p className="text-[11px] text-[var(--text-muted)] mt-0.5 leading-relaxed">{description}</p>
       </div>
     </div>
   );
@@ -410,9 +410,9 @@ function FeatureItem({ icon, title, description }: { icon: React.ReactNode; titl
 
 function TrackingFeature({ title, description }: { title: string; description: string }) {
   return (
-    <div className="bg-white/[0.02] border border-white/[0.04] rounded-xl p-3">
-      <p className="text-xs font-medium text-white/50">{title}</p>
-      <p className="text-[11px] text-white/25 mt-1 leading-relaxed">{description}</p>
+    <div className="bg-[var(--bg-hover)] border border-[var(--border-primary)] rounded-sm p-3">
+      <p className="text-xs font-medium text-[var(--text-tertiary)]">{title}</p>
+      <p className="text-[11px] text-[var(--text-muted)] mt-1 leading-relaxed">{description}</p>
     </div>
   );
 }

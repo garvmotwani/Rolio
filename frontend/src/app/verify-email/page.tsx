@@ -60,7 +60,7 @@ function VerifyEmailForm() {
     <div className="min-h-screen flex items-center justify-center px-6 relative">
       <FloatingOrbs count={3} className="opacity-30" />
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-white/[0.01] rounded-full blur-[100px]" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-[var(--bg-hover)] rounded-full blur-[100px]" />
       </div>
 
       <motion.div
@@ -69,13 +69,13 @@ function VerifyEmailForm() {
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         className="w-full max-w-md relative z-10"
       >
-        <AnimatedBorder className="rounded-2xl" speed={1.5}>
-          <div className="bg-black rounded-2xl px-8 py-10 md:px-10">
+        <AnimatedBorder className="rounded-sm" speed={1.5}>
+          <div className="bg-[var(--bg-card)] rounded-sm px-8 py-10 md:px-10">
             <motion.div variants={formItem} initial="hidden" animate="show">
-              <Link href="/" className="text-xl font-bold tracking-tight inline-block mb-10">
-                RO<span className="text-white/30">LIO</span>
+              <Link href="/" className="font-serif text-[22px] font-semibold tracking-tight inline-block mb-10">
+                RO<span className="text-[var(--text-tertiary)]">LIO</span>
               </Link>
-              <h1 className="text-4xl font-bold tracking-tight">
+              <h1 className="font-serif text-[34px] font-semibold tracking-tight">
                 {state === 'success' ? 'Email verified' : state === 'error' ? 'Verification failed' : 'Verifying…'}
               </h1>
             </motion.div>
@@ -86,27 +86,27 @@ function VerifyEmailForm() {
               animate="show"
               className="mt-10 space-y-5"
             >
-              <div className="flex items-start gap-3 p-4 border border-white/[0.06] rounded-xl bg-white/[0.02]">
+              <div className="flex items-start gap-3 p-4 border border-[var(--border-secondary)] rounded-sm bg-[var(--bg-hover)]">
                 {state === 'verifying' && (
                   <>
-                    <Loader2 size={18} className="text-white/40 mt-0.5 shrink-0 animate-spin" />
-                    <p className="text-sm text-white/50 leading-relaxed">
+                    <Loader2 size={18} className="text-[var(--text-tertiary)] mt-0.5 shrink-0 animate-spin" />
+                    <p className="text-sm text-[var(--text-tertiary)] leading-relaxed">
                       Checking your verification link…
                     </p>
                   </>
                 )}
                 {state === 'success' && (
                   <>
-                    <MailCheck size={18} className="text-white/80 mt-0.5 shrink-0" />
-                    <p className="text-sm text-white/50 leading-relaxed">
+                    <MailCheck size={18} className="text-[var(--text-primary)] mt-0.5 shrink-0" />
+                    <p className="text-sm text-[var(--text-tertiary)] leading-relaxed">
                       {message} Your account is fully activated.
                     </p>
                   </>
                 )}
                 {state === 'error' && (
                   <>
-                    <XCircle size={18} className="text-white/60 mt-0.5 shrink-0" />
-                    <p className="text-sm text-white/50 leading-relaxed">
+                    <XCircle size={18} className="text-[var(--text-secondary)] mt-0.5 shrink-0" />
+                    <p className="text-sm text-[var(--text-tertiary)] leading-relaxed">
                       {message} Links expire after 24 hours and can only be used once —
                       request a fresh email from your dashboard.
                     </p>
@@ -117,7 +117,7 @@ function VerifyEmailForm() {
               {state !== 'verifying' && (
                 <MagneticButton
                   onClick={() => router.push('/dashboard')}
-                  className="btn-premium w-full bg-white text-black py-3.5 rounded-full font-semibold text-sm flex items-center justify-center gap-2"
+                  className="btn-premium w-full bg-[var(--accent)] text-[var(--text-inverse)] py-3.5 rounded-full font-semibold text-sm flex items-center justify-center gap-2"
                 >
                   {state === 'success' ? 'Go to dashboard' : 'Back to dashboard'}
                   <ArrowRight size={16} />

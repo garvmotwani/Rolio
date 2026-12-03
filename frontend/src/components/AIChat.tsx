@@ -70,7 +70,7 @@ function SafeMarkdown({ text }: { text: string }) {
             return <em key={i}>{part.content}</em>;
           case 'code':
             return (
-              <code key={i} className="bg-white/10 px-1 py-0.5 rounded text-[12px] font-mono">
+              <code key={i} className="bg-[var(--bg-active)] px-1 py-0.5 rounded text-[12px] font-mono">
                 {part.content}
               </code>
             );
@@ -180,7 +180,7 @@ export default function AIChat() {
             whileTap={{ scale: 0.9 }}
             transition={{ type: 'spring', damping: 20, stiffness: 300 }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-6 right-6 z-[9990] w-14 h-14 rounded-full bg-white text-black shadow-lg shadow-white/20 flex items-center justify-center hover:shadow-white/40 transition-shadow"
+            className="fixed bottom-6 right-6 z-[9990] w-14 h-14 rounded-full bg-[var(--accent)] text-[var(--text-inverse)] shadow-lg shadow-white/20 flex items-center justify-center hover:shadow-white/40 transition-shadow"
             aria-label="Open AI chat"
           >
             <MessageCircle size={22} />
@@ -196,24 +196,24 @@ export default function AIChat() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 40, scale: 0.95 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="fixed bottom-6 right-6 z-[9999] w-[400px] max-w-[calc(100vw-2rem)] h-[600px] max-h-[calc(100vh-3rem)] bg-[#0a0a0a] border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden"
+            className="fixed bottom-6 right-6 z-[9999] w-[400px] max-w-[calc(100vw-2rem)] h-[600px] max-h-[calc(100vh-3rem)] bg-[var(--bg-tertiary)] border border-[var(--border-primary)] rounded-sm shadow-2xl flex flex-col overflow-hidden"
             role="dialog"
             aria-label="AI Chat Assistant"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-white/5 bg-white/[0.03]">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border-primary)] bg-[var(--bg-hover)]">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
-                  <Sparkles size={16} className="text-white/80" />
+                <div className="w-8 h-8 rounded-full bg-[var(--bg-active)] flex items-center justify-center">
+                  <Sparkles size={16} className="text-[var(--text-primary)]" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-white/90">Rolio AI</h3>
-                  <p className="text-[10px] text-white/40">Career assistant</p>
+                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">Rolio AI</h3>
+                  <p className="text-[10px] text-[var(--text-tertiary)]">Career assistant</p>
                 </div>
               </div>
               <button
                 onClick={() => setIsOpen(false)}
-                className="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-white/40 hover:text-white/80 transition-colors"
+                className="w-7 h-7 rounded-lg bg-[var(--bg-active)] hover:bg-[var(--accent-muted)] flex items-center justify-center text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors"
                 aria-label="Close chat"
               >
                 <X size={14} />
@@ -224,11 +224,11 @@ export default function AIChat() {
             <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin">
               {messages.length === 0 && !streamingContent && (
                 <div className="flex flex-col items-center justify-center h-full text-center px-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center mb-4">
-                    <Bot size={24} className="text-white/40" />
+                  <div className="w-12 h-12 rounded-sm bg-[var(--bg-hover)] border border-[var(--border-primary)] flex items-center justify-center mb-4">
+                    <Bot size={24} className="text-[var(--text-tertiary)]" />
                   </div>
-                  <p className="text-white/60 text-sm font-medium mb-1">Ask me anything</p>
-                  <p className="text-white/30 text-xs mb-6">I know your profile, skills, and job matches</p>
+                  <p className="text-[var(--text-secondary)] text-sm font-medium mb-1">Ask me anything</p>
+                  <p className="text-[var(--text-tertiary)] text-xs mb-6">I know your profile, skills, and job matches</p>
                   <div className="grid grid-cols-2 gap-2 w-full">
                     {SUGGESTIONS.map((s, i) => (
                       <motion.button
@@ -237,7 +237,7 @@ export default function AIChat() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: i * 0.1 }}
                         onClick={() => sendMessage(s)}
-                        className="text-left text-xs text-white/50 bg-white/[0.03] border border-white/5 rounded-xl px-3 py-2.5 hover:bg-white/[0.07] hover:text-white/70 hover:border-white/10 transition-all"
+                        className="text-left text-xs text-[var(--text-tertiary)] bg-[var(--bg-hover)] border border-[var(--border-primary)] rounded-sm px-3 py-2.5 hover:bg-[var(--bg-active)] hover:text-[var(--text-secondary)] hover:border-[var(--border-primary)] transition-all"
                       >
                         {s}
                       </motion.button>
@@ -255,15 +255,15 @@ export default function AIChat() {
                   className={`flex gap-2.5 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   {msg.role === 'assistant' && (
-                    <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
-                      <Sparkles size={12} className="text-white/60" />
+                    <div className="w-6 h-6 rounded-full bg-[var(--bg-active)] flex items-center justify-center shrink-0 mt-0.5">
+                      <Sparkles size={12} className="text-[var(--text-secondary)]" />
                     </div>
                   )}
                   <div
-                    className={`max-w-[80%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed ${
+                    className={`max-w-[80%] rounded-sm px-3.5 py-2.5 text-[13px] leading-relaxed ${
                       msg.role === 'user'
-                        ? 'bg-white text-black'
-                        : 'bg-white/[0.05] text-white/80 border border-white/5'
+                        ? 'bg-[var(--accent)] text-[var(--text-inverse)]'
+                        : 'bg-[var(--bg-hover)] text-[var(--text-primary)] border border-[var(--border-primary)]'
                     }`}
                   >
                     <div className="whitespace-pre-wrap">
@@ -271,8 +271,8 @@ export default function AIChat() {
                     </div>
                   </div>
                   {msg.role === 'user' && (
-                    <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
-                      <User size={12} className="text-white/60" />
+                    <div className="w-6 h-6 rounded-full bg-[var(--bg-active)] flex items-center justify-center shrink-0 mt-0.5">
+                      <User size={12} className="text-[var(--text-secondary)]" />
                     </div>
                   )}
                 </motion.div>
@@ -285,19 +285,19 @@ export default function AIChat() {
                   animate={{ opacity: 1, y: 0 }}
                   className="flex gap-2.5"
                 >
-                  <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <Sparkles size={12} className="text-white/60" />
+                  <div className="w-6 h-6 rounded-full bg-[var(--bg-active)] flex items-center justify-center shrink-0 mt-0.5">
+                    <Sparkles size={12} className="text-[var(--text-secondary)]" />
                   </div>
-                  <div className="bg-white/[0.05] border border-white/5 rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed text-white/80 max-w-[80%]">
+                  <div className="bg-[var(--bg-hover)] border border-[var(--border-primary)] rounded-sm px-3.5 py-2.5 text-[13px] leading-relaxed text-[var(--text-primary)] max-w-[80%]">
                     {streamingContent ? (
                       <div className="whitespace-pre-wrap">
                         <SafeMarkdown text={streamingContent} />
-                        <span className="inline-block w-1.5 h-3.5 bg-white/40 ml-0.5 animate-pulse rounded-sm" />
+                        <span className="inline-block w-1.5 h-3.5 bg-[var(--bg-active)] ml-0.5 animate-pulse rounded-sm" />
                       </div>
                     ) : (
                       <div className="flex items-center gap-2">
-                        <Loader2 size={14} className="text-white/40 animate-spin" />
-                        <span className="text-white/30 text-xs">Thinking...</span>
+                        <Loader2 size={14} className="text-[var(--text-tertiary)] animate-spin" />
+                        <span className="text-[var(--text-tertiary)] text-xs">Thinking...</span>
                       </div>
                     )}
                   </div>
@@ -307,8 +307,8 @@ export default function AIChat() {
             </div>
 
             {/* Input */}
-            <div className="p-3 border-t border-white/5 bg-white/[0.02]">
-              <div className="flex items-center gap-2 bg-white/[0.05] rounded-xl border border-white/5 px-3 py-2 focus-within:border-white/15 transition-colors">
+            <div className="p-3 border-t border-[var(--border-primary)] bg-[var(--bg-hover)]">
+              <div className="flex items-center gap-2 bg-[var(--bg-hover)] rounded-sm border border-[var(--border-primary)] px-3 py-2 focus-within:border-[var(--border-secondary)] transition-colors">
                 <input
                   ref={inputRef}
                   type="text"
@@ -317,19 +317,19 @@ export default function AIChat() {
                   onChange={e => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
                   disabled={isLoading}
-                  className="bg-transparent text-white/90 text-sm flex-1 outline-none placeholder:text-white/25 disabled:opacity-50"
+                  className="bg-transparent text-[var(--text-primary)] text-sm flex-1 outline-none placeholder:text-[var(--text-muted)] disabled:opacity-50"
                   aria-label="Chat message input"
                 />
                 <button
                   onClick={() => sendMessage(input)}
                   disabled={!input.trim() || isLoading}
-                  className="w-7 h-7 rounded-lg bg-white text-black flex items-center justify-center disabled:opacity-20 disabled:cursor-not-allowed hover:bg-white/90 transition-colors shrink-0"
+                  className="w-7 h-7 rounded-lg bg-[var(--accent)] text-[var(--text-inverse)] flex items-center justify-center disabled:opacity-20 disabled:cursor-not-allowed hover:bg-[var(--text-primary)] transition-colors shrink-0"
                   aria-label="Send message"
                 >
                   <Send size={13} />
                 </button>
               </div>
-              <p className="text-[10px] text-white/20 text-center mt-1.5">AI responses may be inaccurate. Verify important information.</p>
+              <p className="text-[10px] text-[var(--text-muted)] text-center mt-1.5">AI responses may be inaccurate. Verify important information.</p>
             </div>
           </motion.div>
         )}

@@ -29,7 +29,7 @@ export default function CompanyLogo({ src, name, size = 'md', className = '' }: 
 
   return (
     <div
-      className={`relative rounded-md bg-white/[0.06] flex items-center justify-center font-medium text-white/50 overflow-hidden ${sizeMap[size]} ${className}`}
+      className={`relative rounded-md bg-[var(--bg-active)] flex items-center justify-center font-medium text-[var(--text-tertiary)] overflow-hidden ${sizeMap[size]} ${className}`}
     >
       {showImage && (
         <img

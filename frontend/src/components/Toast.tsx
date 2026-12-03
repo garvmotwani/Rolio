@@ -56,17 +56,17 @@ function ToastItem({ toast, onRemove }: { toast: Toast; onRemove: (id: string) =
   }, [toast, onRemove]);
 
   const icons = {
-    success: <CheckCircle size={18} className="text-emerald-400" />,
-    error: <XCircle size={18} className="text-red-400" />,
-    warning: <AlertTriangle size={18} className="text-amber-400" />,
-    info: <Info size={18} className="text-blue-400" />,
+    success: <CheckCircle size={18} className="text-[var(--accent)]" />,
+    error: <XCircle size={18} className="text-[var(--ember)]" />,
+    warning: <AlertTriangle size={18} className="text-[var(--ember)]" />,
+    info: <Info size={18} className="text-[var(--text-secondary)]" />,
   };
 
   const borderColors = {
-    success: 'border-emerald-500/30',
-    error: 'border-red-500/30',
-    warning: 'border-amber-500/30',
-    info: 'border-blue-500/30',
+    success: 'border-[rgb(var(--border-secondary-rgb)/0.30)]',
+    error: 'border-[rgb(var(--border-secondary-rgb)/0.30)]',
+    warning: 'border-[rgb(var(--border-secondary-rgb)/0.30)]',
+    info: 'border-[rgb(var(--border-secondary-rgb)/0.30)]',
   };
 
   return (
@@ -75,13 +75,13 @@ function ToastItem({ toast, onRemove }: { toast: Toast; onRemove: (id: string) =
       animate={{ opacity: 1, x: 0, scale: 1 }}
       exit={{ opacity: 0, x: 80, scale: 0.9 }}
       transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-      className={`bg-white/[0.07] backdrop-blur-xl border ${borderColors[toast.type]} rounded-xl p-3.5 shadow-2xl flex items-start gap-3`}
+      className={`bg-[var(--bg-active)] backdrop-blur-xl border ${borderColors[toast.type]} rounded-sm p-3.5 shadow-2xl flex items-start gap-3`}
     >
       <div className="mt-0.5 shrink-0">{icons[toast.type]}</div>
-      <p className="text-sm text-white/90 flex-1 leading-snug">{toast.message}</p>
+      <p className="text-sm text-[var(--text-primary)] flex-1 leading-snug">{toast.message}</p>
       <button
         onClick={() => onRemove(toast.id)}
-        className="text-white/40 hover:text-white/80 transition-colors shrink-0 mt-0.5"
+        className="text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors shrink-0 mt-0.5"
       >
         <X size={14} />
       </button>

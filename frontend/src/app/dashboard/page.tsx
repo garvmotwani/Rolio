@@ -98,18 +98,15 @@ function StatCard({ icon: Icon, label, value, isPercent, href }: {
 
   const content = (
     <TiltCard tiltAmount={4}>
-      <div className="bg-[#050505] border border-white/[0.04] hover:border-white/[0.1] rounded-xl p-5 transition-all duration-500 relative overflow-hidden group">
-        {/* Hover glow */}
-        <div className="absolute -top-16 -right-16 w-32 h-32 bg-white/[0.015] rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+      <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] hover:border-[var(--border-secondary)] rounded-sm p-5 transition-colors duration-500 relative overflow-hidden group">
         <div className="relative z-10">
-          <div className="flex items-center justify-between mb-4">
-            <Icon size={16} className="text-white/20 group-hover:text-white/40 transition-colors duration-500" />
-            <div className="w-1.5 h-1.5 rounded-full bg-white/10 group-hover:bg-white/25 transition-colors duration-500" />
+          <div className="flex items-center justify-between mb-5">
+            <Icon size={15} className="text-[var(--text-muted)] group-hover:text-[var(--text-tertiary)] transition-colors duration-500" />
+            <span className="font-mono text-[9px] tracking-[0.18em] uppercase text-[var(--text-muted)]">{label}</span>
           </div>
-          <p className="text-3xl font-bold tracking-tight">
+          <p className="font-serif text-[34px] leading-none tracking-tight text-[var(--text-primary)]">
             <AnimatedCounter end={numericValue} suffix={isPercent ? '%' : ''} />
           </p>
-          <p className="text-[11px] text-white/25 mt-1.5 uppercase tracking-wider">{label}</p>
         </div>
       </div>
     </TiltCard>
@@ -180,7 +177,7 @@ export default function DashboardPage() {
           <div className="skeleton h-10 w-80" />
           <div className="skeleton h-5 w-60" />
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {[1, 2, 3, 4].map(i => <div key={i} className="skeleton h-28 rounded-xl" />)}
+            {[1, 2, 3, 4].map(i => <div key={i} className="skeleton h-28 rounded-sm" />)}
           </div>
         </div>
       </div>
@@ -194,15 +191,15 @@ export default function DashboardPage() {
           <div className="skeleton h-10 w-80" />
           <div className="skeleton h-5 w-60" />
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {[1, 2, 3, 4].map(i => <div key={i} className="skeleton h-28 rounded-xl" />)}
+            {[1, 2, 3, 4].map(i => <div key={i} className="skeleton h-28 rounded-sm" />)}
           </div>
           <div className="grid lg:grid-cols-3 gap-6 mt-8">
             <div className="lg:col-span-2 space-y-3">
-              {[1, 2, 3].map(i => <div key={i} className="skeleton h-24 rounded-xl" />)}
+              {[1, 2, 3].map(i => <div key={i} className="skeleton h-24 rounded-sm" />)}
             </div>
             <div className="space-y-4">
-              <div className="skeleton h-40 rounded-xl" />
-              <div className="skeleton h-32 rounded-xl" />
+              <div className="skeleton h-40 rounded-sm" />
+              <div className="skeleton h-32 rounded-sm" />
             </div>
           </div>
         </div>
@@ -227,10 +224,10 @@ export default function DashboardPage() {
         {/* Header with parallax depth */}
         <ParallaxSection speed={0.08} className="mb-10">
           <motion.div variants={item}>
-            <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-shimmer-slow">
+            <h1 className="font-serif text-[32px] md:text-[38px] font-semibold tracking-tight leading-[1.05] text-[var(--text-primary)]">
               {data.greeting}, {data.name?.split(' ')[0]}
             </h1>
-            <p className="text-white/30 mt-2 text-[15px]">
+            <p className="text-[var(--text-tertiary)] mt-2.5 text-[14px]">
               {data.strong_matches > 0
                 ? `You have ${data.strong_matches} strong opportunit${data.strong_matches === 1 ? 'y' : 'ies'} waiting.`
                 : 'Build your profile to discover matched opportunities.'
@@ -249,10 +246,10 @@ export default function DashboardPage() {
 
         {/* Skill Network (if profile has skills) */}
         <motion.div variants={item} className="mb-8">
-          <div className="bg-[#050505] border border-white/[0.04] rounded-xl overflow-hidden">
+          <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm overflow-hidden">
             <div className="flex items-center justify-between px-5 pt-4 pb-0">
-              <h2 className="text-base font-semibold">Your skill network</h2>
-              <Link href="/profile" className="text-xs text-white/25 hover:text-white/50 flex items-center gap-1 transition-colors">
+              <h2 className="font-serif text-[17px] font-semibold">Your skill network</h2>
+              <Link href="/profile" className="text-[11px] text-[var(--text-muted)] hover:text-[var(--text-secondary)] flex items-center gap-1 transition-colors">
                 Edit skills <ChevronRight size={12} />
               </Link>
             </div>
@@ -291,8 +288,8 @@ export default function DashboardPage() {
             {/* Recommended Jobs */}
             <motion.div variants={item}>
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-base font-semibold">Recommended for you</h2>
-                <Link href="/jobs" className="text-xs text-white/25 hover:text-white/50 flex items-center gap-1 transition-colors duration-200">
+                <h2 className="font-serif text-[17px] font-semibold">Recommended for you</h2>
+                <Link href="/jobs" className="text-[11px] text-[var(--text-muted)] hover:text-[var(--text-secondary)] flex items-center gap-1 transition-colors duration-200">
                   View all <ChevronRight size={12} />
                 </Link>
               </div>
@@ -310,13 +307,13 @@ export default function DashboardPage() {
                   ))}
                 </div>
               ) : (
-                <div className="bg-[#050505] border border-white/[0.04] rounded-xl p-12 text-center">
-                  <Target size={24} className="text-white/10 mx-auto mb-3" />
-                  <p className="text-white/35 text-sm">No recommendations yet</p>
-                  <p className="text-white/15 text-xs mt-1.5">Complete your profile to get matched</p>
+                <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm p-12 text-center">
+                  <Target size={24} className="text-[var(--text-muted)] mx-auto mb-3" />
+                  <p className="text-[var(--text-tertiary)] text-sm">No recommendations yet</p>
+                  <p className="text-[var(--text-muted)] text-xs mt-1.5">Complete your profile to get matched</p>
                   <Link
                     href="/onboarding"
-                    className="inline-flex items-center gap-1 mt-5 text-xs text-white/40 hover:text-white/70 transition-colors"
+                    className="inline-flex items-center gap-1 mt-5 text-xs text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] transition-colors"
                   >
                     Build your profile <ArrowRight size={12} />
                   </Link>
@@ -328,8 +325,8 @@ export default function DashboardPage() {
             {activity.length > 0 && (
               <motion.div variants={item}>
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-base font-semibold">What&rsquo;s new</h2>
-                  <Link href="/applications" className="text-xs text-white/25 hover:text-white/50 flex items-center gap-1 transition-colors duration-200">
+                  <h2 className="font-serif text-[17px] font-semibold">What&rsquo;s new</h2>
+                  <Link href="/applications" className="text-[11px] text-[var(--text-muted)] hover:text-[var(--text-secondary)] flex items-center gap-1 transition-colors duration-200">
                     Applications <ChevronRight size={12} />
                   </Link>
                 </div>
@@ -345,8 +342,8 @@ export default function DashboardPage() {
             {data.recent_applications.length > 0 && (
               <motion.div variants={item}>
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-base font-semibold">Recent applications</h2>
-                  <Link href="/applications" className="text-xs text-white/25 hover:text-white/50 flex items-center gap-1 transition-colors duration-200">
+                  <h2 className="font-serif text-[17px] font-semibold">Recent applications</h2>
+                  <Link href="/applications" className="text-[11px] text-[var(--text-muted)] hover:text-[var(--text-secondary)] flex items-center gap-1 transition-colors duration-200">
                     View all <ChevronRight size={12} />
                   </Link>
                 </div>
@@ -355,22 +352,22 @@ export default function DashboardPage() {
                     <Link
                       key={app.id}
                       href={`/jobs/${app.job_id}`}
-                      className="flex items-center gap-3 bg-[#050505] border border-white/[0.04] hover:border-white/[0.08] rounded-xl p-4 transition-all duration-300 group"
+                      className="flex items-center gap-3 bg-[var(--bg-card)] border border-[var(--border-primary)] hover:border-[var(--border-secondary)] rounded-sm p-4 transition-all duration-300 group"
                     >
                       <CompanyLogo src={app.company_logo} name={app.company_name || ''} size="sm" />
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-medium truncate">{app.job_title}</p>
-                        <p className="text-xs text-white/30">{app.company_name}</p>
+                        <p className="text-xs text-[var(--text-tertiary)]">{app.company_name}</p>
                       </div>
                       <div className="text-right flex-shrink-0">
                         <span className={`text-[11px] px-2.5 py-1 rounded-full capitalize ${
-                          app.status === 'interview' ? 'bg-white/10 text-white' :
-                          app.status === 'offer' ? 'bg-white/15 text-white' :
-                          'bg-white/[0.04] text-white/40'
+                          app.status === 'interview' ? 'bg-[var(--bg-active)] text-[var(--text-primary)]' :
+                          app.status === 'offer' ? 'bg-[var(--bg-active)] text-[var(--text-primary)]' :
+                          'bg-[var(--bg-hover)] text-[var(--text-tertiary)]'
                         }`}>
                           {app.status}
                         </span>
-                        <p className="text-[11px] text-white/15 mt-1.5">
+                        <p className="text-[11px] text-[var(--text-muted)] mt-1.5">
                           {new Date(app.applied_at).toLocaleDateString()}
                         </p>
                       </div>
@@ -382,22 +379,22 @@ export default function DashboardPage() {
 
             {/* Analytics Section */}
             <motion.div variants={item}>
-              <h2 className="text-base font-semibold mb-4">Your analytics</h2>
+              <h2 className="font-serif text-[17px] font-semibold mb-4">Your analytics</h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-[#050505] border border-white/[0.04] rounded-xl p-5">
-                  <h4 className="text-[11px] text-white/30 uppercase tracking-wider mb-3">Application funnel</h4>
+                <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm p-5">
+                  <h4 className="text-[11px] text-[var(--text-tertiary)] uppercase tracking-wider mb-3">Application funnel</h4>
                   <ApplicationFunnel stages={[
-                    { label: 'Saved', count: data.saved_jobs, color: 'bg-white/30', percentage: 100 },
-                    { label: 'Applied', count: data.total_applications, color: 'bg-white/50', percentage: data.total_applications > 0 ? (data.total_applications / Math.max(data.saved_jobs, 1)) * 100 : 0 },
-                    { label: 'Interviews', count: data.interviews, color: 'bg-white/70', percentage: data.interviews > 0 ? (data.interviews / Math.max(data.total_applications, 1)) * 100 : 0 },
+                    { label: 'Saved', count: data.saved_jobs, color: 'bg-[var(--bg-active)]', percentage: 100 },
+                    { label: 'Applied', count: data.total_applications, color: 'bg-[rgb(var(--accent-rgb)/0.50)]', percentage: data.total_applications > 0 ? (data.total_applications / Math.max(data.saved_jobs, 1)) * 100 : 0 },
+                    { label: 'Interviews', count: data.interviews, color: 'bg-[var(--bg-active)]', percentage: data.interviews > 0 ? (data.interviews / Math.max(data.total_applications, 1)) * 100 : 0 },
                   ]} />
                 </div>
-                <div className="bg-[#050505] border border-white/[0.04] rounded-xl p-5">
-                  <h4 className="text-[11px] text-white/30 uppercase tracking-wider mb-3">Weekly activity</h4>
+                <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm p-5">
+                  <h4 className="text-[11px] text-[var(--text-tertiary)] uppercase tracking-wider mb-3">Weekly activity</h4>
                   <WeeklyActivity data={[3, 5, 2, 7, 4, 1, 2]} />
                 </div>
-                <div className="bg-[#050505] border border-white/[0.04] rounded-xl p-5 flex flex-col items-center justify-center">
-                  <h4 className="text-[11px] text-white/30 uppercase tracking-wider mb-3">Response rate</h4>
+                <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm p-5 flex flex-col items-center justify-center">
+                  <h4 className="text-[11px] text-[var(--text-tertiary)] uppercase tracking-wider mb-3">Response rate</h4>
                   <ResponseRateRing rate={data.total_applications > 0 ? Math.round((data.interviews / data.total_applications) * 100) : 0} />
                 </div>
               </div>
@@ -408,15 +405,15 @@ export default function DashboardPage() {
           <motion.div variants={item} className="space-y-4">
             {/* Profile Strength */}
             <TiltCard tiltAmount={3}>
-              <div className="bg-[#050505] border border-white/[0.04] rounded-xl p-5">
-                <h3 className="text-[13px] font-semibold mb-4">Profile Strength</h3>
+              <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm p-5">
+                <h3 className="font-serif text-[15px] font-semibold mb-4">Profile Strength</h3>
                 <div className="relative mb-4">
-                  <div className="w-full h-1.5 bg-white/[0.04] rounded-full overflow-hidden">
+                  <div className="w-full h-1.5 bg-[var(--bg-hover)] rounded-full overflow-hidden">
                     <motion.div
                       initial={{ width: 0 }}
                       animate={{ width: `${data.profile_strength}%` }}
                       transition={{ duration: 1.2, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                      className="h-full bg-white rounded-full relative"
+                      className="h-full bg-[var(--accent)] rounded-full relative"
                     >
                       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent animate-[shimmer_2s_infinite]" style={{ backgroundSize: '200% 100%' }} />
                     </motion.div>
@@ -427,7 +424,7 @@ export default function DashboardPage() {
                 </p>
                 <Link
                   href="/profile"
-                  className="text-xs text-white/25 hover:text-white/50 mt-2 inline-flex items-center gap-1 transition-colors duration-200"
+                  className="text-xs text-[var(--text-muted)] hover:text-[var(--text-tertiary)] mt-2 inline-flex items-center gap-1 transition-colors duration-200"
                 >
                   View profile <ChevronRight size={10} />
                 </Link>
@@ -437,12 +434,12 @@ export default function DashboardPage() {
             {/* Skill Gaps — what to improve, with honest impact estimates */}
             {gaps.length > 0 && (
               <TiltCard tiltAmount={3}>
-                <div className="bg-[#050505] border border-white/[0.04] rounded-xl p-5">
-                  <h3 className="text-[13px] font-semibold mb-1 flex items-center gap-2">
-                    <Target size={13} className="text-white/30" />
+                <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm p-5">
+                  <h3 className="font-serif text-[15px] font-semibold mb-1 flex items-center gap-2">
+                    <Target size={13} className="text-[var(--text-tertiary)]" />
                     Skills to improve
                   </h3>
-                  <p className="text-[10px] text-white/20 mb-4">
+                  <p className="text-[10px] text-[var(--text-muted)] mb-4">
                     From {gapStats.strong_matches} jobs scoring 60%+
                   </p>
                   <div className="space-y-3">
@@ -455,15 +452,15 @@ export default function DashboardPage() {
                         className="flex items-center justify-between gap-2"
                       >
                         <div className="min-w-0">
-                          <p className="text-xs text-white/60 capitalize truncate">
+                          <p className="text-xs text-[var(--text-secondary)] capitalize truncate">
                             {g.importance === 'critical' ? '● ' : '○ '}{g.skill}
                           </p>
-                          <p className="text-[10px] text-white/25">
+                          <p className="text-[10px] text-[var(--text-muted)]">
                             missing from {g.jobs_missing} job{g.jobs_missing !== 1 ? 's' : ''}
                           </p>
                         </div>
                         {g.avg_score_gain > 0 && (
-                          <span className="text-[10px] font-mono text-white/40 flex-shrink-0">
+                          <span className="text-[10px] font-mono text-[var(--text-tertiary)] flex-shrink-0">
                             +{g.avg_score_gain.toFixed(1)}%
                           </span>
                         )}
@@ -476,9 +473,9 @@ export default function DashboardPage() {
 
             {/* Tips */}
             {data.profile_tips.length > 0 && (
-              <div className="bg-[#050505] border border-white/[0.04] rounded-xl p-5">
-                <h3 className="text-[13px] font-semibold mb-4 flex items-center gap-2">
-                  <Zap size={13} className="text-white/30" />
+              <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm p-5">
+                <h3 className="font-serif text-[15px] font-semibold mb-4 flex items-center gap-2">
+                  <Zap size={13} className="text-[var(--text-tertiary)]" />
                   Improve your profile
                 </h3>
                 <div className="space-y-3">
@@ -490,14 +487,14 @@ export default function DashboardPage() {
                       transition={{ delay: 0.6 + i * 0.1 }}
                       className="flex items-start gap-2.5"
                     >
-                      <span className="text-white/15 text-[11px] mt-0.5 font-mono">{i + 1}.</span>
-                      <p className="text-[12px] text-white/35 leading-relaxed">{tip}</p>
+                      <span className="text-[var(--text-muted)] text-[11px] mt-0.5 font-mono">{i + 1}.</span>
+                      <p className="text-[12px] text-[var(--text-tertiary)] leading-relaxed">{tip}</p>
                     </motion.div>
                   ))}
                 </div>
                 <Link
                   href="/profile"
-                  className="mt-4 text-xs text-white/25 hover:text-white/50 flex items-center gap-1 transition-colors duration-200"
+                  className="mt-4 text-[11px] text-[var(--text-muted)] hover:text-[var(--text-secondary)] flex items-center gap-1 transition-colors duration-200"
                 >
                   Edit profile <ChevronRight size={10} />
                 </Link>
@@ -506,8 +503,8 @@ export default function DashboardPage() {
 
             {/* Quick Actions */}
             <MagneticRipple intensity={0.08}>
-              <div className="bg-[#050505] border border-white/[0.04] rounded-xl p-5">
-                <h3 className="text-[13px] font-semibold mb-3">Quick actions</h3>
+              <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm p-5">
+                <h3 className="font-serif text-[15px] font-semibold mb-3">Quick actions</h3>
                 <div className="space-y-1">
                   {[
                     { href: '/jobs', icon: Search, label: 'Browse jobs' },
@@ -517,9 +514,9 @@ export default function DashboardPage() {
                     <Link
                       key={action.href}
                       href={action.href}
-                      className="flex items-center gap-3 p-2.5 rounded-lg hover:bg-white/[0.03] transition-all duration-200 text-sm text-white/40 hover:text-white/70 group press-scale"
+                      className="flex items-center gap-3 p-2.5 rounded-lg hover:bg-[var(--bg-hover)] transition-all duration-200 text-sm text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] group press-scale"
                     >
-                      <action.icon size={14} className="group-hover:text-white/50 transition-colors" />
+                      <action.icon size={14} className="group-hover:text-[var(--text-tertiary)] transition-colors" />
                       {action.label}
                     </Link>
                   ))}
@@ -550,24 +547,24 @@ function ActivityRow({ ev }: { ev: ActivityEvent }) {
   }[ev.type] || 'Update';
 
   const inner = (
-    <div className="flex items-center gap-3 bg-[#050505] border border-white/[0.04] hover:border-white/[0.08] rounded-xl p-4 transition-all duration-300">
-      <div className="w-8 h-8 rounded-lg bg-white/[0.04] flex items-center justify-center flex-shrink-0">
-        <Icon size={13} className="text-white/40" />
+    <div className="flex items-center gap-3 bg-[var(--bg-card)] border border-[var(--border-primary)] hover:border-[var(--border-secondary)] rounded-sm p-4 transition-all duration-300">
+      <div className="w-8 h-8 rounded-lg bg-[var(--bg-hover)] flex items-center justify-center flex-shrink-0">
+        <Icon size={13} className="text-[var(--text-tertiary)]" />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-sm text-white/70 truncate">
+        <p className="text-sm text-[var(--text-secondary)] truncate">
           {ev.job_title || ev.title}
-          {ev.company_name && <span className="text-white/30"> · {ev.company_name}</span>}
+          {ev.company_name && <span className="text-[var(--text-tertiary)]"> · {ev.company_name}</span>}
         </p>
-        <p className="text-[11px] text-white/25 truncate">
+        <p className="text-[11px] text-[var(--text-muted)] truncate">
           {label}
           {ev.detail && ev.type !== 'match' && ` — ${ev.detail}`}
         </p>
       </div>
       {ev.type === 'match' && ev.detail && (
-        <span className="text-xs font-mono text-white/50 flex-shrink-0">{ev.detail}</span>
+        <span className="text-xs font-mono text-[var(--text-tertiary)] flex-shrink-0">{ev.detail}</span>
       )}
-      <span className="text-[10px] text-white/20 flex-shrink-0 w-14 text-right">{timeAgo(ev.created_at)}</span>
+      <span className="text-[10px] text-[var(--text-muted)] flex-shrink-0 w-14 text-right">{timeAgo(ev.created_at)}</span>
     </div>
   );
 

@@ -99,8 +99,8 @@ export default function SkillNetwork({ skills, className = '' }: SkillNetworkPro
             y1={cy}
             x2={`${pos.x}px`}
             y2={`${pos.y}px`}
-            stroke="white"
-            strokeOpacity={0.04 + pos.opacity * 0.02}
+            stroke="#dec9a7"
+            strokeOpacity={0.07 + pos.opacity * 0.05}
             strokeWidth={0.5}
           />
         ))}
@@ -118,8 +118,8 @@ export default function SkillNetwork({ skills, className = '' }: SkillNetworkPro
                   y1={`${pos.y}px`}
                   x2={`${pos2.x}px`}
                   y2={`${pos2.y}px`}
-                  stroke="white"
-                  strokeOpacity={0.02 + (1 - dist / 180) * 0.03}
+                  stroke="#dec9a7"
+                  strokeOpacity={0.04 + (1 - dist / 180) * 0.06}
                   strokeWidth={0.5}
                 />
               );
@@ -141,7 +141,7 @@ export default function SkillNetwork({ skills, className = '' }: SkillNetworkPro
       >
         {/* Outer glow */}
         <div
-          className="absolute rounded-full bg-white/[0.04]"
+          className="absolute rounded-full bg-[var(--bg-hover)]"
           style={{
             width: 120,
             height: 120,
@@ -151,17 +151,17 @@ export default function SkillNetwork({ skills, className = '' }: SkillNetworkPro
         />
         {/* Main bubble */}
         <div
-          className="rounded-full border border-white/[0.12] flex items-center justify-center flex-col"
+          className="rounded-full border border-[var(--border-secondary)] flex items-center justify-center flex-col"
           style={{
             width: 72,
             height: 72,
             marginLeft: -36,
             marginTop: -36,
-            background: 'radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 70%, transparent 100%)',
+            background: 'radial-gradient(circle, rgba(222,201,167,0.12) 0%, rgba(222,201,167,0.03) 70%, transparent 100%)',
           }}
         >
-          <span className="text-sm font-bold text-white/90" style={{ letterSpacing: '0.03em' }}>You</span>
-          <span className="text-[7px] font-light text-white/35 uppercase" style={{ letterSpacing: '0.12em' }}>skills</span>
+          <span className="font-serif text-sm font-semibold text-[var(--text-primary)]" style={{ letterSpacing: '0.03em' }}>You</span>
+          <span className="text-[7px] font-light text-[var(--text-muted)] uppercase" style={{ letterSpacing: '0.12em' }}>skills</span>
         </div>
       </div>
 
@@ -191,12 +191,12 @@ export default function SkillNetwork({ skills, className = '' }: SkillNetworkPro
               style={{
                 width: node.size,
                 height: node.size,
-                borderColor: isExpert ? 'rgba(255,255,255,0.15)' : isAdvanced ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.06)',
+                borderColor: isExpert ? 'rgba(222,201,167,0.28)' : isAdvanced ? 'rgba(222,201,167,0.18)' : 'rgba(222,201,167,0.11)',
                 background: isExpert
-                  ? 'radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 70%, transparent 100%)'
+                  ? 'radial-gradient(circle, rgba(222,201,167,0.16) 0%, rgba(222,201,167,0.04) 70%, transparent 100%)'
                   : isAdvanced
-                  ? 'radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 70%, transparent 100%)'
-                  : 'radial-gradient(circle, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 70%, transparent 100%)',
+                  ? 'radial-gradient(circle, rgba(222,201,167,0.1) 0%, rgba(222,201,167,0.03) 70%, transparent 100%)'
+                  : 'radial-gradient(circle, rgba(222,201,167,0.06) 0%, rgba(222,201,167,0.01) 70%, transparent 100%)',
               }}
             >
               <span
@@ -204,7 +204,7 @@ export default function SkillNetwork({ skills, className = '' }: SkillNetworkPro
                 style={{
                   fontSize: isExpert ? '11px' : isAdvanced ? '10px' : '9px',
                   fontWeight: isExpert ? 600 : 400,
-                  color: `rgba(255,255,255,${isExpert ? 0.95 : isAdvanced ? 0.75 : 0.6})`,
+                  color: `rgba(243,234,222,${isExpert ? 0.95 : isAdvanced ? 0.8 : 0.65})`,
                   whiteSpace: 'nowrap',
                   maxWidth: node.size - 6,
                 }}

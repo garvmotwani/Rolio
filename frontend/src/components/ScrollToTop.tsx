@@ -24,7 +24,7 @@ export default function ScrollToTop() {
           whileTap={{ scale: 0.9 }}
           transition={{ type: 'spring', damping: 20, stiffness: 300 }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="fixed bottom-6 left-6 z-[9990] w-10 h-10 rounded-full bg-white/[0.07] backdrop-blur-xl border border-white/10 text-white/50 hover:text-white/80 hover:bg-white/[0.12] flex items-center justify-center transition-colors shadow-lg"
+          className="fixed bottom-6 left-6 z-[9990] w-10 h-10 rounded-full bg-[var(--bg-active)] backdrop-blur-xl border border-[var(--border-primary)] text-[var(--text-tertiary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-active)] flex items-center justify-center transition-colors shadow-lg"
         >
           <ChevronUp size={18} />
         </motion.button>

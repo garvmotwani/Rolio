@@ -37,13 +37,13 @@ export default function GradientBorder({
   return (
     <div
       ref={containerRef}
-      className={`relative rounded-xl ${className}`}
+      className={`relative rounded-sm ${className}`}
       style={{
         padding: `${borderWidth}px`,
-        background: `conic-gradient(from var(--gradient-angle, 0deg), transparent 40%, rgba(255,255,255,0.12) 50%, transparent 60%)`,
+        background: `conic-gradient(from var(--gradient-angle, 0deg), transparent 40%, rgba(222,201,167,0.08) 50%, transparent 60%)`,
       }}
     >
-      <div className="relative rounded-[inherit] bg-[#050505]">
+      <div className="relative rounded-[inherit] bg-[var(--bg-card)]">
         {children}
       </div>
     </div>

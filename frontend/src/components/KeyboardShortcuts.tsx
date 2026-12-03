@@ -44,7 +44,7 @@ export default function KeyboardShortcuts() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setShowSearch(false)}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9990]"
+            className="fixed inset-0 bg-[rgba(10,8,6,0.60)] backdrop-blur-sm z-[9990]"
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: -20 }}
@@ -53,26 +53,26 @@ export default function KeyboardShortcuts() {
             transition={{ type: 'spring', damping: 30, stiffness: 400 }}
             className="fixed top-[20%] left-1/2 -translate-x-1/2 w-full max-w-lg z-[9999] px-4"
           >
-            <form onSubmit={handleSubmit} className="bg-[#0a0a0a] border border-white/10 rounded-2xl shadow-2xl overflow-hidden">
+            <form onSubmit={handleSubmit} className="bg-[var(--bg-tertiary)] border border-[var(--border-primary)] rounded-sm shadow-2xl overflow-hidden">
               <div className="flex items-center gap-3 px-5 py-4">
-                <Search size={18} className="text-white/30 shrink-0" />
+                <Search size={18} className="text-[var(--text-tertiary)] shrink-0" />
                 <input
                   autoFocus
                   value={query}
                   onChange={e => setQuery(e.target.value)}
                   placeholder="Search jobs, skills, companies..."
-                  className="flex-1 bg-transparent text-white/90 text-sm outline-none placeholder:text-white/20"
+                  className="flex-1 bg-transparent text-[var(--text-primary)] text-sm outline-none placeholder:text-[var(--text-muted)]"
                 />
-                <kbd className="hidden sm:inline text-[10px] text-white/20 bg-white/[0.04] border border-white/[0.06] px-1.5 py-0.5 rounded">
+                <kbd className="hidden sm:inline text-[10px] text-[var(--text-muted)] bg-[var(--bg-hover)] border border-[var(--border-secondary)] px-1.5 py-0.5 rounded">
                   ESC
                 </kbd>
               </div>
-              <div className="border-t border-white/[0.04] px-5 py-3 flex items-center justify-between">
-                <div className="flex items-center gap-4 text-[10px] text-white/15">
-                  <span><kbd className="bg-white/[0.04] border border-white/[0.06] px-1 rounded">↵</kbd> to search</span>
-                  <span><kbd className="bg-white/[0.04] border border-white/[0.06] px-1 rounded">ESC</kbd> to close</span>
+              <div className="border-t border-[var(--border-primary)] px-5 py-3 flex items-center justify-between">
+                <div className="flex items-center gap-4 text-[10px] text-[var(--text-muted)]">
+                  <span><kbd className="bg-[var(--bg-hover)] border border-[var(--border-secondary)] px-1 rounded">↵</kbd> to search</span>
+                  <span><kbd className="bg-[var(--bg-hover)] border border-[var(--border-secondary)] px-1 rounded">ESC</kbd> to close</span>
                 </div>
-                <button type="submit" className="text-xs text-white/40 hover:text-white/70 transition-colors">
+                <button type="submit" className="text-xs text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] transition-colors">
                   Search →
                 </button>
               </div>

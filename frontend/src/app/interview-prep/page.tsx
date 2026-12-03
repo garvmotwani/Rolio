@@ -26,14 +26,14 @@ const CATEGORIES = [
 ];
 
 const DIFFICULTY_COLORS: Record<string, string> = {
-  easy: 'bg-emerald-500/10 text-emerald-400/70 border-emerald-500/20',
-  medium: 'bg-amber-500/10 text-amber-400/70 border-amber-500/20',
-  hard: 'bg-red-500/10 text-red-400/70 border-red-500/20',
+  easy: 'bg-[rgb(var(--accent-rgb)/0.10)] text-[rgb(var(--accent-rgb)/0.70)] border-[rgb(var(--border-secondary-rgb)/0.20)]',
+  medium: 'bg-[rgb(var(--ember-rgb)/0.10)] text-[rgb(var(--ember-rgb)/0.70)] border-[rgb(var(--border-secondary-rgb)/0.20)]',
+  hard: 'bg-[rgb(var(--ember-rgb)/0.10)] text-[rgb(var(--ember-rgb)/0.70)] border-[rgb(var(--border-secondary-rgb)/0.20)]',
 };
 
 export default function InterviewPrepPageWrapper() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#050505] flex items-center justify-center"><div className="text-white/40">Loading...</div></div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[var(--bg-card)] flex items-center justify-center"><div className="text-[var(--text-tertiary)]">Loading...</div></div>}>
       <InterviewPrepPage />
     </Suspense>
   );
@@ -132,19 +132,19 @@ function InterviewPrepPage() {
         transition={{ duration: 0.5 }}
       >
         <div className="flex items-center gap-3 mb-8">
-          <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center">
-            <Brain size={18} className="text-white/40" />
+          <div className="w-10 h-10 rounded-sm bg-[var(--bg-hover)] border border-[var(--border-secondary)] flex items-center justify-center">
+            <Brain size={18} className="text-[var(--text-tertiary)]" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Interview Prep</h1>
-            <p className="text-white/25 text-sm">AI-generated flashcards tailored to each role</p>
+            <h1 className="font-serif text-[30px] font-semibold tracking-tight">Interview Prep</h1>
+            <p className="text-[var(--text-muted)] text-sm">AI-generated flashcards tailored to each role</p>
           </div>
         </div>
 
         {cards.length === 0 && !loading ? (
           /* Setup View */
           <div className="max-w-lg mx-auto space-y-4">
-            <div className="bg-[#050505] border border-white/[0.04] rounded-xl p-5">
+            <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm p-5">
               <h3 className="text-[13px] font-semibold mb-3">Select Application</h3>
               {fetching ? (
                 <div className="skeleton h-10 rounded-lg" />
@@ -155,7 +155,7 @@ function InterviewPrepPage() {
                     const app = applications.find(a => a.job_id === parseInt(e.target.value));
                     setSelectedJob(app || null);
                   }}
-                  className="w-full bg-[#0a0a0a] border border-white/[0.06] rounded-lg px-3 py-2.5 text-sm text-white/70 outline-none focus:border-white/[0.12] transition-colors appearance-none"
+                  className="w-full bg-[var(--bg-tertiary)] border border-[var(--border-secondary)] rounded-lg px-3 py-2.5 text-sm text-[var(--text-secondary)] outline-none focus:border-[var(--border-secondary)] transition-colors appearance-none"
                 >
                   <option value="">Choose a job...</option>
                   {applications.map(app => (
@@ -167,7 +167,7 @@ function InterviewPrepPage() {
               )}
             </div>
 
-            <div className="bg-[#050505] border border-white/[0.04] rounded-xl p-5">
+            <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm p-5">
               <h3 className="text-[13px] font-semibold mb-3">Category</h3>
               <div className="grid grid-cols-2 gap-2">
                 {CATEGORIES.map(c => (
@@ -176,8 +176,8 @@ function InterviewPrepPage() {
                     onClick={() => setCategory(c.value)}
                     className={`flex items-center gap-2 p-3 rounded-lg border transition-all text-sm ${
                       category === c.value
-                        ? 'bg-white/[0.06] border-white/[0.12] text-white/80'
-                        : 'border-white/[0.04] text-white/40 hover:border-white/[0.08]'
+                        ? 'bg-[var(--bg-active)] border-[var(--border-secondary)] text-[var(--text-primary)]'
+                        : 'border-[var(--border-primary)] text-[var(--text-tertiary)] hover:border-[var(--border-secondary)]'
                     }`}
                   >
                     <c.icon size={14} />
@@ -190,7 +190,7 @@ function InterviewPrepPage() {
             <button
               onClick={generate}
               disabled={!selectedJob}
-              className="w-full bg-white text-black py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 hover:bg-white/90 transition-colors disabled:opacity-30 press-scale"
+              className="w-full bg-[var(--accent)] text-[var(--text-inverse)] py-3 rounded-sm font-semibold text-sm flex items-center justify-center gap-2 hover:bg-[var(--text-primary)] transition-colors disabled:opacity-30 press-scale"
             >
               <Sparkles size={16} /> Generate Flashcards
             </button>
@@ -198,12 +198,12 @@ function InterviewPrepPage() {
         ) : loading ? (
           /* Loading with streaming text */
           <div className="flex flex-col items-center justify-center py-20">
-            <Loader2 size={32} className="text-white/20 animate-spin mb-4" />
-            <p className="text-sm text-white/30 mb-4">Generating interview questions...</p>
+            <Loader2 size={32} className="text-[var(--text-muted)] animate-spin mb-4" />
+            <p className="text-sm text-[var(--text-tertiary)] mb-4">Generating interview questions...</p>
             {streamingText && (
-              <div className="max-w-lg mx-auto bg-[#050505] border border-white/[0.04] rounded-xl p-5">
-                <p className="text-xs text-white/20 uppercase tracking-wider mb-2">AI Response</p>
-                <p className="text-sm text-white/40 font-mono leading-relaxed whitespace-pre-wrap max-h-48 overflow-y-auto">
+              <div className="max-w-lg mx-auto bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm p-5">
+                <p className="text-xs text-[var(--text-muted)] uppercase tracking-wider mb-2">AI Response</p>
+                <p className="text-sm text-[var(--text-tertiary)] font-mono leading-relaxed whitespace-pre-wrap max-h-48 overflow-y-auto">
                   {streamingText}
                   <span className="animate-pulse">|</span>
                 </p>
@@ -216,31 +216,31 @@ function InterviewPrepPage() {
             {/* Progress */}
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
-                <span className="text-sm text-white/40">
+                <span className="text-sm text-[var(--text-tertiary)]">
                   {currentIndex + 1} / {cards.length}
                 </span>
-                <div className="w-32 h-1 bg-white/[0.04] rounded-full overflow-hidden">
+                <div className="w-32 h-1 bg-[var(--bg-hover)] rounded-full overflow-hidden">
                   <motion.div
-                    className="h-full bg-white/30 rounded-full"
+                    className="h-full bg-[var(--bg-active)] rounded-full"
                     animate={{ width: `${progress * 100}%` }}
                     transition={{ duration: 0.3 }}
                   />
                 </div>
                 {correctCount > 0 && (
-                  <span className="text-xs text-emerald-400/60">{correctCount} correct</span>
+                  <span className="text-xs text-[rgb(var(--accent-rgb)/0.60)]">{correctCount} correct</span>
                 )}
               </div>
               <div className="flex items-center gap-2">
                 <button
                   onClick={reset}
-                  className="p-2 rounded-lg hover:bg-white/[0.05] transition-colors"
+                  className="p-2 rounded-lg hover:bg-[var(--bg-hover)] transition-colors"
                   title="Reset"
                 >
-                  <RotateCcw size={14} className="text-white/30" />
+                  <RotateCcw size={14} className="text-[var(--text-tertiary)]" />
                 </button>
                 <button
                   onClick={() => { setCards([]); setSelectedJob(null); }}
-                  className="text-xs text-white/30 hover:text-white/50 transition-colors"
+                  className="text-xs text-[var(--text-tertiary)] hover:text-[var(--text-tertiary)] transition-colors"
                 >
                   New job
                 </button>
@@ -250,7 +250,7 @@ function InterviewPrepPage() {
             {/* Flashcard */}
             <div className="perspective-1000">
               <motion.div
-                className={`relative w-full min-h-[350px] cursor-pointer rounded-2xl ${
+                className={`relative w-full min-h-[350px] cursor-pointer rounded-sm ${
                   flipped ? '' : ''
                 }`}
                 onClick={() => !flipped && setFlipped(true)}
@@ -264,7 +264,7 @@ function InterviewPrepPage() {
                       animate={{ opacity: 1, rotateY: 0 }}
                       exit={{ opacity: 0, rotateY: 90 }}
                       transition={{ duration: 0.3 }}
-                      className="absolute inset-0 bg-[#050505] border border-white/[0.06] rounded-2xl p-8 flex flex-col"
+                      className="absolute inset-0 bg-[var(--bg-card)] border border-[var(--border-secondary)] rounded-sm p-8 flex flex-col"
                     >
                       <div className="flex items-center gap-2 mb-6">
                         <span className={`text-[10px] px-2 py-0.5 rounded-full border ${
@@ -272,16 +272,16 @@ function InterviewPrepPage() {
                         }`}>
                           {cards[currentIndex]?.difficulty}
                         </span>
-                        <span className="text-[10px] text-white/20 capitalize">
+                        <span className="text-[10px] text-[var(--text-muted)] capitalize">
                           {cards[currentIndex]?.category}
                         </span>
                       </div>
                       <div className="flex-1 flex items-center justify-center">
-                        <h2 className="text-xl font-semibold text-white/80 text-center leading-relaxed">
+                        <h2 className="text-xl font-semibold text-[var(--text-primary)] text-center leading-relaxed">
                           {cards[currentIndex]?.question}
                         </h2>
                       </div>
-                      <p className="text-xs text-white/15 text-center mt-4">Click to reveal answer</p>
+                      <p className="text-xs text-[var(--text-muted)] text-center mt-4">Click to reveal answer</p>
                     </motion.div>
                   ) : (
                     <motion.div
@@ -290,13 +290,13 @@ function InterviewPrepPage() {
                       animate={{ opacity: 1, rotateY: 0 }}
                       exit={{ opacity: 0, rotateY: 90 }}
                       transition={{ duration: 0.3 }}
-                      className="absolute inset-0 bg-[#050505] border border-white/[0.08] rounded-2xl p-8 flex flex-col"
+                      className="absolute inset-0 bg-[var(--bg-card)] border border-[var(--border-secondary)] rounded-sm p-8 flex flex-col"
                     >
                       <div className="flex items-center gap-2 mb-4">
-                        <span className="text-[10px] text-white/30 uppercase tracking-wider">Answer</span>
+                        <span className="text-[10px] text-[var(--text-tertiary)] uppercase tracking-wider">Answer</span>
                       </div>
                       <div className="flex-1 flex items-center">
-                        <p className="text-sm text-white/60 leading-relaxed">
+                        <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
                           {cards[currentIndex]?.answer}
                         </p>
                       </div>
@@ -315,13 +315,13 @@ function InterviewPrepPage() {
               >
                 <button
                   onClick={() => markReviewed('skip')}
-                  className="flex items-center gap-2 px-6 py-3 rounded-xl border border-white/[0.06] hover:border-white/[0.12] text-sm text-white/40 hover:text-white/60 transition-all"
+                  className="flex items-center gap-2 px-6 py-3 rounded-sm border border-[var(--border-secondary)] hover:border-[var(--border-secondary)] text-sm text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] transition-all"
                 >
                   <X size={16} /> Skip
                 </button>
                 <button
                   onClick={() => markReviewed('correct')}
-                  className="flex items-center gap-2 px-8 py-3 rounded-xl bg-white/[0.08] hover:bg-white/[0.12] border border-white/[0.08] text-sm text-white/70 hover:text-white/90 transition-all"
+                  className="flex items-center gap-2 px-8 py-3 rounded-sm bg-[var(--bg-active)] hover:bg-[var(--accent-muted)] border border-[var(--border-secondary)] text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all"
                 >
                   <Check size={16} /> Got it
                 </button>
@@ -333,9 +333,9 @@ function InterviewPrepPage() {
               <button
                 onClick={() => { if (currentIndex > 0) { setFlipped(false); setCurrentIndex(prev => prev - 1); } }}
                 disabled={currentIndex === 0}
-                className="p-2 rounded-lg hover:bg-white/[0.05] transition-colors disabled:opacity-20"
+                className="p-2 rounded-lg hover:bg-[var(--bg-hover)] transition-colors disabled:opacity-20"
               >
-                <ChevronLeft size={18} className="text-white/40" />
+                <ChevronLeft size={18} className="text-[var(--text-tertiary)]" />
               </button>
 
               {/* Card indicators */}
@@ -345,10 +345,10 @@ function InterviewPrepPage() {
                     key={i}
                     onClick={() => { setFlipped(false); setCurrentIndex(i); }}
                     className={`w-2 h-2 rounded-full transition-all ${
-                      i === currentIndex ? 'bg-white/40 scale-125' :
-                      reviewed[i] === 'correct' ? 'bg-emerald-400/50' :
-                      reviewed[i] === 'skip' ? 'bg-white/10' :
-                      'bg-white/[0.08]'
+                      i === currentIndex ? 'bg-[var(--bg-active)] scale-125' :
+                      reviewed[i] === 'correct' ? 'bg-[rgb(var(--accent-rgb)/0.50)]' :
+                      reviewed[i] === 'skip' ? 'bg-[var(--bg-active)]' :
+                      'bg-[var(--bg-active)]'
                     }`}
                   />
                 ))}
@@ -357,9 +357,9 @@ function InterviewPrepPage() {
               <button
                 onClick={() => { if (currentIndex < cards.length - 1) { setFlipped(false); setCurrentIndex(prev => prev + 1); } }}
                 disabled={currentIndex === cards.length - 1}
-                className="p-2 rounded-lg hover:bg-white/[0.05] transition-colors disabled:opacity-20"
+                className="p-2 rounded-lg hover:bg-[var(--bg-hover)] transition-colors disabled:opacity-20"
               >
-                <ChevronRight size={18} className="text-white/40" />
+                <ChevronRight size={18} className="text-[var(--text-tertiary)]" />
               </button>
             </div>
           </div>

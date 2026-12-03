@@ -2,13 +2,15 @@
 
 import { motion } from 'framer-motion';
 
+/* Night Press status ramp: neutral steps for progress, cream for momentum,
+   a filled cream pill for the offer, ember for the rejection. */
 const statusStyles: Record<string, { bg: string; text: string; dot: string; glow?: string }> = {
-  applied: { bg: 'bg-white/[0.06]', text: 'text-white/50', dot: 'bg-white/40' },
-  screening: { bg: 'bg-purple-500/10', text: 'text-purple-300/80', dot: 'bg-purple-400', glow: 'shadow-[0_0_8px_rgba(168,85,247,0.15)]' },
-  interview: { bg: 'bg-blue-500/10', text: 'text-blue-300/80', dot: 'bg-blue-400', glow: 'shadow-[0_0_8px_rgba(96,165,250,0.2)]' },
-  offer: { bg: 'bg-emerald-500/10', text: 'text-emerald-300/80', dot: 'bg-emerald-400', glow: 'shadow-[0_0_8px_rgba(52,211,153,0.2)]' },
-  rejected: { bg: 'bg-red-500/8', text: 'text-red-300/60', dot: 'bg-red-400/60' },
-  withdrawn: { bg: 'bg-white/[0.03]', text: 'text-white/25', dot: 'bg-white/15' },
+  applied: { bg: 'bg-[var(--bg-hover)]', text: 'text-[var(--text-secondary)]', dot: 'bg-[var(--text-tertiary)]' },
+  screening: { bg: 'bg-[var(--bg-hover)]', text: 'text-[var(--accent)]', dot: 'bg-[var(--accent)]', glow: 'shadow-[0_0_8px_rgba(222,201,167,0.14)]' },
+  interview: { bg: 'bg-[var(--bg-hover)]', text: 'text-[var(--accent)]', dot: 'bg-[var(--accent)]', glow: 'shadow-[0_0_8px_rgba(222,201,167,0.2)]' },
+  offer: { bg: 'bg-[var(--accent)]', text: 'text-[var(--text-inverse)]', dot: 'bg-[var(--text-inverse)]', glow: 'shadow-[0_0_10px_rgba(222,201,167,0.28)]' },
+  rejected: { bg: 'bg-[var(--bg-hover)]', text: 'text-[var(--ember)]', dot: 'bg-[var(--ember)]' },
+  withdrawn: { bg: 'bg-[var(--bg-hover)]', text: 'text-[var(--text-muted)]', dot: 'bg-[var(--text-muted)]' },
 };
 
 interface AnimatedStatusPillProps {

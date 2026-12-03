@@ -73,7 +73,7 @@ function ResetForm() {
     <div className="min-h-screen flex items-center justify-center px-6 relative">
       <FloatingOrbs count={3} className="opacity-30" />
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-white/[0.01] rounded-full blur-[100px]" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-[var(--bg-hover)] rounded-full blur-[100px]" />
       </div>
 
       <motion.div
@@ -82,21 +82,21 @@ function ResetForm() {
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         className="w-full max-w-md relative z-10"
       >
-        <AnimatedBorder className="rounded-2xl" speed={1.5}>
-          <div className="bg-black rounded-2xl px-8 py-10 md:px-10">
+        <AnimatedBorder className="rounded-sm" speed={1.5}>
+          <div className="bg-[var(--bg-card)] rounded-sm px-8 py-10 md:px-10">
             <motion.div variants={formItem} initial="hidden" animate="show">
-              <Link href="/" className="text-xl font-bold tracking-tight inline-block mb-10">
-                RO<span className="text-white/30">LIO</span>
+              <Link href="/" className="font-serif text-[22px] font-semibold tracking-tight inline-block mb-10">
+                RO<span className="text-[var(--text-tertiary)]">LIO</span>
               </Link>
               {success ? (
                 <>
-                  <h1 className="text-4xl font-bold tracking-tight">All set</h1>
-                  <p className="text-sm text-white/30 mt-3">Your password has been updated.</p>
+                  <h1 className="font-serif text-[34px] font-semibold tracking-tight">All set</h1>
+                  <p className="text-sm text-[var(--text-tertiary)] mt-3">Your password has been updated.</p>
                 </>
               ) : (
                 <>
-                  <h1 className="text-4xl font-bold tracking-tight">Set a new password</h1>
-                  <p className="text-sm text-white/30 mt-3">
+                  <h1 className="font-serif text-[34px] font-semibold tracking-tight">Set a new password</h1>
+                  <p className="text-sm text-[var(--text-tertiary)] mt-3">
                     Choose a strong password — at least 8 characters.
                   </p>
                 </>
@@ -110,16 +110,16 @@ function ResetForm() {
                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                 className="mt-10 space-y-5"
               >
-                <div className="flex items-start gap-3 p-4 border border-white/[0.06] rounded-xl bg-white/[0.02]">
-                  <CheckCircle2 size={18} className="text-white/60 mt-0.5 shrink-0" />
-                  <p className="text-sm text-white/50 leading-relaxed">
+                <div className="flex items-start gap-3 p-4 border border-[var(--border-secondary)] rounded-sm bg-[var(--bg-hover)]">
+                  <CheckCircle2 size={18} className="text-[var(--text-secondary)] mt-0.5 shrink-0" />
+                  <p className="text-sm text-[var(--text-tertiary)] leading-relaxed">
                     For security, you&apos;ve been signed out of all devices. Sign in with
                     your new password to continue.
                   </p>
                 </div>
                 <button
                   onClick={() => router.push('/login')}
-                  className="btn-premium w-full bg-white text-black py-3.5 rounded-full font-semibold text-sm flex items-center justify-center gap-2"
+                  className="btn-premium w-full bg-[var(--accent)] text-[var(--text-inverse)] py-3.5 rounded-full font-semibold text-sm flex items-center justify-center gap-2"
                 >
                   Sign in
                   <ArrowRight size={16} />
@@ -137,12 +137,12 @@ function ResetForm() {
                   <motion.div
                     initial={{ opacity: 0, y: -5 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="flex items-start gap-3 p-4 border border-white/[0.06] rounded-xl bg-white/[0.02]"
+                    className="flex items-start gap-3 p-4 border border-[var(--border-secondary)] rounded-sm bg-[var(--bg-hover)]"
                   >
-                    <XCircle size={18} className="text-white/40 mt-0.5 shrink-0" />
-                    <div className="text-sm text-white/50 leading-relaxed">
+                    <XCircle size={18} className="text-[var(--text-tertiary)] mt-0.5 shrink-0" />
+                    <div className="text-sm text-[var(--text-tertiary)] leading-relaxed">
                       {error}
-                      <Link href="/forgot-password" className="block mt-2 text-white/70 hover:text-white underline underline-offset-4 decoration-white/20">
+                      <Link href="/forgot-password" className="block mt-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-4 decoration-white/20">
                         Request a new link
                       </Link>
                     </div>
@@ -152,11 +152,11 @@ function ResetForm() {
                 {!invalid && (
                   <>
                     <motion.div variants={formItem}>
-                      <label htmlFor="reset-password" className="block text-[11px] text-white/25 mb-2 uppercase tracking-wider">
+                      <label htmlFor="reset-password" className="block text-[11px] text-[var(--text-muted)] mb-2 uppercase tracking-wider">
                         New password
                       </label>
                       <div className="relative">
-                        <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/20" />
+                        <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
                         <input
                           id="reset-password"
                           type="password"
@@ -171,11 +171,11 @@ function ResetForm() {
                       </div>
                     </motion.div>
                     <motion.div variants={formItem}>
-                      <label htmlFor="reset-confirm" className="block text-[11px] text-white/25 mb-2 uppercase tracking-wider">
+                      <label htmlFor="reset-confirm" className="block text-[11px] text-[var(--text-muted)] mb-2 uppercase tracking-wider">
                         Confirm password
                       </label>
                       <div className="relative">
-                        <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/20" />
+                        <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
                         <input
                           id="reset-confirm"
                           type="password"
@@ -194,7 +194,7 @@ function ResetForm() {
                       <motion.p
                         initial={{ opacity: 0, y: -5, scale: 0.98 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        className="text-sm text-white/60 bg-white/5 border border-white/10 rounded-lg px-4 py-3"
+                        className="text-sm text-[var(--text-secondary)] bg-[var(--bg-active)] border border-[var(--border-primary)] rounded-lg px-4 py-3"
                       >
                         {error}
                       </motion.p>
@@ -204,7 +204,7 @@ function ResetForm() {
                       <button
                         type="submit"
                         disabled={isLoading}
-                        className="btn-premium btn-glow w-full bg-white text-black py-3.5 rounded-full font-semibold text-sm flex items-center justify-center gap-2 disabled:opacity-50"
+                        className="btn-premium btn-glow w-full bg-[var(--accent)] text-[var(--text-inverse)] py-3.5 rounded-full font-semibold text-sm flex items-center justify-center gap-2 disabled:opacity-50"
                       >
                         {isLoading ? <Loader2 size={16} className="animate-spin" /> : null}
                         Update password

@@ -3,29 +3,41 @@
 @tailwind utilities;
 
 /* ─── Theme Variables (Dark Only) ─── */
+/* ─── Night Press theme tokens ─── */
 :root {
-  --bg-primary: #000000;
-  --bg-secondary: #050505;
-  --bg-tertiary: #080808;
-  --bg-input: #080808;
-  --bg-card: #050505;
-  --bg-hover: rgba(255,255,255,0.03);
-  --bg-active: rgba(255,255,255,0.08);
-  --border-primary: rgba(255,255,255,0.04);
-  --border-secondary: rgba(255,255,255,0.08);
-  --border-focus: rgba(255,255,255,0.35);
-  --text-primary: #ffffff;
-  --text-secondary: rgba(255,255,255,0.65);
-  --text-tertiary: rgba(255,255,255,0.35);
-  --text-muted: rgba(255,255,255,0.2);
-  --text-inverse: #000000;
-  --accent: #ffffff;
-  --accent-muted: rgba(255,255,255,0.1);
-  --scrollbar-thumb: rgba(255,255,255,0.08);
-  --scrollbar-hover: rgba(255,255,255,0.15);
-  --selection-bg: #ffffff;
-  --selection-text: #000000;
-  --card-shadow: rgba(0,0,0,0.4);
+  --bg-primary: #16130f;
+  --bg-secondary: #191510;
+  --bg-tertiary: #1e1a15;
+  --bg-input: #1b1712;
+  --bg-card: #1e1a15;
+  --bg-hover: rgba(243,234,222,0.045);
+  --bg-active: rgba(243,234,222,0.1);
+  --border-primary: rgba(222,201,167,0.11);
+  --border-secondary: rgba(222,201,167,0.2);
+  --border-focus: rgba(222,201,167,0.45);
+  --text-primary: #f3eade;
+  --text-secondary: rgba(243,234,222,0.74);
+  --text-tertiary: rgba(243,234,222,0.62);
+  --text-muted: rgba(243,234,222,0.5);
+  --text-inverse: #191510;
+  --accent: #dec9a7;
+  --accent-muted: rgba(222,201,167,0.14);
+  --scrollbar-thumb: rgba(222,201,167,0.14);
+  --scrollbar-hover: rgba(222,201,167,0.26);
+  --selection-bg: #dec9a7;
+  --selection-text: #191510;
+  --card-shadow: rgba(0,0,0,0.55);
+  --ember: #e8916f;
+  --serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+  /* RGB channels so Tailwind opacity modifiers work on these colours */
+  --accent-rgb: 222 201 167;
+  --bg-active-rgb: 243 234 222;
+  --border-secondary-rgb: 222 201 167;
+  --text-secondary-rgb: 243 234 222;
+  --ember-rgb: 232 145 111;
+  --text-primary-rgb: 243 234 222;
+  --bg-primary-rgb: 22 19 15;
+  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 * {
@@ -41,7 +53,8 @@ html {
 body {
   background: var(--bg-primary);
   color: var(--text-primary);
-  font-family: var(--font-geist-sans, 'Inter', system-ui, -apple-system, sans-serif);
+  font-family: var(--serif);
+  font-feature-settings: 'liga' 1, 'kern' 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -85,7 +98,7 @@ input, textarea, select {
   outline: none;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   width: 100%;
-  font-family: inherit;
+  font-family: var(--font-ui);
 }
 
 input:hover, textarea:hover, select:hover {
@@ -94,8 +107,8 @@ input:hover, textarea:hover, select:hover {
 
 /* Dark dropdown options — prevents white-on-white in native select popups */
 select option {
-  background-color: #050505;
-  color: rgba(255, 255, 255, 0.8);
+  background-color: #1e1a15;
+  color: rgba(243, 234, 222, 0.85);
 }
 
 input:focus, textarea:focus, select:focus {
@@ -119,7 +132,7 @@ button {
   cursor: pointer;
   border: none;
   background: none;
-  font-family: inherit;
+  font-family: var(--font-ui);
 }
 
 /* ─── Premium Section Card ─── */
@@ -148,15 +161,16 @@ button {
 }
 
 .page-title {
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
 }
 
 @media (min-width: 768px) {
   .page-title {
-    font-size: 30px;
+    font-size: 32px;
   }
 }
 
@@ -270,7 +284,7 @@ button {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+  background: linear-gradient(135deg, rgba(222,201,167,0.14) 0%, transparent 50%);
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -457,11 +471,11 @@ button {
   letter-spacing: 0.01em;
 }
 
-.badge-applied { background: var(--accent-muted); color: var(--text-secondary); }
-.badge-screening { background: rgba(147,130,255,0.1); color: rgba(147,130,255,0.8); }
-.badge-interview { background: rgba(96,165,250,0.1); color: rgba(96,165,250,0.8); }
-.badge-offer { background: rgba(52,211,153,0.1); color: rgba(52,211,153,0.8); }
-.badge-rejected { background: rgba(239,68,68,0.08); color: rgba(239,68,68,0.6); }
+.badge-applied { background: var(--bg-hover); color: var(--text-secondary); }
+.badge-screening { background: var(--bg-hover); color: var(--text-secondary); }
+.badge-interview { background: var(--bg-hover); color: var(--accent); }
+.badge-offer { background: var(--accent); color: var(--text-inverse); }
+.badge-rejected { background: var(--bg-hover); color: var(--ember); }
 .badge-withdrawn { background: var(--bg-hover); color: var(--text-muted); }
 
 /* ─── Timeline ─── */
@@ -631,8 +645,8 @@ button {
   position: absolute;
   top: -100px;
   left: 0;
-  background: white;
-  color: black;
+  background: var(--accent);
+  color: var(--text-inverse);
   padding: 0.5rem 1rem;
   z-index: 9999;
   transition: top 0.2s;
@@ -783,4 +797,81 @@ button {
 }
 .animate-gradient-shift {
   animation: gradientShift 20s ease infinite;
+}
+
+/* ─── Night Press ───────────────────────────────────────────────
+   All tokens above are the Night Press palette: warm charcoal stock,
+   cream ink, one ember accent for scores and warnings. These helpers
+   keep type consistent: serif for reading, sans for controls. */
+.np-heading {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.np-label {
+  font-family: var(--font-ui);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.np-rule {
+  height: 1px;
+  background: var(--border-primary);
+}
+
+.np-stamp {
+  font-family: var(--font-geist-mono, 'Courier New', monospace);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ember);
+  border: 1px solid rgba(232, 145, 111, 0.32);
+  border-radius: 2px;
+  padding: 5px 8px;
+  display: inline-block;
+  text-align: center;
+}
+
+.np-stamp small {
+  display: block;
+  margin-top: 2px;
+  font-size: 7.5px;
+  letter-spacing: 0.16em;
+  font-weight: 400;
+  opacity: 0.72;
+}
+
+.np-meter {
+  height: 4px;
+  background: var(--bg-active);
+  overflow: hidden;
+}
+
+.np-meter > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.np-meter.ember > span {
+  background: var(--ember);
+}
+
+.np-chip {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  border: 1px solid var(--border-primary);
+  border-radius: 2px;
+  padding: 3px 7px;
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-text);
 }

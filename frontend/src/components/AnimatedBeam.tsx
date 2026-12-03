@@ -18,12 +18,12 @@ export default function AnimatedBeam({
   return (
     <div className={`relative ${isHorizontal ? 'h-px w-full' : 'w-px h-full'} ${className}`}>
       {/* Background */}
-      <div className="absolute inset-0 bg-white/[0.04]" />
+      <div className="absolute inset-0 bg-[var(--bg-hover)]" />
       {/* Animated beam */}
       <motion.div
         className="absolute"
         style={{
-          background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent)',
+          background: 'linear-gradient(90deg, transparent, rgba(222,201,167,0.08), transparent)',
           ...(isHorizontal
             ? { top: 0, left: 0, height: '100%', width: '40%' }
             : { left: 0, top: 0, width: '100%', height: '40%' }),

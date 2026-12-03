@@ -97,24 +97,24 @@ export default function AiChatPage() {
       <motion.div variants={container} initial="hidden" animate="show" className="flex flex-col h-full">
         {/* Header */}
         <motion.div variants={item} className="mb-6">
-          <h1 className="text-2xl font-bold tracking-tight flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/[0.06] flex items-center justify-center">
-              <Bot size={18} className="text-white/50" />
+          <h1 className="font-serif text-[30px] font-semibold tracking-tight flex items-center gap-3">
+            <div className="w-9 h-9 rounded-sm bg-[var(--bg-active)] border border-[var(--border-secondary)] flex items-center justify-center">
+              <Bot size={18} className="text-[var(--text-tertiary)]" />
             </div>
             Career Assistant
           </h1>
-          <p className="text-white/25 text-sm mt-1.5">Powered by Nemotron AI • Context-aware of your profile and matches</p>
+          <p className="text-[var(--text-muted)] text-sm mt-1.5">Powered by Nemotron AI • Context-aware of your profile and matches</p>
         </motion.div>
 
         {/* Messages */}
         <motion.div variants={item} className="flex-1 overflow-y-auto space-y-4 mb-4 scrollbar-thin pr-1">
           {messages.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-center">
-              <div className="w-16 h-16 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-center mb-5">
-                <Sparkles size={28} className="text-white/20" />
+              <div className="w-16 h-16 rounded-sm bg-[var(--bg-hover)] border border-[var(--border-secondary)] flex items-center justify-center mb-5">
+                <Sparkles size={28} className="text-[var(--text-muted)]" />
               </div>
-              <h2 className="text-lg font-semibold text-white/70 mb-2">Ask anything about your career</h2>
-              <p className="text-sm text-white/25 max-w-md mb-8">
+              <h2 className="text-lg font-semibold text-[var(--text-secondary)] mb-2">Ask anything about your career</h2>
+              <p className="text-sm text-[var(--text-muted)] max-w-md mb-8">
                 I know your skills, experience, and job matches. Ask me for personalized career advice.
               </p>
 
@@ -126,10 +126,10 @@ export default function AiChatPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 + i * 0.08 }}
                     onClick={() => sendMessage(qp.prompt)}
-                    className="flex items-center gap-3 bg-[#050505] border border-white/[0.04] hover:border-white/[0.1] rounded-xl p-4 text-left transition-all duration-300 group press-scale"
+                    className="flex items-center gap-3 bg-[var(--bg-card)] border border-[var(--border-primary)] hover:border-[var(--border-secondary)] rounded-sm p-4 text-left transition-all duration-300 group press-scale"
                   >
-                    <qp.icon size={16} className="text-white/20 group-hover:text-white/40 transition-colors flex-shrink-0" />
-                    <span className="text-sm text-white/35 group-hover:text-white/60 transition-colors">{qp.label}</span>
+                    <qp.icon size={16} className="text-[var(--text-muted)] group-hover:text-[var(--text-tertiary)] transition-colors flex-shrink-0" />
+                    <span className="text-sm text-[var(--text-tertiary)] group-hover:text-[var(--text-secondary)] transition-colors">{qp.label}</span>
                   </motion.button>
                 ))}
               </div>
@@ -145,20 +145,20 @@ export default function AiChatPage() {
                   className={`flex gap-3 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   {msg.role === 'assistant' && (
-                    <div className="w-7 h-7 rounded-lg bg-white/[0.04] border border-white/[0.06] flex items-center justify-center flex-shrink-0 mt-1">
-                      <Bot size={14} className="text-white/30" />
+                    <div className="w-7 h-7 rounded-lg bg-[var(--bg-hover)] border border-[var(--border-secondary)] flex items-center justify-center flex-shrink-0 mt-1">
+                      <Bot size={14} className="text-[var(--text-tertiary)]" />
                     </div>
                   )}
-                  <div className={`max-w-[80%] rounded-xl px-4 py-3 ${
+                  <div className={`max-w-[80%] rounded-sm px-4 py-3 ${
                     msg.role === 'user'
-                      ? 'bg-white/[0.08] border border-white/[0.06] text-white/90'
-                      : 'bg-[#050505] border border-white/[0.04] text-white/70'
+                      ? 'bg-[var(--bg-active)] border border-[var(--border-secondary)] text-[var(--text-primary)]'
+                      : 'bg-[var(--bg-card)] border border-[var(--border-primary)] text-[var(--text-secondary)]'
                   }`}>
                     <p className="text-sm leading-relaxed whitespace-pre-wrap">{msg.content}</p>
                   </div>
                   {msg.role === 'user' && (
-                    <div className="w-7 h-7 rounded-lg bg-white/[0.08] border border-white/[0.06] flex items-center justify-center flex-shrink-0 mt-1">
-                      <User size={14} className="text-white/40" />
+                    <div className="w-7 h-7 rounded-lg bg-[var(--bg-active)] border border-[var(--border-secondary)] flex items-center justify-center flex-shrink-0 mt-1">
+                      <User size={14} className="text-[var(--text-tertiary)]" />
                     </div>
                   )}
                 </motion.div>
@@ -172,11 +172,11 @@ export default function AiChatPage() {
               animate={{ opacity: 1 }}
               className="flex gap-3"
             >
-              <div className="w-7 h-7 rounded-lg bg-white/[0.04] border border-white/[0.06] flex items-center justify-center flex-shrink-0">
-                <Bot size={14} className="text-white/30" />
+              <div className="w-7 h-7 rounded-lg bg-[var(--bg-hover)] border border-[var(--border-secondary)] flex items-center justify-center flex-shrink-0">
+                <Bot size={14} className="text-[var(--text-tertiary)]" />
               </div>
-              <div className="bg-[#050505] border border-white/[0.04] rounded-xl px-4 py-3">
-                <div className="flex items-center gap-2 text-sm text-white/30">
+              <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm px-4 py-3">
+                <div className="flex items-center gap-2 text-sm text-[var(--text-tertiary)]">
                   <Loader2 size={14} className="animate-spin" />
                   Thinking...
                 </div>
@@ -190,7 +190,7 @@ export default function AiChatPage() {
         {/* Input */}
         <motion.div variants={item}>
           <form onSubmit={handleSubmit} className="relative">
-            <div className="flex items-center bg-[#050505] border border-white/[0.06] rounded-xl overflow-hidden focus-within:border-white/[0.12] transition-colors duration-300">
+            <div className="flex items-center bg-[var(--bg-card)] border border-[var(--border-secondary)] rounded-sm overflow-hidden focus-within:border-[var(--border-secondary)] transition-colors duration-300">
               <input
                 ref={inputRef}
                 type="text"
@@ -198,14 +198,14 @@ export default function AiChatPage() {
                 onChange={e => setInput(e.target.value)}
                 placeholder="Ask about jobs, skills, interviews..."
                 disabled={loading}
-                className="flex-1 bg-transparent px-4 py-3.5 text-sm text-white/80 placeholder:text-white/20 outline-none disabled:opacity-50"
+                className="flex-1 bg-transparent px-4 py-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none disabled:opacity-50"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || loading}
-                className="p-3 mr-1 rounded-lg hover:bg-white/[0.05] transition-colors disabled:opacity-20"
+                className="p-3 mr-1 rounded-lg hover:bg-[var(--bg-hover)] transition-colors disabled:opacity-20"
               >
-                <Send size={16} className="text-white/40" />
+                <Send size={16} className="text-[var(--text-tertiary)]" />
               </button>
             </div>
           </form>

@@ -45,7 +45,7 @@ export default function ForgotPasswordPage() {
     <div className="min-h-screen flex items-center justify-center px-6 relative">
       <FloatingOrbs count={3} className="opacity-30" />
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-white/[0.01] rounded-full blur-[100px]" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-[var(--bg-hover)] rounded-full blur-[100px]" />
       </div>
 
       <motion.div
@@ -54,14 +54,14 @@ export default function ForgotPasswordPage() {
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         className="w-full max-w-md relative z-10"
       >
-        <AnimatedBorder className="rounded-2xl" speed={1.5}>
-          <div className="bg-black rounded-2xl px-8 py-10 md:px-10">
+        <AnimatedBorder className="rounded-sm" speed={1.5}>
+          <div className="bg-[var(--bg-card)] rounded-sm px-8 py-10 md:px-10">
             <motion.div variants={formItem} initial="hidden" animate="show">
-              <Link href="/" className="text-xl font-bold tracking-tight inline-block mb-10">
-                RO<span className="text-white/30">LIO</span>
+              <Link href="/" className="font-serif text-[22px] font-semibold tracking-tight inline-block mb-10">
+                RO<span className="text-[var(--text-tertiary)]">LIO</span>
               </Link>
-              <h1 className="text-4xl font-bold tracking-tight">Forgot password</h1>
-              <p className="text-sm text-white/30 mt-3">
+              <h1 className="font-serif text-[34px] font-semibold tracking-tight">Forgot password</h1>
+              <p className="text-sm text-[var(--text-tertiary)] mt-3">
                 {sent
                   ? "Check your inbox for the reset link."
                   : "Enter your email and we'll send you a reset link."}
@@ -75,26 +75,26 @@ export default function ForgotPasswordPage() {
                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                 className="mt-10 space-y-5"
               >
-                <div className="flex items-start gap-3 p-4 border border-white/[0.06] rounded-xl bg-white/[0.02]">
-                  <CheckCircle2 size={18} className="text-white/60 mt-0.5 shrink-0" />
-                  <p className="text-sm text-white/50 leading-relaxed">
-                    If an account exists for <span className="text-white/80">{email}</span>,
+                <div className="flex items-start gap-3 p-4 border border-[var(--border-secondary)] rounded-sm bg-[var(--bg-hover)]">
+                  <CheckCircle2 size={18} className="text-[var(--text-secondary)] mt-0.5 shrink-0" />
+                  <p className="text-sm text-[var(--text-tertiary)] leading-relaxed">
+                    If an account exists for <span className="text-[var(--text-primary)]">{email}</span>,
                     a reset link is on its way. It expires in 30 minutes.
                   </p>
                 </div>
                 <MagneticButton
                   onClick={() => router.push('/login')}
-                  className="btn-premium w-full bg-white text-black py-3.5 rounded-full font-semibold text-sm flex items-center justify-center gap-2"
+                  className="btn-premium w-full bg-[var(--accent)] text-[var(--text-inverse)] py-3.5 rounded-full font-semibold text-sm flex items-center justify-center gap-2"
                 >
                   Back to sign in
                   <ArrowRight size={16} />
                 </MagneticButton>
-                <p className="text-center text-xs text-white/20">
+                <p className="text-center text-xs text-[var(--text-muted)]">
                   Didn&apos;t get it? Check your spam folder or{' '}
                   <button
                     type="button"
                     onClick={() => setSent(false)}
-                    className="text-white/50 hover:text-white/80 transition-colors underline underline-offset-4 decoration-white/15 hover:decoration-white/40"
+                    className="text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors underline underline-offset-4 decoration-white/15 hover:decoration-white/40"
                   >
                     try again
                   </button>
@@ -109,11 +109,11 @@ export default function ForgotPasswordPage() {
                 animate="show"
               >
                 <motion.div variants={formItem}>
-                  <label htmlFor="forgot-email" className="block text-[11px] text-white/25 mb-2 uppercase tracking-wider">
+                  <label htmlFor="forgot-email" className="block text-[11px] text-[var(--text-muted)] mb-2 uppercase tracking-wider">
                     Email
                   </label>
                   <div className="relative">
-                    <Mail size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/20" />
+                    <Mail size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
                     <input
                       id="forgot-email"
                       type="email"
@@ -131,7 +131,7 @@ export default function ForgotPasswordPage() {
                   <MagneticButton
                     type="submit"
                     disabled={isLoading || !email}
-                    className="btn-premium btn-glow w-full bg-white text-black py-3.5 rounded-full font-semibold text-sm flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="btn-premium btn-glow w-full bg-[var(--accent)] text-[var(--text-inverse)] py-3.5 rounded-full font-semibold text-sm flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     {isLoading ? <Loader2 size={16} className="animate-spin" /> : null}
                     Send reset link
@@ -139,9 +139,9 @@ export default function ForgotPasswordPage() {
                   </MagneticButton>
                 </motion.div>
 
-                <motion.p variants={formItem} className="text-center text-sm text-white/20 mt-10">
+                <motion.p variants={formItem} className="text-center text-sm text-[var(--text-muted)] mt-10">
                   Remembered it?{' '}
-                  <Link href="/login" className="text-white/50 hover:text-white/80 transition-colors underline underline-offset-4 decoration-white/15 hover:decoration-white/40">
+                  <Link href="/login" className="text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors underline underline-offset-4 decoration-white/15 hover:decoration-white/40">
                     Sign in
                   </Link>
                 </motion.p>

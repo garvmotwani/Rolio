@@ -106,7 +106,7 @@ export default function JobCard({ job, onSaveChange }: { job: Job; onSaveChange?
     <Link href={`/jobs/${job.id}`} className="block group">
       <TiltCard tiltAmount={3}>
         <motion.div
-          className="bg-[#050505] border border-white/[0.04] hover:border-white/[0.12] rounded-xl p-5 transition-all duration-500 relative overflow-hidden"
+          className="bg-[var(--bg-card)] border border-[var(--border-primary)] hover:border-[var(--border-secondary)] rounded-sm p-5 transition-colors duration-500 relative overflow-hidden"
           whileHover={{ y: -2 }}
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
         >
@@ -116,7 +116,7 @@ export default function JobCard({ job, onSaveChange }: { job: Job; onSaveChange?
           {/* Strong match glow */}
           {isStrong && (
             <motion.div
-              className="absolute -top-8 -right-8 w-32 h-32 bg-white/[0.03] rounded-full blur-2xl pointer-events-none"
+              className="absolute -top-8 -right-8 w-32 h-32 bg-[rgba(222,201,167,0.05)] rounded-full blur-2xl pointer-events-none"
               animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.8, 0.5] }}
               transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
             />
@@ -124,7 +124,7 @@ export default function JobCard({ job, onSaveChange }: { job: Job; onSaveChange?
 
           {/* Cursor spotlight */}
           <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-            style={{ background: 'radial-gradient(circle 200px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.02), transparent)' }}
+            style={{ background: 'radial-gradient(circle 200px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(222,201,167,0.08), transparent)' }}
           />
 
           <div className="relative z-10">
@@ -135,13 +135,13 @@ export default function JobCard({ job, onSaveChange }: { job: Job; onSaveChange?
                   src={job.company_logo}
                   name={job.company_name || ''}
                   size="md"
-                  className="flex-shrink-0 group-hover:border-white/[0.12] transition-colors duration-500 group-hover:shadow-[0_0_12px_rgba(255,255,255,0.03)]"
+                  className="flex-shrink-0 group-hover:border-[var(--border-secondary)] transition-colors duration-500 group-hover:shadow-[0_0_12px_rgba(222,201,167,0.08)]"
                 />
                 <div className="min-w-0">
-                  <h3 className="text-[15px] font-semibold truncate group-hover:text-white transition-colors duration-300">
+                  <h3 className="font-serif text-[16.5px] font-semibold leading-snug truncate text-[var(--text-primary)]">
                     {job.title}
                   </h3>
-                  <p className="text-xs text-white/30 mt-0.5 group-hover:text-white/40 transition-colors duration-300">
+                  <p className="text-[11.5px] text-[var(--text-tertiary)] mt-1">
                     {job.company_name}
                   </p>
                 </div>
@@ -154,13 +154,13 @@ export default function JobCard({ job, onSaveChange }: { job: Job; onSaveChange?
                 <button
                   onClick={handleSave}
                   disabled={saving}
-                  className="p-1.5 rounded-lg hover:bg-white/5 transition-all duration-300 active:scale-90"
+                  className="p-1.5 rounded-lg hover:bg-[var(--bg-active)] transition-all duration-300 active:scale-90"
                   aria-label={saved ? 'Unsave job' : 'Save job'}
                 >
                   {saved ? (
-                    <BookmarkCheck size={16} className="text-white/60" />
+                    <BookmarkCheck size={16} className="text-[var(--accent)]" />
                   ) : (
-                    <Bookmark size={16} className="text-white/20 group-hover:text-white/40 transition-colors duration-300" />
+                    <Bookmark size={16} className="text-[var(--text-muted)] group-hover:text-[var(--text-tertiary)] transition-colors duration-300" />
                   )}
                 </button>
               </div>
@@ -168,30 +168,30 @@ export default function JobCard({ job, onSaveChange }: { job: Job; onSaveChange?
 
             {/* Meta row */}
             <div className="flex items-center gap-3 mt-3.5 flex-wrap">
-              <span className="flex items-center gap-1 text-xs text-white/25 group-hover:text-white/35 transition-colors duration-300">
+              <span className="flex items-center gap-1 text-[11.5px] text-[var(--text-tertiary)]">
                 <MapPin size={12} /> {job.location}
               </span>
               {job.work_type && (
-                <span className="flex items-center gap-1 text-xs text-white/20 capitalize group-hover:text-white/30 transition-colors duration-300">
+                <span className="flex items-center gap-1 text-[11.5px] text-[var(--text-muted)] capitalize">
                   <Briefcase size={11} /> {job.work_type}
                 </span>
               )}
               {job.salary_min && job.salary_min > 0 ? (
-                <span className="text-xs text-white/20 group-hover:text-white/30 transition-colors duration-300">
+                <span className="font-mono text-[11.5px] text-[var(--text-tertiary)]">
                   {formatSalary(job.salary_min, job.salary_max, (job as any).salary_currency, (job as any).salary_raw)}
                 </span>
               ) : null}
               {(job as any).source === 'jsearch' && (
-                <span className="text-[10px] px-1.5 py-0.5 bg-white/[0.04] border border-white/[0.06] rounded text-white/30 ml-auto">
+                <span className="np-chip ml-auto">
                   Live
                 </span>
               )}
               {((job as any).source === 'remotive' || (job as any).source === 'jobicy') && (
-                <span className="text-[10px] px-1.5 py-0.5 bg-white/[0.04] border border-white/[0.06] rounded text-white/30 ml-auto capitalize">
+                <span className="np-chip ml-auto capitalize">
                   via {(job as any).source}
                 </span>
               )}
-              <span className="flex items-center gap-1 text-xs text-white/15 ml-auto group-hover:text-white/25 transition-colors duration-300">
+              <span className="flex items-center gap-1 text-[11px] text-[var(--text-muted)] ml-auto">
                 <Clock size={11} /> {timeAgo(job.posted_at)}
               </span>
             </div>
@@ -202,7 +202,7 @@ export default function JobCard({ job, onSaveChange }: { job: Job; onSaveChange?
                 {matched.slice(0, 3).map((skill, i) => (
                   <motion.span
                     key={`m-${skill}`}
-                    className="text-[11px] px-2 py-0.5 bg-white/[0.06] border border-white/[0.10] rounded text-white/70 font-medium transition-all duration-500"
+                    className="text-[10.5px] px-2 py-0.5 bg-transparent border border-[var(--border-secondary)] rounded-sm text-[var(--text-secondary)]"
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: i * 0.03 }}
@@ -213,19 +213,19 @@ export default function JobCard({ job, onSaveChange }: { job: Job; onSaveChange?
                 {missing.slice(0, 2).map((skill) => (
                   <span
                     key={`g-${skill}`}
-                    className="text-[11px] px-2 py-0.5 bg-transparent border border-dashed border-white/[0.14] rounded text-white/35"
+                    className="text-[10.5px] px-2 py-0.5 bg-transparent border border-dashed border-[var(--border-primary)] rounded-sm text-[var(--text-muted)]"
                     title={`Missing skill: ${skill}`}
                   >
                     ⚠ {skill}
                   </span>
                 ))}
                 {job.experience_level && (
-                  <span className="text-[11px] px-2 py-0.5 bg-white/[0.05] border border-white/[0.05] rounded text-white/45 capitalize ml-1">
+                  <span className="np-chip ml-1 capitalize">
                     {job.experience_level}
                   </span>
                 )}
                 {isStrong && (
-                  <span className="text-[11px] px-2 py-0.5 bg-white/[0.08] border border-white/[0.08] rounded text-white/60 ml-auto font-medium">
+                  <span className="text-[10px] tracking-[0.14em] uppercase text-[var(--ember)] border border-[rgba(232,145,111,0.32)] rounded-sm px-2 py-0.5 ml-auto">
                     Strong
                   </span>
                 )}
@@ -235,7 +235,7 @@ export default function JobCard({ job, onSaveChange }: { job: Job; onSaveChange?
                 {skills.slice(0, 5).map((skill, i) => (
                   <motion.span
                     key={skill}
-                    className="text-[11px] px-2 py-0.5 bg-white/[0.03] border border-white/[0.03] rounded text-white/35 group-hover:border-white/[0.07] group-hover:text-white/50 transition-all duration-500"
+                    className="text-[10.5px] px-2 py-0.5 border border-[var(--border-primary)] rounded-sm text-[var(--text-muted)] group-hover:text-[var(--text-tertiary)] transition-colors duration-500"
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: i * 0.03 }}
@@ -244,12 +244,12 @@ export default function JobCard({ job, onSaveChange }: { job: Job; onSaveChange?
                   </motion.span>
                 ))}
                 {job.experience_level && (
-                  <span className="text-[11px] px-2 py-0.5 bg-white/[0.05] border border-white/[0.05] rounded text-white/45 capitalize ml-1">
+                  <span className="np-chip ml-1 capitalize">
                     {job.experience_level}
                   </span>
                 )}
                 {isStrong && (
-                  <span className="text-[11px] px-2 py-0.5 bg-white/[0.08] border border-white/[0.08] rounded text-white/60 ml-auto font-medium">
+                  <span className="text-[10px] tracking-[0.14em] uppercase text-[var(--ember)] border border-[rgba(232,145,111,0.32)] rounded-sm px-2 py-0.5 ml-auto">
                     Strong
                   </span>
                 )}

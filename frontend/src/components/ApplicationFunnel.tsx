@@ -24,11 +24,11 @@ export default function ApplicationFunnel({ stages }: { stages: FunnelStage[] })
           <div className="flex items-center justify-between mb-1.5">
             <div className="flex items-center gap-2">
               <div className={`w-2 h-2 rounded-full ${stage.color}`} />
-              <span className="text-xs text-white/60">{stage.label}</span>
+              <span className="text-xs text-[var(--text-secondary)]">{stage.label}</span>
             </div>
-            <span className="text-xs font-medium text-white/80">{stage.count}</span>
+            <span className="text-xs font-medium text-[var(--text-primary)]">{stage.count}</span>
           </div>
-          <div className="h-2 bg-white/[0.04] rounded-full overflow-hidden">
+          <div className="h-2 bg-[var(--bg-hover)] rounded-full overflow-hidden">
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: `${Math.max((stage.count / maxCount) * 100, 2)}%` }}
@@ -55,9 +55,9 @@ export function WeeklyActivity({ data }: { data: number[] }) {
             initial={{ height: 0 }}
             animate={{ height: `${(val / max) * 100}%` }}
             transition={{ delay: i * 0.05, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full bg-white/20 hover:bg-white/30 rounded-t-md transition-colors min-h-[2px]"
+            className="w-full bg-[var(--bg-active)] hover:bg-[var(--accent-muted)] rounded-t-md transition-colors min-h-[2px]"
           />
-          <span className="text-[9px] text-white/25">{days[i]}</span>
+          <span className="text-[9px] text-[var(--text-muted)]">{days[i]}</span>
         </div>
       ))}
     </div>
@@ -75,7 +75,7 @@ export function ResponseRateRing({ rate, size = 80 }: { rate: number; size?: num
           cx={size / 2}
           cy={size / 2}
           r={34}
-          stroke="rgba(255,255,255,0.05)"
+          stroke="rgba(222,201,167,0.08)"
           strokeWidth={4}
           fill="none"
         />
@@ -94,7 +94,7 @@ export function ResponseRateRing({ rate, size = 80 }: { rate: number; size?: num
         />
       </svg>
       <div className="absolute inset-0 flex items-center justify-center">
-        <span className="text-lg font-semibold text-white/90">{rate}%</span>
+        <span className="text-lg font-semibold text-[var(--text-primary)]">{rate}%</span>
       </div>
     </div>
   );

@@ -123,13 +123,13 @@ export default function OnboardingPage() {
       <FloatingOrbs count={2} className="opacity-20" />
 
       {/* Progress bar */}
-      <div className="fixed top-0 left-0 right-0 h-[2px] bg-white/[0.03] z-50">
+      <div className="fixed top-0 left-0 right-0 h-[2px] bg-[var(--bg-hover)] z-50">
         <motion.div
-          className="h-full bg-white/70"
+          className="h-full bg-[var(--bg-active)]"
           initial={{ width: 0 }}
           animate={{ width: `${progress}%` }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          style={{ boxShadow: '0 0 12px rgba(255,255,255,0.3)' }}
+          style={{ boxShadow: '0 0 12px rgba(222,201,167,0.08)' }}
         />
       </div>
 
@@ -139,11 +139,11 @@ export default function OnboardingPage() {
           <div className="flex items-center gap-4 mb-8">
             <div className="relative flex-shrink-0">
               <svg width="44" height="44" viewBox="0 0 44 44" className="transform -rotate-90">
-                <circle cx="22" cy="22" r={circleRadius} fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="2" />
+                <circle cx="22" cy="22" r={circleRadius} fill="none" stroke="rgba(222,201,167,0.08)" strokeWidth="2" />
                 <motion.circle
                   cx="22" cy="22" r={circleRadius}
                   fill="none"
-                  stroke="rgba(255,255,255,0.4)"
+                  stroke="rgba(222,201,167,0.08)"
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeDasharray={circleCircumference}
@@ -153,14 +153,14 @@ export default function OnboardingPage() {
                 />
               </svg>
               <div className="absolute inset-0 flex items-center justify-center">
-                <CurrentIcon size={14} className="text-white/50" />
+                <CurrentIcon size={14} className="text-[var(--text-tertiary)]" />
               </div>
             </div>
             <div>
-              <p className="text-xs text-white/25">
-                <span className="text-white/50 font-medium">{step}</span>
-                <span className="text-white/15"> / {steps.length}</span>
-                <span className="text-white/15"> — {steps[step - 1].subtitle}</span>
+              <p className="text-xs text-[var(--text-muted)]">
+                <span className="text-[var(--text-tertiary)] font-medium">{step}</span>
+                <span className="text-[var(--text-muted)]"> / {steps.length}</span>
+                <span className="text-[var(--text-muted)]"> — {steps[step - 1].subtitle}</span>
               </p>
               <div className="flex gap-0.5 mt-2">
                 {steps.map((_, i) => (
@@ -170,7 +170,7 @@ export default function OnboardingPage() {
                     initial={false}
                     animate={{
                       width: i < step ? 16 : i === step ? 16 : 6,
-                      backgroundColor: i < step ? 'rgba(255,255,255,0.4)' : i === step ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.05)',
+                      backgroundColor: i < step ? 'rgba(222,201,167,0.08)' : i === step ? 'rgba(222,201,167,0.08)' : 'rgba(222,201,167,0.08)',
                     }}
                     transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                     style={{ height: 3 }}
@@ -190,8 +190,8 @@ export default function OnboardingPage() {
               exit="exit"
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             >
-              <h2 className="text-2xl font-bold tracking-tight mb-1">{steps[step - 1].title}</h2>
-              <p className="text-sm text-white/25 mb-8">{steps[step - 1].subtitle}</p>
+              <h2 className="font-serif text-[30px] font-semibold tracking-tight mb-1">{steps[step - 1].title}</h2>
+              <p className="text-sm text-[var(--text-muted)] mb-8">{steps[step - 1].subtitle}</p>
 
               {/* Step content */}
               {step === 1 && (
@@ -206,7 +206,7 @@ export default function OnboardingPage() {
               {step === 2 && (
                 <div className="space-y-3">
                   {data.education.map((edu, i) => (
-                    <div key={i} className="p-4 bg-[#050505] border border-white/[0.04] rounded-lg space-y-2">
+                    <div key={i} className="p-4 bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-lg space-y-2">
                       <input
                         value={edu.institution}
                         onChange={(e) => { const newEdu = [...data.education]; newEdu[i].institution = e.target.value; updateData('education', newEdu); }}
@@ -222,7 +222,7 @@ export default function OnboardingPage() {
                       </div>
                     </div>
                   ))}
-                  <button onClick={() => updateData('education', [...data.education, { institution: '', degree: '', field_of_study: '', start_date: '', end_date: '', gpa: '' }])} className="text-xs text-white/25 hover:text-white/50 flex items-center gap-1 transition-colors">
+                  <button onClick={() => updateData('education', [...data.education, { institution: '', degree: '', field_of_study: '', start_date: '', end_date: '', gpa: '' }])} className="text-xs text-[var(--text-muted)] hover:text-[var(--text-tertiary)] flex items-center gap-1 transition-colors">
                     + Add another
                   </button>
                 </div>
@@ -231,7 +231,7 @@ export default function OnboardingPage() {
               {step === 3 && (
                 <div className="space-y-3">
                   {data.experience.map((exp, i) => (
-                    <div key={i} className="p-4 bg-[#050505] border border-white/[0.04] rounded-lg space-y-2">
+                    <div key={i} className="p-4 bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-lg space-y-2">
                       <input value={exp.company} onChange={(e) => { const newExp = [...data.experience]; newExp[i].company = e.target.value; updateData('experience', newExp); }} placeholder="Company name" />
                       <input value={exp.title} onChange={(e) => { const newExp = [...data.experience]; newExp[i].title = e.target.value; updateData('experience', newExp); }} placeholder="Job title" />
                       <div className="grid grid-cols-2 gap-2">
@@ -240,7 +240,7 @@ export default function OnboardingPage() {
                       </div>
                     </div>
                   ))}
-                  <button onClick={() => updateData('experience', [...data.experience, { company: '', title: '', description: '', start_date: '', end_date: '', is_current: false }])} className="text-xs text-white/25 hover:text-white/50 flex items-center gap-1 transition-colors">
+                  <button onClick={() => updateData('experience', [...data.experience, { company: '', title: '', description: '', start_date: '', end_date: '', is_current: false }])} className="text-xs text-[var(--text-muted)] hover:text-[var(--text-tertiary)] flex items-center gap-1 transition-colors">
                     + Add another
                   </button>
                 </div>
@@ -248,7 +248,7 @@ export default function OnboardingPage() {
 
               {step === 4 && (
                 <div className="space-y-3">
-                  <p className="text-xs text-white/15">Enter skills one per line or separated by commas</p>
+                  <p className="text-xs text-[var(--text-muted)]">Enter skills one per line or separated by commas</p>
                   <textarea
                     value={data.skillsText}
                     onChange={(e) => updateData('skillsText', e.target.value)}
@@ -257,7 +257,7 @@ export default function OnboardingPage() {
                   />
                   <div className="flex flex-wrap gap-1.5 mt-2">
                     {parseSkills(data.skillsText).map((s, i) => (
-                      <span key={i} className="px-2.5 py-1 bg-white/[0.04] border border-white/[0.06] rounded-full text-xs text-white/50">{s}</span>
+                      <span key={i} className="px-2.5 py-1 bg-[var(--bg-hover)] border border-[var(--border-secondary)] rounded-full text-xs text-[var(--text-tertiary)]">{s}</span>
                     ))}
                   </div>
                 </div>
@@ -278,16 +278,16 @@ export default function OnboardingPage() {
                       key={wt}
                       onClick={() => updateData('preferred_work_type', wt)}
                       whileTap={{ scale: 0.97 }}
-                      className={`p-5 rounded-xl border text-sm capitalize transition-all duration-300 relative overflow-hidden ${
+                      className={`p-5 rounded-sm border text-sm capitalize transition-all duration-300 relative overflow-hidden ${
                         data.preferred_work_type === wt
-                          ? 'border-white/30 bg-white/[0.08] text-white shadow-[0_0_24px_rgba(255,255,255,0.04)]'
-                          : 'border-white/[0.06] text-white/35 hover:text-white/50 hover:border-white/[0.12] hover:bg-white/[0.02]'
+                          ? 'border-[var(--border-secondary)] bg-[var(--bg-active)] text-[var(--text-primary)] shadow-[0_0_24px_rgba(222,201,167,0.08)]'
+                          : 'border-[var(--border-secondary)] text-[var(--text-tertiary)] hover:text-[var(--text-tertiary)] hover:border-[var(--border-secondary)] hover:bg-[var(--bg-hover)]'
                       }`}
                     >
                       {data.preferred_work_type === wt && (
                         <motion.div
                           layoutId="worktype-bg"
-                          className="absolute inset-0 bg-white/[0.04]"
+                          className="absolute inset-0 bg-[var(--bg-hover)]"
                           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                         />
                       )}
@@ -303,43 +303,43 @@ export default function OnboardingPage() {
                 <div className="space-y-4">
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs text-white/25 mb-1.5">Minimum (₹ LPA)</label>
+                      <label className="block text-xs text-[var(--text-muted)] mb-1.5">Minimum (₹ LPA)</label>
                       <input type="number" value={data.salary_min ? data.salary_min / 100000 : ''} onChange={(e) => updateData('salary_min', Number(e.target.value) * 100000)} placeholder="12" />
                     </div>
                     <div>
-                      <label className="block text-xs text-white/25 mb-1.5">Maximum (₹ LPA)</label>
+                      <label className="block text-xs text-[var(--text-muted)] mb-1.5">Maximum (₹ LPA)</label>
                       <input type="number" value={data.salary_max ? data.salary_max / 100000 : ''} onChange={(e) => updateData('salary_max', Number(e.target.value) * 100000)} placeholder="35" />
                     </div>
                   </div>
-                  <p className="text-[11px] text-white/20">Enter annual figures in lakhs — e.g. 12 LPA = ₹12,00,000/year</p>
+                  <p className="text-[11px] text-[var(--text-muted)]">Enter annual figures in lakhs — e.g. 12 LPA = ₹12,00,000/year</p>
                 </div>
               )}
 
               {step === 9 && (
                 <div className="space-y-4">
-                  <div className={`p-10 border-2 border-dashed rounded-2xl text-center transition-all duration-500 relative ${
+                  <div className={`p-10 border-2 border-dashed rounded-sm text-center transition-all duration-500 relative ${
                     resumeFile
-                      ? 'border-white/20 bg-white/[0.04]'
-                      : 'border-white/[0.08] hover:border-white/[0.15] bg-white/[0.01] hover:bg-white/[0.02]'
+                      ? 'border-[var(--border-secondary)] bg-[var(--bg-hover)]'
+                      : 'border-[var(--border-secondary)] hover:border-[var(--border-secondary)] bg-[var(--bg-hover)] hover:bg-[var(--bg-active)]'
                   }`}>
-                    <Upload size={28} className={`mx-auto mb-4 transition-colors duration-300 ${resumeFile ? 'text-white/40' : 'text-white/15'}`} />
+                    <Upload size={28} className={`mx-auto mb-4 transition-colors duration-300 ${resumeFile ? 'text-[var(--text-tertiary)]' : 'text-[var(--text-muted)]'}`} />
                     {resumeFile ? (
                       <div>
-                        <p className="text-sm text-white/60 font-medium">{resumeFile.name}</p>
-                        <p className="text-xs text-white/25 mt-1">{(resumeFile.size / 1024).toFixed(0)} KB</p>
-                        <button onClick={() => setResumeFile(null)} className="text-xs text-white/30 mt-3 hover:text-white/60 transition-colors underline underline-offset-2">
+                        <p className="text-sm text-[var(--text-secondary)] font-medium">{resumeFile.name}</p>
+                        <p className="text-xs text-[var(--text-muted)] mt-1">{(resumeFile.size / 1024).toFixed(0)} KB</p>
+                        <button onClick={() => setResumeFile(null)} className="text-xs text-[var(--text-tertiary)] mt-3 hover:text-[var(--text-secondary)] transition-colors underline underline-offset-2">
                           Remove
                         </button>
                       </div>
                     ) : (
                       <div>
-                        <p className="text-sm text-white/40">Drop your resume or click to browse</p>
-                        <p className="text-xs text-white/15 mt-1.5">PDF or DOCX, max 5MB</p>
+                        <p className="text-sm text-[var(--text-tertiary)]">Drop your resume or click to browse</p>
+                        <p className="text-xs text-[var(--text-muted)] mt-1.5">PDF or DOCX, max 5MB</p>
                         <input type="file" accept=".pdf,.docx" className="absolute inset-0 opacity-0 cursor-pointer" onChange={(e) => setResumeFile(e.target.files?.[0] || null)} />
                       </div>
                     )}
                   </div>
-                  <p className="text-xs text-white/15 text-center">You can skip this step and upload later from your profile.</p>
+                  <p className="text-xs text-[var(--text-muted)] text-center">You can skip this step and upload later from your profile.</p>
                 </div>
               )}
 
@@ -361,7 +361,7 @@ export default function OnboardingPage() {
             <button
               onClick={() => setStep(Math.max(1, step - 1))}
               disabled={step === 1}
-              className="flex items-center gap-2 text-sm text-white/25 hover:text-white/50 disabled:opacity-20 disabled:cursor-not-allowed transition-all duration-300 px-4 py-2 rounded-full hover:bg-white/[0.03]"
+              className="flex items-center gap-2 text-sm text-[var(--text-muted)] hover:text-[var(--text-tertiary)] disabled:opacity-20 disabled:cursor-not-allowed transition-all duration-300 px-4 py-2 rounded-full hover:bg-[var(--bg-hover)]"
             >
               <ArrowLeft size={14} /> Back
             </button>
@@ -369,7 +369,7 @@ export default function OnboardingPage() {
             {step < steps.length ? (
               <button
                 onClick={() => setStep(step + 1)}
-                className="bg-white text-black px-7 py-2.5 rounded-full text-sm font-medium flex items-center gap-2 hover:bg-white/90 transition-all duration-300 shadow-[0_0_24px_rgba(255,255,255,0.04)] hover:shadow-[0_0_32px_rgba(255,255,255,0.08)] hover:-translate-y-0.5 active:translate-y-0"
+                className="bg-[var(--accent)] text-[var(--text-inverse)] px-7 py-2.5 rounded-full text-sm font-medium flex items-center gap-2 hover:bg-[var(--text-primary)] transition-all duration-300 shadow-[0_0_24px_rgba(222,201,167,0.08)] hover:shadow-[0_0_32px_rgba(222,201,167,0.08)] hover:-translate-y-0.5 active:translate-y-0"
               >
                 Continue <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
               </button>
@@ -377,7 +377,7 @@ export default function OnboardingPage() {
               <button
                 onClick={handleSubmit}
                 disabled={submitting}
-                className="bg-white text-black px-7 py-2.5 rounded-full text-sm font-medium flex items-center gap-2 hover:bg-white/90 transition-all duration-300 disabled:opacity-50 shadow-[0_0_24px_rgba(255,255,255,0.04)] hover:shadow-[0_0_32px_rgba(255,255,255,0.08)] hover:-translate-y-0.5 active:translate-y-0"
+                className="bg-[var(--accent)] text-[var(--text-inverse)] px-7 py-2.5 rounded-full text-sm font-medium flex items-center gap-2 hover:bg-[var(--text-primary)] transition-all duration-300 disabled:opacity-50 shadow-[0_0_24px_rgba(222,201,167,0.08)] hover:shadow-[0_0_32px_rgba(222,201,167,0.08)] hover:-translate-y-0.5 active:translate-y-0"
               >
                 {submitting ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />}
                 {submitting ? 'Creating profile...' : 'Complete Setup'}

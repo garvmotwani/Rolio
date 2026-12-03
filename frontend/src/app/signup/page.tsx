@@ -69,7 +69,7 @@ export default function SignupPage() {
       {/* Background effects */}
       <FloatingOrbs count={3} className="opacity-30" />
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-white/[0.01] rounded-full blur-[100px]" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-[var(--bg-hover)] rounded-full blur-[100px]" />
       </div>
 
       <motion.div
@@ -78,14 +78,14 @@ export default function SignupPage() {
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         className="w-full max-w-md relative z-10"
       >
-        <AnimatedBorder className="rounded-2xl" speed={1.5}>
-          <div className="bg-black rounded-2xl px-8 py-10 md:px-10">
+        <AnimatedBorder className="rounded-sm" speed={1.5}>
+          <div className="bg-[var(--bg-card)] rounded-sm px-8 py-10 md:px-10">
         <motion.div variants={formItem} initial="hidden" animate="show">
-          <Link href="/" className="text-xl font-bold tracking-tight inline-block mb-10">
-            RO<span className="text-white/30">LIO</span>
+          <Link href="/" className="font-serif text-[22px] font-semibold tracking-tight inline-block mb-10">
+            RO<span className="text-[var(--text-tertiary)]">LIO</span>
           </Link>
-          <h1 className="text-4xl font-bold tracking-tight">Create your account</h1>
-          <p className="text-sm text-white/30 mt-3">Start finding your perfect role</p>
+          <h1 className="font-serif text-[34px] font-semibold tracking-tight">Create your account</h1>
+          <p className="text-sm text-[var(--text-tertiary)] mt-3">Start finding your perfect role</p>
         </motion.div>
 
         <motion.form
@@ -96,9 +96,9 @@ export default function SignupPage() {
           animate="show"
         >
           <motion.div variants={formItem}>
-            <label className="block text-[11px] text-white/25 mb-2 uppercase tracking-wider">Full Name</label>
+            <label className="block text-[11px] text-[var(--text-muted)] mb-2 uppercase tracking-wider">Full Name</label>
             <div className="relative">
-              <User size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/20" />
+              <User size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
               <input
                 type="text"
                 value={name}
@@ -110,9 +110,9 @@ export default function SignupPage() {
             </div>
           </motion.div>
           <motion.div variants={formItem}>
-            <label className="block text-[11px] text-white/25 mb-2 uppercase tracking-wider">Email</label>
+            <label className="block text-[11px] text-[var(--text-muted)] mb-2 uppercase tracking-wider">Email</label>
             <div className="relative">
-              <Mail size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/20" />
+              <Mail size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
               <input
                 type="email"
                 value={email}
@@ -124,9 +124,9 @@ export default function SignupPage() {
             </div>
           </motion.div>
           <motion.div variants={formItem}>
-            <label className="block text-[11px] text-white/25 mb-2 uppercase tracking-wider">Password</label>
+            <label className="block text-[11px] text-[var(--text-muted)] mb-2 uppercase tracking-wider">Password</label>
             <div className="relative">
-              <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-white/20" />
+              <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
               <input
                 type="password"
                 value={password}
@@ -143,14 +143,14 @@ export default function SignupPage() {
             <motion.p
               initial={{ opacity: 0, y: -5, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              className="text-sm text-white/60 bg-white/5 border border-white/10 rounded-lg px-4 py-3"
+              className="text-sm text-[var(--text-secondary)] bg-[var(--bg-active)] border border-[var(--border-primary)] rounded-lg px-4 py-3"
             >
               {error}
             </motion.p>
           )}
 
           <motion.div variants={formItem}>
-            <MagneticButton type="submit" disabled={isLoading || googleLoading} className="btn-premium btn-glow w-full bg-white text-black py-3.5 rounded-full font-semibold text-sm flex items-center justify-center gap-2 disabled:opacity-50">
+            <MagneticButton type="submit" disabled={isLoading || googleLoading} className="btn-premium btn-glow w-full bg-[var(--accent)] text-[var(--text-inverse)] py-3.5 rounded-full font-semibold text-sm flex items-center justify-center gap-2 disabled:opacity-50">
               {isLoading ? <Loader2 size={16} className="animate-spin" /> : null}
               Create Account
               {!isLoading && <ArrowRight size={16} />}
@@ -158,9 +158,9 @@ export default function SignupPage() {
           </motion.div>
 
           <motion.div variants={formItem} className="flex items-center gap-4 py-1">
-            <span className="h-px flex-1 bg-white/[0.06]" />
-            <span className="text-[10px] uppercase tracking-wider text-white/20">or</span>
-            <span className="h-px flex-1 bg-white/[0.06]" />
+            <span className="h-px flex-1 bg-[var(--bg-active)]" />
+            <span className="text-[10px] uppercase tracking-wider text-[var(--text-muted)]">or</span>
+            <span className="h-px flex-1 bg-[var(--bg-active)]" />
           </motion.div>
 
           <motion.div variants={formItem}>
@@ -168,12 +168,12 @@ export default function SignupPage() {
               type="button"
               onClick={handleGoogleSignIn}
               disabled={isLoading || googleLoading}
-              className="w-full bg-white/[0.04] border border-white/[0.08] text-white/80 py-3.5 rounded-full font-medium text-sm flex items-center justify-center gap-2.5 hover:bg-white/[0.07] hover:text-white hover:border-white/[0.14] transition-all disabled:opacity-50"
+              className="w-full bg-[var(--bg-hover)] border border-[var(--border-secondary)] text-[var(--text-primary)] py-3.5 rounded-full font-medium text-sm flex items-center justify-center gap-2.5 hover:bg-[var(--bg-active)] hover:text-[var(--text-primary)] hover:border-[var(--border-secondary)] transition-all disabled:opacity-50"
             >
               {googleLoading ? <Loader2 size={16} className="animate-spin" /> : <GoogleIcon size={16} />}
               Continue with Google
             </button>
-            <p className="text-[11px] text-white/20 text-center mt-3">
+            <p className="text-[11px] text-[var(--text-muted)] text-center mt-3">
               You can fill in your profile details later
             </p>
           </motion.div>
@@ -183,10 +183,10 @@ export default function SignupPage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7 }}
-          className="text-center text-sm text-white/20 mt-10"
+          className="text-center text-sm text-[var(--text-muted)] mt-10"
         >
           Already have an account?{' '}
-          <Link href="/login" className="text-white/50 hover:text-white/80 transition-colors underline underline-offset-4 decoration-white/15 hover:decoration-white/40">
+          <Link href="/login" className="text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors underline underline-offset-4 decoration-white/15 hover:decoration-white/40">
             Sign in
           </Link>
         </motion.p>
@@ -195,13 +195,13 @@ export default function SignupPage() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.5 }}
-          className="mt-8 p-4 border border-white/[0.04] rounded-xl bg-white/[0.01]"
+          className="mt-8 p-4 border border-[var(--border-primary)] rounded-sm bg-[var(--bg-hover)]"
         >
-          <p className="text-[10px] text-white/20 mb-1.5 uppercase tracking-wider">What you get</p>
+          <p className="text-[10px] text-[var(--text-muted)] mb-1.5 uppercase tracking-wider">What you get</p>
           <div className="space-y-1.5">
             {['AI-powered job matching', 'Application tracking', 'Career intelligence'].map((item) => (
-              <p key={item} className="text-xs text-white/35 flex items-center gap-2">
-                <span className="w-1 h-1 rounded-full bg-white/20" />
+              <p key={item} className="text-xs text-[var(--text-tertiary)] flex items-center gap-2">
+                <span className="w-1 h-1 rounded-full bg-[var(--bg-active)]" />
                 {item}
               </p>
             ))}

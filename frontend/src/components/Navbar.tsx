@@ -42,11 +42,11 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-[var(--bg-primary)]/85 backdrop-blur-2xl border-b border-[var(--border-primary)]">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-[rgb(var(--bg-primary-rgb)/0.85)] backdrop-blur-2xl border-b border-[var(--border-primary)]">
       <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
         <div className="flex items-center gap-8">
-          <Link href="/dashboard" className="text-lg font-bold tracking-tight text-[var(--text-primary)]">
-            RO<span className="text-[var(--text-tertiary)]">LIO</span>
+          <Link href="/dashboard" className="font-serif text-[17px] font-semibold tracking-[0.28em] text-[var(--text-primary)]">
+            RO<span className="font-normal text-[var(--text-muted)]">LIO</span>
           </Link>
           <div className="hidden lg:flex items-center gap-0.5">
             {navItems.map((item) => {
@@ -56,9 +56,9 @@ export default function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-[13px] transition-all duration-300 ${
+                  className={`flex items-center gap-2 px-3 py-1.5 rounded-sm text-[12px] tracking-[0.015em] transition-colors duration-300 ${
                     active
-                      ? 'bg-[var(--bg-active)] text-[var(--text-primary)]'
+                      ? 'bg-[var(--bg-hover)] text-[var(--text-primary)] shadow-[inset_0_-1px_0_0_var(--accent)]'
                       : 'text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]'
                   }`}
                 >
@@ -79,7 +79,7 @@ export default function Navbar() {
               aria-expanded={userMenuOpen}
               aria-label="User menu"
             >
-              <div className="w-7 h-7 rounded-full bg-[var(--bg-active)] flex items-center justify-center text-[11px] font-semibold border border-[var(--border-primary)]">
+              <div className="w-7 h-7 rounded-full bg-[var(--accent)] flex items-center justify-center text-[11px] font-semibold text-[var(--text-inverse)] border border-[var(--border-secondary)]">
                 {user?.name?.charAt(0)?.toUpperCase() || 'U'}
               </div>
               <span className="hidden md:inline text-[13px]">{user?.name || 'User'}</span>
@@ -94,7 +94,7 @@ export default function Navbar() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 8, scale: 0.96 }}
                     transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute right-0 top-full mt-2 w-56 bg-[var(--bg-tertiary)] border border-[var(--border-secondary)] rounded-xl py-1.5 z-50 shadow-2xl shadow-[var(--card-shadow)]"
+                    className="absolute right-0 top-full mt-2 w-56 bg-[var(--bg-tertiary)] border border-[var(--border-secondary)] rounded-sm py-1.5 z-50 shadow-2xl shadow-[var(--card-shadow)]"
                   >
                     <div className="px-4 py-3 border-b border-[var(--border-primary)]">
                       <p className="text-sm font-medium text-[var(--text-primary)]">{user?.name}</p>
@@ -137,7 +137,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden bg-[var(--bg-primary)]/95 backdrop-blur-2xl border-t border-[var(--border-primary)] overflow-hidden"
+            className="lg:hidden bg-[rgb(var(--bg-primary-rgb)/0.95)] backdrop-blur-2xl border-t border-[var(--border-primary)] overflow-hidden"
           >
             <div className="px-6 py-4 space-y-1">
               {navItems.map((item) => {
@@ -184,31 +184,31 @@ function LandingNav() {
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? 'bg-[var(--bg-primary)]/80 backdrop-blur-2xl border-b border-[var(--border-primary)]'
+          ? 'bg-[rgb(var(--bg-primary-rgb)/0.80)] backdrop-blur-2xl border-b border-[var(--border-primary)]'
           : 'bg-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Link href="/" className="text-xl font-bold tracking-tight text-[var(--text-primary)]">
-          RO<span className="text-[var(--text-tertiary)]">LIO</span>
+        <Link href="/" className="font-serif text-[19px] font-semibold tracking-[0.3em] text-[var(--text-primary)]">
+          RO<span className="font-normal text-[var(--text-muted)]">LIO</span>
         </Link>
-        <div className="hidden md:flex items-center gap-8 text-sm text-[var(--text-tertiary)]">
-          <a href="#how-it-works" className="hover:text-white/80 transition-colors duration-300">How It Works</a>
-          <a href="#features" className="hover:text-white/80 transition-colors duration-300">Features</a>
+        <div className="hidden md:flex items-center gap-8 text-[13px] text-[var(--text-tertiary)]">
+          <a href="#how-it-works" className="hover:text-[var(--text-primary)] transition-colors duration-300">How It Works</a>
+          <a href="#features" className="hover:text-[var(--text-primary)] transition-colors duration-300">Features</a>
         </div>
         <div className="hidden md:flex items-center gap-4">
           {user ? (
-            <Link href="/dashboard" className="text-sm bg-white text-black px-5 py-2 rounded-full font-medium hover:bg-white/90 transition-all">
+            <Link href="/dashboard" className="text-[11px] uppercase tracking-[0.12em] bg-[var(--accent)] text-[var(--text-inverse)] px-5 py-2.5 rounded-sm font-medium hover:bg-[var(--text-primary)] transition-colors">
               Dashboard
             </Link>
           ) : (
             <>
-              <Link href="/login" className="text-sm text-white/35 hover:text-white/70 transition-colors duration-300">
+              <Link href="/login" className="text-sm text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] transition-colors duration-300">
                 Sign In
               </Link>
               <Link
                 href="/signup"
-                className="btn-premium text-sm bg-white text-black px-5 py-2 rounded-full font-medium"
+                className="btn-premium text-[11px] uppercase tracking-[0.12em] bg-[var(--accent)] text-[var(--text-inverse)] px-5 py-2.5 rounded-sm font-medium"
               >
                 Get Started
               </Link>
@@ -230,14 +230,14 @@ function LandingNav() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden bg-[var(--bg-primary)]/95 backdrop-blur-2xl border-t border-[var(--border-primary)] overflow-hidden"
+            className="md:hidden bg-[rgb(var(--bg-primary-rgb)/0.95)] backdrop-blur-2xl border-t border-[var(--border-primary)] overflow-hidden"
           >
             <div className="px-6 py-5 space-y-4">
               <a href="#how-it-works" className="block text-[var(--text-tertiary)] hover:text-[var(--text-primary)] text-sm transition-colors">How It Works</a>
               <a href="#features" className="block text-[var(--text-tertiary)] hover:text-[var(--text-primary)] text-sm transition-colors">Features</a>
               <div className="pt-3 border-t border-[var(--border-primary)] space-y-3">
                 <Link href="/login" className="block text-[var(--text-tertiary)] hover:text-[var(--text-primary)] text-sm transition-colors">Sign In</Link>
-                <Link href="/signup" className="block bg-white text-black text-center py-2.5 rounded-full text-sm font-medium">
+                <Link href="/signup" className="block bg-[var(--accent)] text-[var(--text-inverse)] text-center py-2.5 rounded-sm text-[11px] uppercase tracking-[0.12em] font-medium">
                   Get Started
                 </Link>
               </div>

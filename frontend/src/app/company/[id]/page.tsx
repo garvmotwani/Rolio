@@ -68,8 +68,8 @@ export default function CompanyPage() {
     return (
       <div className="max-w-4xl mx-auto px-6 py-10 space-y-4">
         <div className="skeleton h-10 w-48" />
-        <div className="skeleton h-48 rounded-xl" />
-        <div className="skeleton h-32 rounded-xl" />
+        <div className="skeleton h-48 rounded-sm" />
+        <div className="skeleton h-32 rounded-sm" />
       </div>
     );
   }
@@ -83,7 +83,7 @@ export default function CompanyPage() {
       <motion.div variants={container} initial="hidden" animate="show" className="relative z-10">
         {/* Back */}
         <motion.div variants={item} className="mb-6">
-          <Link href="/jobs" className="inline-flex items-center gap-1.5 text-xs text-white/25 hover:text-white/50 transition-colors">
+          <Link href="/jobs" className="inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)] hover:text-[var(--text-tertiary)] transition-colors">
             <ArrowLeft size={14} />
             Back to jobs
           </Link>
@@ -96,11 +96,11 @@ export default function CompanyPage() {
               <div className="flex items-start gap-5">
                 <CompanyLogo src={company.logo_url} name={company.name} size="lg" />
                 <div className="flex-1 min-w-0">
-                  <h1 className="text-2xl md:text-3xl font-bold tracking-tight">{company.name}</h1>
+                  <h1 className="text-2xl md:font-serif text-[32px] font-semibold tracking-tight">{company.name}</h1>
                   {company.industry && (
-                    <p className="text-sm text-white/35 mt-1">{company.industry}</p>
+                    <p className="text-sm text-[var(--text-tertiary)] mt-1">{company.industry}</p>
                   )}
-                  <div className="flex flex-wrap items-center gap-4 mt-3 text-xs text-white/25">
+                  <div className="flex flex-wrap items-center gap-4 mt-3 text-xs text-[var(--text-muted)]">
                     {company.location && (
                       <span className="flex items-center gap-1"><MapPin size={12} />{company.location}</span>
                     )}
@@ -115,7 +115,7 @@ export default function CompanyPage() {
                         href={company.website}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1 hover:text-white/50 transition-colors"
+                        className="flex items-center gap-1 hover:text-[var(--text-tertiary)] transition-colors"
                       >
                         <Globe size={12} />Website <ExternalLink size={10} />
                       </a>
@@ -125,7 +125,7 @@ export default function CompanyPage() {
               </div>
 
               {company.description && (
-                <p className="text-sm text-white/35 leading-relaxed mt-5 pt-5 border-t border-white/[0.04]">
+                <p className="text-sm text-[var(--text-tertiary)] leading-relaxed mt-5 pt-5 border-t border-[var(--border-primary)]">
                   {company.description}
                 </p>
               )}
@@ -136,8 +136,8 @@ export default function CompanyPage() {
         {/* Open Positions */}
         <motion.div variants={item} className="mt-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-base font-semibold">Open Positions</h2>
-            <span className="text-xs text-white/20 font-mono">{company.open_jobs_count}</span>
+            <h2 className="font-serif text-[17px] font-semibold">Open Positions</h2>
+            <span className="text-xs text-[var(--text-muted)] font-mono">{company.open_jobs_count}</span>
           </div>
 
           {company.jobs && company.jobs.length > 0 ? (
@@ -146,13 +146,13 @@ export default function CompanyPage() {
                 <motion.div key={job.id} variants={item}>
                   <Link href={`/jobs/${job.id}`}>
                     <TiltCard tiltAmount={1}>
-                      <div className="section-card p-5 hover:border-white/[0.08] transition-all duration-300 group cursor-pointer">
+                      <div className="section-card p-5 hover:border-[var(--border-secondary)] transition-all duration-300 group cursor-pointer">
                         <div className="flex items-center justify-between gap-4">
                           <div className="flex-1 min-w-0">
-                            <h3 className="text-sm font-medium group-hover:text-white/90 transition-colors">
+                            <h3 className="text-sm font-medium group-hover:text-[var(--text-primary)] transition-colors">
                               {job.title}
                             </h3>
-                            <div className="flex items-center gap-3 mt-1.5 text-xs text-white/25">
+                            <div className="flex items-center gap-3 mt-1.5 text-xs text-[var(--text-muted)]">
                               <span className="flex items-center gap-1">
                                 <MapPin size={11} />{job.location}
                               </span>
@@ -163,7 +163,7 @@ export default function CompanyPage() {
                               )}
                             </div>
                           </div>
-                          <ChevronRight size={16} className="text-white/10 group-hover:text-white/30 transition-colors flex-shrink-0" />
+                          <ChevronRight size={16} className="text-[var(--text-muted)] group-hover:text-[var(--text-tertiary)] transition-colors flex-shrink-0" />
                         </div>
                       </div>
                     </TiltCard>
@@ -173,8 +173,8 @@ export default function CompanyPage() {
             </div>
           ) : (
             <div className="section-card p-8 text-center">
-              <Briefcase size={24} className="text-white/10 mx-auto mb-3" />
-              <p className="text-sm text-white/25">No open positions at this time</p>
+              <Briefcase size={24} className="text-[var(--text-muted)] mx-auto mb-3" />
+              <p className="text-sm text-[var(--text-muted)]">No open positions at this time</p>
             </div>
           )}
         </motion.div>

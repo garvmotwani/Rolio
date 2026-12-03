@@ -56,10 +56,10 @@ export default function NotificationBell() {
   };
 
   const typeColors: Record<string, string> = {
-    match: 'bg-emerald-500/20 text-emerald-400',
-    application: 'bg-blue-500/20 text-blue-400',
-    interview: 'bg-purple-500/20 text-purple-400',
-    system: 'bg-amber-500/20 text-amber-400',
+    match: 'bg-[rgb(var(--accent-rgb)/0.20)] text-[var(--accent)]',
+    application: 'bg-[rgb(var(--bg-active-rgb)/0.20)] text-[var(--text-secondary)]',
+    interview: 'bg-[rgb(var(--bg-active-rgb)/0.20)] text-[var(--text-secondary)]',
+    system: 'bg-[rgb(var(--ember-rgb)/0.20)] text-[var(--ember)]',
   };
 
   if (!user) return null;
@@ -68,14 +68,14 @@ export default function NotificationBell() {
     <div ref={panelRef} className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="relative w-9 h-9 rounded-xl bg-white/5 border border-white/5 flex items-center justify-center text-white/50 hover:text-white/80 hover:bg-white/10 transition-all"
+        className="relative w-9 h-9 rounded-sm bg-transparent border border-transparent flex items-center justify-center text-[var(--text-tertiary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-hover)] hover:border-[var(--border-primary)] transition-colors"
       >
         <Bell size={16} />
         {unreadCount > 0 && (
           <motion.span
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
-            className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-white text-black text-[9px] font-bold flex items-center justify-center"
+            className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[var(--accent)] text-[var(--text-inverse)] text-[9px] font-bold flex items-center justify-center"
           >
             {unreadCount > 9 ? '9+' : unreadCount}
           </motion.span>
@@ -89,14 +89,14 @@ export default function NotificationBell() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.97 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="absolute right-0 top-full mt-2 w-80 bg-[#0a0a0a] border border-white/10 rounded-2xl shadow-2xl overflow-hidden z-50"
+            className="absolute right-0 top-full mt-2 w-80 bg-[var(--bg-tertiary)] border border-[var(--border-primary)] rounded-sm shadow-2xl overflow-hidden z-50"
           >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-white/5">
-              <h3 className="text-sm font-semibold text-white/90">Notifications</h3>
+            <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border-primary)]">
+              <h3 className="text-sm font-semibold text-[var(--text-primary)]">Notifications</h3>
               {unreadCount > 0 && (
                 <button
                   onClick={markAllRead}
-                  className="text-[11px] text-white/40 hover:text-white/70 flex items-center gap-1 transition-colors"
+                  className="text-[11px] text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] flex items-center gap-1 transition-colors"
                 >
                   <Check size={11} /> Mark all read
                 </button>
@@ -104,19 +104,19 @@ export default function NotificationBell() {
             </div>
             <div className="max-h-80 overflow-y-auto">
               {notifications.length === 0 ? (
-                <div className="py-8 text-center text-white/30 text-sm">No notifications yet</div>
+                <div className="py-8 text-center text-[var(--text-tertiary)] text-sm">No notifications yet</div>
               ) : (
                 notifications.slice(0, 10).map(n => (
                   <div
                     key={n.id}
-                    className={`px-4 py-3 border-b border-white/[0.03] hover:bg-white/[0.03] transition-colors ${!n.is_read ? 'bg-white/[0.02]' : ''}`}
+                    className={`px-4 py-3 border-b border-[var(--border-primary)] hover:bg-[var(--bg-hover)] transition-colors ${!n.is_read ? 'bg-[var(--bg-hover)]' : ''}`}
                   >
                     <div className="flex items-start gap-2.5">
-                      <div className={`w-1.5 h-1.5 rounded-full mt-2 shrink-0 ${!n.is_read ? 'bg-white' : 'bg-transparent'}`} />
+                      <div className={`w-1.5 h-1.5 rounded-full mt-2 shrink-0 ${!n.is_read ? 'bg-[var(--accent)]' : 'bg-transparent'}`} />
                       <div className="flex-1 min-w-0">
-                        <p className="text-xs font-medium text-white/80 truncate">{n.title}</p>
-                        <p className="text-[11px] text-white/40 mt-0.5 line-clamp-2">{n.message}</p>
-                        <p className="text-[10px] text-white/25 mt-1">
+                        <p className="text-xs font-medium text-[var(--text-primary)] truncate">{n.title}</p>
+                        <p className="text-[11px] text-[var(--text-tertiary)] mt-0.5 line-clamp-2">{n.message}</p>
+                        <p className="text-[10px] text-[var(--text-muted)] mt-1">
                           {new Date(n.created_at).toLocaleDateString()}
                         </p>
                       </div>

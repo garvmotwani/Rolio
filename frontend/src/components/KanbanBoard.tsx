@@ -46,11 +46,11 @@ interface Column {
 }
 
 const columns: Column[] = [
-  { key: 'applied', label: 'Applied', dotColor: 'bg-white/40' },
-  { key: 'screening', label: 'Screening', dotColor: 'bg-white/30' },
-  { key: 'interview', label: 'Interview', dotColor: 'bg-white/60' },
-  { key: 'offer', label: 'Offer', dotColor: 'bg-white/80' },
-  { key: 'rejected', label: 'Rejected', dotColor: 'bg-white/15' },
+  { key: 'applied', label: 'Applied', dotColor: 'bg-[var(--bg-active)]' },
+  { key: 'screening', label: 'Screening', dotColor: 'bg-[var(--bg-active)]' },
+  { key: 'interview', label: 'Interview', dotColor: 'bg-[var(--bg-active)]' },
+  { key: 'offer', label: 'Offer', dotColor: 'bg-[var(--bg-active)]' },
+  { key: 'rejected', label: 'Rejected', dotColor: 'bg-[var(--bg-active)]' },
 ];
 
 interface KanbanBoardProps {
@@ -80,17 +80,17 @@ function SortableCard({
     <div
       ref={setNodeRef}
       style={style}
-      className={`group relative bg-[#0a0a0a] border rounded-lg p-3 transition-all duration-200 cursor-grab active:cursor-grabbing ${
+      className={`group relative bg-[var(--bg-tertiary)] border rounded-lg p-3 transition-all duration-200 cursor-grab active:cursor-grabbing ${
         isDragging
-          ? 'opacity-40 border-white/20 scale-[0.98]'
-          : 'border-white/[0.04] hover:border-white/[0.1] hover:bg-[#0c0c0c]'
+          ? 'opacity-40 border-[var(--border-secondary)] scale-[0.98]'
+          : 'border-[var(--border-primary)] hover:border-[var(--border-secondary)] hover:bg-[#0c0c0c]'
       }`}
     >
       {/* Drag handle */}
       <div
         {...attributes}
         {...listeners}
-        className="absolute top-3 right-2 p-1 text-white/0 group-hover:text-white/20 transition-colors"
+        className="absolute top-3 right-2 p-1 text-[var(--text-muted)] group-hover:text-[var(--text-muted)] transition-colors"
       >
         <GripVertical size={12} />
       </div>
@@ -104,24 +104,24 @@ function SortableCard({
           <CompanyLogo src={app.company_logo} name={app.company_name || ''} size="sm" />
           <div className="flex-1 min-w-0">
             <p className="text-xs font-medium truncate leading-tight">{app.job_title}</p>
-            <p className="text-[11px] text-white/30 mt-0.5 truncate">{app.company_name}</p>
+            <p className="text-[11px] text-[var(--text-tertiary)] mt-0.5 truncate">{app.company_name}</p>
           </div>
         </div>
 
         <div className="flex items-center gap-2 mt-2.5">
           {app.job_location && (
-            <span className="text-[10px] text-white/20 bg-white/[0.03] px-1.5 py-0.5 rounded">
+            <span className="text-[10px] text-[var(--text-muted)] bg-[var(--bg-hover)] px-1.5 py-0.5 rounded">
               {app.job_location}
             </span>
           )}
           {app.match_score > 0 && (
-            <span className="text-[10px] text-white/25 font-mono ml-auto">
+            <span className="text-[10px] text-[var(--text-muted)] font-mono ml-auto">
               {Math.round(app.match_score)}%
             </span>
           )}
         </div>
 
-        <p className="text-[10px] text-white/15 mt-2">
+        <p className="text-[10px] text-[var(--text-muted)] mt-2">
           {new Date(app.applied_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
         </p>
       </div>
@@ -131,22 +131,22 @@ function SortableCard({
 
 function OverlayCard({ app }: { app: Application }) {
   return (
-    <div className="bg-[#0a0a0a] border border-white/20 rounded-lg p-3 shadow-2xl shadow-black/50 w-[220px] rotate-2">
+    <div className="bg-[var(--bg-tertiary)] border border-[var(--border-secondary)] rounded-lg p-3 shadow-2xl shadow-black/50 w-[220px] rotate-2">
       <div className="flex items-start gap-2.5">
         <CompanyLogo src={app.company_logo} name={app.company_name || ''} size="sm" />
         <div className="flex-1 min-w-0">
           <p className="text-xs font-medium truncate">{app.job_title}</p>
-          <p className="text-[11px] text-white/30 mt-0.5 truncate">{app.company_name}</p>
+          <p className="text-[11px] text-[var(--text-tertiary)] mt-0.5 truncate">{app.company_name}</p>
         </div>
       </div>
       <div className="flex items-center gap-2 mt-2">
         {app.job_location && (
-          <span className="text-[10px] text-white/30 bg-white/[0.06] px-1.5 py-0.5 rounded">
+          <span className="text-[10px] text-[var(--text-tertiary)] bg-[var(--bg-active)] px-1.5 py-0.5 rounded">
             {app.job_location}
           </span>
         )}
         {app.match_score > 0 && (
-          <span className="text-[10px] text-white/40 font-mono ml-auto">
+          <span className="text-[10px] text-[var(--text-tertiary)] font-mono ml-auto">
             {Math.round(app.match_score)}%
           </span>
         )}
@@ -269,10 +269,10 @@ export default function KanbanBoard({ applications, onStatusChange, onCardClick 
               {/* Column header */}
               <div className="flex items-center gap-2 mb-3 px-1">
                 <span className={`w-1.5 h-1.5 rounded-full ${col.dotColor}`} />
-                <span className="text-[11px] font-medium uppercase tracking-wider text-white/40">
+                <span className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-tertiary)]">
                   {col.label}
                 </span>
-                <span className="text-[10px] text-white/15 font-mono ml-auto">
+                <span className="text-[10px] text-[var(--text-muted)] font-mono ml-auto">
                   {colItems.length}
                 </span>
               </div>
@@ -280,9 +280,9 @@ export default function KanbanBoard({ applications, onStatusChange, onCardClick 
               {/* Drop zone */}
               <SortableContext items={colItems.map((a) => a.id)} strategy={verticalListSortingStrategy}>
                 <div
-                  className={`flex-1 min-h-[120px] rounded-xl p-2 space-y-2 transition-colors duration-200 ${
+                  className={`flex-1 min-h-[120px] rounded-sm p-2 space-y-2 transition-colors duration-200 ${
                     activeId
-                      ? 'bg-white/[0.015] border border-dashed border-white/[0.06]'
+                      ? 'bg-[var(--bg-hover)] border border-dashed border-[var(--border-secondary)]'
                       : 'bg-transparent'
                   }`}
                 >
@@ -302,8 +302,8 @@ export default function KanbanBoard({ applications, onStatusChange, onCardClick 
                   </AnimatePresence>
 
                   {colItems.length === 0 && !activeId && (
-                    <div className="flex items-center justify-center h-24 rounded-lg border border-dashed border-white/[0.04]">
-                      <p className="text-[10px] text-white/12">Drop here</p>
+                    <div className="flex items-center justify-center h-24 rounded-lg border border-dashed border-[var(--border-primary)]">
+                      <p className="text-[10px] text-[var(--text-muted)]">Drop here</p>
                     </div>
                   )}
                 </div>

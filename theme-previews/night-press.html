@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rolio — Night Press, all pages</title>
+<style>
+  :root{
+    --chrome:#0b0a08;--chrome-2:#111010;--chrome-3:#161413;--edge:#262220;
+    --text:#ece4d6;--dim:#9c9284;--faint:#6a6257;--live:#dfc9a4;
+    --serif:"Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--chrome);color:var(--text);
+    font-family:-apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    display:grid;grid-template-columns:268px 1fr;height:100vh;overflow:hidden;
+  }
+
+  /* ── rail ── */
+  .side{border-right:1px solid var(--edge);background:var(--chrome-2);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .side-head{padding:20px 18px 14px;border-bottom:1px solid var(--edge)}
+  .side-head .kick{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+  .side-head h1{font-family:var(--serif);font-size:19px;font-weight:600;margin-top:6px;letter-spacing:.01em}
+  .side-head h1 span{color:var(--live)}
+  .side-head p{font-size:11px;line-height:1.55;color:var(--faint);margin-top:7px}
+  .side-head .count{display:inline-block;margin-top:10px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);border:1px solid var(--edge);padding:3px 7px;border-radius:2px}
+  .list{overflow-y:auto;padding:12px 10px 24px;min-height:0}
+  .list::-webkit-scrollbar{width:7px}
+  .list::-webkit-scrollbar-thumb{background:#241f1c;border-radius:4px}
+  .grp{font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:#57503f;padding:14px 8px 7px}
+  .grp:first-child{padding-top:2px}
+  .item{
+    display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;border:0;
+    color:#b8ae9e;font:inherit;font-size:12px;padding:7px 9px;border-radius:3px;cursor:pointer;
+    border-left:1px solid transparent;transition:background .15s,color .15s,border-color .15s;
+  }
+  .item:hover{background:#171513;color:#e6ddcd}
+  .item[aria-selected="true"]{background:#1c1916;color:#f6eee0;border-left-color:var(--live)}
+  .item .ix{margin-left:auto;font-family:"Courier New",monospace;font-size:9.5px;color:#514a40}
+  .item[aria-selected="true"] .ix{color:#a8967a}
+
+  /* ── stage ── */
+  main{display:flex;flex-direction:column;min-height:0;background:var(--chrome)}
+  .stage-head{display:flex;align-items:center;gap:14px;padding:13px 20px;border-bottom:1px solid var(--edge);flex-wrap:wrap}
+  .stage-head .t{font-family:var(--serif);font-size:15px}
+  .stage-head .route{font-family:"Courier New",monospace;font-size:10.5px;color:#8a7f6d;background:#151312;border:1px solid var(--edge);padding:3px 8px;border-radius:2px}
+  .stage-head .desc{font-size:11.5px;color:var(--faint);border-left:1px solid var(--edge);padding-left:14px;max-width:560px;line-height:1.45}
+  .stage-head .tagmode{margin-left:auto;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#8a7f6d;display:inline-flex;align-items:center;gap:6px}
+  .stage-head .tagmode i{width:5px;height:5px;border-radius:50%;background:var(--live);box-shadow:0 0 8px var(--live)}
+  .viewport{flex:1;min-height:0;padding:16px 18px}
+  .win{height:100%;display:flex;flex-direction:column;border:1px solid var(--edge);border-radius:6px;overflow:hidden;background:#12100f;box-shadow:0 28px 70px rgba(0,0,0,.6)}
+  .bar{display:flex;align-items:center;gap:6px;padding:8px 11px;background:#131110;border-bottom:1px solid var(--edge)}
+  .dots{display:flex;gap:4px}
+  .dots i{width:6px;height:6px;border-radius:50%;background:#2a2521;display:block}
+  .bar .url{font-size:10px;letter-spacing:.03em;color:#7a705f;background:#0d0c0b;border:1px solid #211d1a;border-radius:10px;padding:3px 10px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .frame{flex:1;overflow-y:auto;overflow-x:hidden;min-height:0}
+  .frame::-webkit-scrollbar{width:9px}
+  .frame::-webkit-scrollbar-thumb{background:#2a2521;border-radius:5px}
+
+  @media (max-width:920px){
+    body{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:auto;min-height:100vh}
+    .side{max-height:210px}
+    .list{display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:6px}
+    .grp{display:none}
+    .item{width:auto;flex:0 0 auto;border-left:0;border-bottom:1px solid transparent}
+    .item[aria-selected="true"]{border-left-color:transparent;border-bottom-color:var(--live)}
+    .item .ix{display:none}
+    .stage-head .desc{display:none}
+  }
+
+  /* ═════════ NIGHT PRESS THEME ═════════ */
+  .np{
+    --bg:#16130f;--panel:#1e1a15;--panel-2:#241e18;
+    --ink:#f3eade;--muted:#b3a794;--faint:#8c8171;
+    --line:#382f26;--line-2:#2a231c;
+    --accent:#dec9a7;--accent-ink:#191510;--ember:#e8916f;
+    font-family:var(--serif);background:var(--bg);color:var(--ink);
+    min-height:100%;-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.5;
+  }
+  .np *{box-sizing:border-box}
+  .np .page{max-width:1040px;margin:0 auto;padding:34px 44px 56px}
+  .np h1{font-size:38px;line-height:1.06;font-weight:600;letter-spacing:-.012em}
+  .np h2{font-size:24px;line-height:1.15;font-weight:600;letter-spacing:-.008em}
+  .np h3{font-size:14px;font-weight:600;letter-spacing:.01em}
+  .np h4{font-size:15.5px;font-weight:600;letter-spacing:-.005em;line-height:1.28}
+  .np p{color:var(--muted)}
+  .np a{color:inherit;text-decoration:none}
+  .np .eyebrow{font-family:-apple-system,"Segoe UI",sans-serif;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+  .np .label{font-family:-apple-system,"Segoe UI",sans-serif;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+  .np .mono{font-family:"Courier New",monospace}
+  .np .rule{border-top:1px solid var(--line)}
+  .np .hair{border-top:1px solid var(--line-2)}
+  .np .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);
+    font-family:-apple-system,"Segoe UI",sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    padding:9px 16px;border-radius:2px;white-space:nowrap;
+  }
+  .np .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .np .btn.sm{padding:6px 11px;font-size:10px}
+  .np .card{background:var(--panel);border:1px solid var(--line);border-radius:3px}
+  .np .pad{padding:20px}
+  .np .col2{display:grid;grid-template-columns:1.55fr .95fr;gap:34px}
+  .np .col2.even{grid-template-columns:1fr 1fr}
+  .np .split{display:grid;grid-template-columns:1fr 1.15fr;gap:30px}
+
+  /* app nav */
+  .np .appnav{display:flex;align-items:center;gap:20px;padding:13px 30px;border-bottom:1px solid var(--line);background:rgba(22,19,15,.96)}
+  .np .logo{font-size:16px;font-weight:600;letter-spacing:.3em}
+  .np .logo span{color:var(--faint);font-weight:400}
+  .np .appnav nav{display:flex;gap:4px;margin-left:14px;font-family:-apple-system,"Segoe UI",sans-serif;font-size:11.5px;color:var(--muted)}
+  .np .appnav nav span{padding:5px 9px;border-radius:2px}
+  .np .appnav nav span.on{color:var(--ink);background:#221d17}
+  .np .appnav .avatar{
+    margin-left:auto;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;
+    background:var(--accent);color:var(--accent-ink);font-family:-apple-system,"Segoe UI",sans-serif;font-size:11px;font-weight:700;
+  }
+  .np .appnav .bell{width:6px;height:6px;border-radius:50%;background:var(--ember);margin-left:auto;margin-right:12px}
+
+  /* head */
+  .np .pagehead{display:flex;align-items:flex-end;gap:24px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:26px}
+  .np .pagehead .sub{font-size:12.5px;margin-top:8px;max-width:520px}
+  .np .pagehead .act{margin-left:auto;display:flex;gap:8px}
+  .np .sect-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+  .np .sect-head h3{font-family:-apple-system,"Segoe UI",sans-serif;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .np .sect-head span{margin-left:auto;font-family:-apple-system,"Segoe UI",sans-serif;font-size:10.5px;color:var(--faint)}
+
+  /* stats */
+  .np .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-bottom:30px}
+  .np .stat{background:var(--panel);padding:16px 18px}
+  .np .stat .k{font-size:29px;line-height:1;letter-spacing:-.02em;display:block}
+  .np .stat .n{font-family:-apple-system,"Segoe UI",sans-serif;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);display:block;margin-top:8px}
+  .np .stat .d{font-family:-apple-system,"Segoe UI",sans-serif;font-size:10px;color:var(--ember);margin-top:4px;display:block}
+
+  /* jobs */
+  .np .job{display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:15px 0;border-bottom:1px solid var(--line-2)}
+  .np .job:last-child{border-bottom:0}
+  .np .job .meta{font-family:-apple-system,"Segoe UI",sans-serif;font-size:11.5px;color:var(--faint);margin-top:4px}
+  .np .job .meta i{font-style:normal;color:var(--ember)}
+  .np .job .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;align-items:center}
+  .np .job .tags span{
+    font-family:-apple-system,"Segoe UI",sans-serif;font-size:9px;letter-spacing:.13em;text-transform:uppercase;
+    border:1px solid var(--line);color:var(--muted);padding:3px 7px;border-radius:2px;
+  }
+  .np .job .tags .when{border:0;padding-left:0;color:#6d6455;letter-spacing:.1em}
+  .np .fit{
+    font-family:"Courier New",monospace;font-size:15px;font-weight:700;color:var(--ember);
+    border:1px solid #5e4437;padding:5px 9px;border-radius:2px;transform:rotate(-2deg);
+    align-self:start;justify-self:end;text-align:center;min-width:44px;
+  }
+  .np .fit small{display:block;font-size:7.5px;letter-spacing:.16em;font-weight:400;color:#a17a63}
+
+  /* meter */
+  .np .meter{height:5px;background:#2a231c;border-radius:1px;overflow:hidden;margin:6px 0 12px}
+  .np .meter i{display:block;height:100%;background:var(--accent)}
+  .np .meter.ember i{background:var(--ember)}
+
+  /* chips / inputs */
+  .np .chips{display:flex;gap:7px;flex-wrap:wrap}
+  .np .chip{font-family:-apple-system,"Segoe UI",sans-serif;font-size:10.5px;padding:5px 11px;border:1px solid var(--line);border-radius:20px;color:var(--muted)}
+  .np .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .np .field{margin-bottom:14px}
+  .np .field label{display:block;margin-bottom:6px}
+  .np .input{
+    border:1px solid var(--line);background:#191510;border-radius:2px;padding:10px 12px;
+    font-family:-apple-system,"Segoe UI",sans-serif;font-size:12.5px;color:var(--ink);
+  }
+  .np .input.ph{color:#6f6557}
+  .np .input.row{display:flex;align-items:center;gap:10px}
+  .np .searchbar{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:12px 14px;margin-bottom:16px}
+  .np .searchbar .q{flex:1;font-size:15px;color:var(--ink)}
+  .np .searchbar .q em{font-style:normal;color:var(--faint);font-size:12.5px}
+
+  /* landing */
+  .np .landnav{display:flex;align-items:center;gap:26px;padding:18px 42px;border-bottom:1px solid var(--line-2)}
+  .np .landnav .links{margin-left:auto;display:flex;align-items:center;gap:22px;font-family:-apple-system,"Segoe UI",sans-serif;font-size:11.5px;color:var(--muted)}
+  .np .landing{padding-top:64px;text-align:center}
+  .np .landing h1{font-size:58px;line-height:.98;letter-spacing:-.02em;margin:16px 0 20px}
+  .np .landing .lede{font-size:15px;line-height:1.65;max-width:560px;margin:0 auto 28px}
+  .np .landing .cta{display:flex;gap:10px;justify-content:center;margin-bottom:56px}
+  .np .strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;margin-bottom:52px}
+  .np .strip .k{display:block;font-size:26px;letter-spacing:-.01em}
+  .np .strip .n{display:block;font-family:-apple-system,"Segoe UI",sans-serif;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-top:6px}
+  .np .three{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:left}
+  .np .three .num{font-family:"Courier New",monospace;font-size:10px;letter-spacing:.2em;color:var(--ember)}
+  .np .three h3{margin:10px 0 7px;font-size:16px}
+  .np .three p{font-size:12.5px;line-height:1.6}
+  .np .foot{display:flex;gap:20px;padding:18px 42px;border-top:1px solid var(--line-2);font-family:-apple-system,"Segoe UI",sans-serif;font-size:10.5px;color:var(--faint)}
+
+  /* auth */
+  .np .authpage{min-height:100%;display:grid;place-items:center;padding:52px 20px;background:radial-gradient(ellipse at 50% -20%,rgba(232,145,111,.09),transparent 62%)}
+  .np .auth{width:100%;max-width:392px}
+  .np .auth .mark{font-size:15px;letter-spacing:.32em;text-align:center;margin-bottom:26px}
+  .np .auth .mark span{color:var(--faint)}
+  .np .auth h1{font-size:31px;text-align:center}
+  .np .auth .sub{text-align:center;font-size:12.5px;margin:8px 0 26px}
+  .np .auth .card{padding:26px}
+  .np .auth .or{display:flex;align-items:center;gap:10px;margin:16px 0;font-family:-apple-system,"Segoe UI",sans-serif;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+  .np .auth .or::before,.np .auth .or::after{content:"";flex:1;height:1px;background:var(--line)}
+  .np .auth .fine{text-align:center;font-size:11px;margin-top:18px;color:var(--faint)}
+  .np .auth .fine a{color:var(--accent)}
+  .np .steps{display:flex;align-items:center;gap:8px;margin-bottom:26px}
+  .np .steps .s{flex:1;height:2px;background:#2a231c}
+  .np .steps .s.on{background:var(--accent)}
+
+  /* kanban */
+  .np .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .np .col .ch{display:flex;align-items:baseline;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:10px}
+  .np .col .ch span{font-family:-apple-system,"Segoe UI",sans-serif;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .np .col .ch b{margin-left:auto;font-family:"Courier New",monospace;font-size:10.5px;font-weight:400;color:var(--faint)}
+  .np .kcard{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:11px 12px;margin-bottom:9px}
+  .np .kcard h4{font-size:13.5px}
+  .np .kcard p{font-family:-apple-system,"Segoe UI",sans-serif;font-size:10.5px;color:var(--faint);margin-top:4px}
+  .np .kcard .m{display:flex;gap:5px;margin-top:9px;font-family:"Courier New",monospace;font-size:9px;color:var(--faint)}
+
+  /* table */
+  .np table{width:100%;border-collapse:collapse}
+  .np th{font-family:-apple-system,"Segoe UI",sans-serif;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);text-align:left;padding:0 0 9px;border-bottom:1px solid var(--line);font-weight:600}
+  .np td{padding:13px 0;border-bottom:1px solid var(--line-2);font-size:13px;vertical-align:middle}
+  .np td.dim{font-family:-apple-system,"Segoe UI",sans-serif;font-size:11.5px;color:var(--faint)}
+  .np .badge{font-family:-apple-system,"Segoe UI",sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--line);border-radius:2px;color:var(--muted)}
+  .np .badge.hot{color:var(--ember);border-color:#5e4437}
+  .np .badge.ok{color:var(--accent);border-color:#4b4033}
+
+  /* chat */
+  .np .chatwrap{display:flex;flex-direction:column;height:100%;min-height:640px}
+  .np .chatscroll{flex:1;padding:26px 44px;max-width:760px;margin:0 auto;width:100%}
+  .np .msg{margin-bottom:22px;display:flex;flex-direction:column;gap:7px}
+  .np .msg .who{font-family:-apple-system,"Segoe UI",sans-serif;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+  .np .msg .bubble{font-size:13.5px;line-height:1.65;color:#e6dccb}
+  .np .msg.user .bubble{background:#221d17;border:1px solid var(--line);padding:12px 14px;border-radius:3px;align-self:flex-start;max-width:520px}
+  .np .msg.ai .bubble{border-left:2px solid var(--accent);padding-left:16px}
+  .np .msg.ai ul{margin:9px 0 0 16px;color:#d8cdba;font-size:13px;line-height:1.7}
+  .np .suggests{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .np .composer{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:11px 13px}
+
+  /* flashcard */
+  .np .flash{max-width:560px;margin:0 auto;border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:36px 34px;text-align:center;position:relative}
+  .np .flash .q{font-size:22px;line-height:1.35;letter-spacing:-.01em;margin:14px 0 22px}
+  .np .flash .ans{border-top:1px solid var(--line);padding-top:18px;font-size:13px;line-height:1.65;text-align:left}
+  .np .flash .tab{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--bg);padding:0 10px;font-family:-apple-system,"Segoe UI",sans-serif;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+
+  /* resume */
+  .np .sheet{background:#f5eee1;color:#241c14;border-radius:2px;padding:26px 28px;font-size:10.5px;line-height:1.55;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+  .np .sheet h5{font-size:14px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:3px}
+  .np .sheet .c{font-family:-apple-system,"Segoe UI",sans-serif;font-size:8.5px;letter-spacing:.06em;color:#6b5c4a;margin-bottom:14px}
+  .np .sheet .sec{font-family:-apple-system,"Segoe UI",sans-serif;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:#8a5c42;border-bottom:1px solid #d8c9b4;padding-bottom:3px;margin:12px 0 7px}
+  .np .sheet .li{display:flex;justify-content:space-between;gap:12px}
+  .np .sheet .li b{font-size:10.5px;font-weight:600}
+  .np .sheet .li em{font-style:normal;font-family:-apple-system,"Segoe UI",sans-serif;font-size:8.5px;color:#6b5c4a}
+
+  /* chart */
+  .np .bars{display:flex;align-items:flex-end;gap:12px;height:132px;padding-top:8px}
+  .np .bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+  .np .bars .b i{width:100%;background:#332b23;border-top:2px solid #6b5a45;display:block;border-radius:1px 1px 0 0}
+  .np .bars .b.on i{background:#3b3128;border-top-color:var(--accent)}
+  .np .bars .b span{font-family:"Courier New",monospace;font-size:9px;color:var(--faint)}
+  .np .legend{display:flex;gap:16px;margin-top:12px;font-family:-apple-system,"Segoe UI",sans-serif;font-size:10.5px;color:var(--faint)}
+  .np .legend i{width:7px;height:7px;display:inline-block;margin-right:6px;border-radius:1px}
+
+  /* salary */
+  .np .big{font-size:46px;letter-spacing:-.02em;line-height:1}
+  .np .big small{font-size:13px;letter-spacing:.1em;color:var(--faint);margin-left:8px}
+  .np .range{position:relative;height:6px;background:#2a231c;border-radius:2px;margin:20px 0 10px}
+  .np .range .fill{position:absolute;left:22%;right:18%;top:0;bottom:0;background:#453a2d}
+  .np .range .mark{position:absolute;top:-5px;width:2px;height:16px;background:var(--accent)}
+  .np .range-legend{display:flex;justify-content:space-between;font-family:-apple-system,"Segoe UI",sans-serif;font-size:10px;color:var(--faint)}
+
+  /* profile */
+  .np .phead{display:flex;gap:18px;align-items:center;margin-bottom:24px}
+  .np .pavatar{width:56px;height:56px;border-radius:50%;background:#241e18;border:1px solid var(--line);display:grid;place-items:center;font-size:19px;letter-spacing:.04em}
+  .np .kv{display:grid;grid-template-columns:150px 1fr;gap:10px 18px;font-size:13px}
+  .np .kv .k{font-family:-apple-system,"Segoe UI",sans-serif;font-size:11px;color:var(--faint);padding-top:2px}
+  .np .exp{padding:12px 0;border-bottom:1px solid var(--line-2)}
+  .np .exp:last-child{border:0}
+  .np .exp .r{display:flex;justify-content:space-between;gap:14px}
+  .np .exp em{font-style:normal;font-family:-apple-system,"Segoe UI",sans-serif;font-size:10.5px;color:var(--faint)}
+  .np .exp p{font-size:12px;margin-top:5px;line-height:1.6}
+
+  /* settings */
+  .np .srow{display:flex;align-items:center;gap:18px;padding:15px 0;border-bottom:1px solid var(--line-2)}
+  .np .srow .txt{flex:1}
+  .np .srow h4{font-size:14px}
+  .np .srow p{font-family:-apple-system,"Segoe UI",sans-serif;font-size:11px;margin-top:3px;line-height:1.5}
+  .np .tog{width:38px;height:20px;border-radius:11px;background:#332b23;border:1px solid var(--line);position:relative;flex:0 0 auto}
+  .np .tog i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#7d7160;display:block}
+  .np .tog.on{background:#4a3d2d;border-color:#6b5a45}
+  .np .tog.on i{left:auto;right:2px;background:var(--accent)}
+
+  /* legal */
+  .np .legal{max-width:660px;margin:0 auto;padding:52px 40px 70px}
+  .np .legal p{font-size:13.5px;line-height:1.8;margin-bottom:15px}
+  .np .legal h2{font-size:17px;margin:26px 0 9px}
+</style>
+</head>
+<body>
+
+<aside class="side">
+  <div class="side-head">
+    <div class="kick">Direction 08</div>
+    <h1>Night <span>Press</span></h1>
+    <p>Warm charcoal stock, cream serif, one ember accent. Below: every route, same theme — the mockups are for type, rhythm and density, not live data.</p>
+    <span class="count" id="count">21 pages</span>
+  </div>
+  <div class="list" id="list"></div>
+</aside>
+
+<main>
+  <div class="stage-head">
+    <span class="t" id="title">Landing</span>
+    <span class="route" id="route">/</span>
+    <span class="desc" id="desc"></span>
+    <span class="tagmode"><i></i>night press</span>
+  </div>
+  <div class="viewport">
+    <div class="win">
+      <div class="bar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="url" id="url">rolio.app</div>
+      </div>
+      <div class="frame" id="frame"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const APPNAV = (active) => `
+  <div class="appnav">
+    <span class="logo">RO<span>LIO</span></span>
+    <nav>${['Dashboard','Jobs','Pipeline','Applications','Saved','Analytics','Salary']
+      .map(n => `<span class="${n === active ? 'on' : ''}">${n}</span>`).join('')}</nav>
+    <span class="bell"></span>
+    <span class="avatar">A</span>
+  </div>`;
+
+const JOB = (o) => `
+  <article class="job">
+    <div>
+      <h4>${o.t}</h4>
+      <p class="meta">${o.co} · <i>${o.loc}</i> · ${o.meta}</p>
+      <div class="tags">${o.tags.map(x => `<span>${x}</span>`).join('')}${o.when ? `<span class="when">${o.when}</span>` : ''}</div>
+    </div>
+    <div class="fit">${o.fit}<small>fit</small></div>
+  </article>`;
+
+const STAT = (k, n, d) => `<div class="stat"><span class="k">${k}</span><span class="n">${n}</span>${d ? `<span class="d">${d}</span>` : ''}</div>`;
+
+const PAGES = [
+  /* ─────────── PRODUCT ─────────── */
+  {
+    group: 'Product', name: 'Landing', route: '/', title: 'Landing',
+    desc: 'Editorial hero, three-step explainer. Serif display at 58px, ember reserved for numerals.',
+    html: `
+      <div class="landnav">
+        <span class="logo">RO<span>LIO</span></span>
+        <div class="links"><span>How it works</span><span>Features</span><span>Sign in</span><a class="btn sm">Get started</a></div>
+      </div>
+      <div class="page landing">
+        <p class="eyebrow">Job search, ranked against you</p>
+        <h1>Your next opportunity<br/>should find you.</h1>
+        <p class="lede">Rolio reads your resume, scores every open role against it, and keeps the pipeline in order — so searching stops feeling like a second job.</p>
+        <div class="cta"><a class="btn">Start free</a><a class="btn ghost">See how it works</a></div>
+        <div class="strip">
+          <div><span class="k">11</span><span class="n">matches today</span></div>
+          <div><span class="k">96</span><span class="n">best fit score</span></div>
+          <div><span class="k">6</span><span class="n">sources, one list</span></div>
+        </div>
+        <div class="three">
+          <div><span class="num">01</span><h3>Upload your resume</h3><p>Parsed once, into skills, roles and locations. No re-typing the same form a hundred times.</p></div>
+          <div><span class="num">02</span><h3>Get ranked, not flooded</h3><p>Every posting is scored against your profile, with the gaps that cost you rank named plainly.</p></div>
+          <div><span class="num">03</span><h3>Apply with context</h3><p>Tailored letters, interview prep and a pipeline that remembers where each application stands.</p></div>
+        </div>
+      </div>
+      <div class="foot"><span>© 2026 Rolio</span><span>Privacy</span><span>Terms</span></div>`
+  },
+  {
+    group: 'Product', name: 'Sign in', route: '/login', title: 'Sign in',
+    desc: 'Auth screens drop the app chrome: one card, centred, on a warm vignette.',
+    html: `
+      <div class="authpage">
+        <div class="auth">
+          <div class="mark">RO<span>LIO</span></div>
+          <h1>Welcome back</h1>
+          <p class="sub">Sign in to pick up your pipeline.</p>
+          <div class="card pad">
+            <div class="field"><label class="label">Email</label><div class="input">aarav.mehta@gmail.com</div></div>
+            <div class="field"><label class="label">Password</label><div class="input ph">••••••••••</div></div>
+            <a class="btn" style="width:100%;margin-top:6px">Sign in</a>
+            <div class="or">or</div>
+            <a class="btn ghost" style="width:100%">Continue with Google</a>
+            <p class="fine"><a href="#">Forgot password?</a></p>
+          </div>
+          <p class="fine">New here? <a href="#">Create an account</a></p>
+        </div>
+      </div>`
+  },
+  {
+    group: 'Product', name: 'Sign up', route: '/signup', title: 'Create account',
+    desc: 'Same shell as sign-in, one field longer, terms line set small.',
+    html: `
+      <div class="authpage">
+        <div class="auth">
+          <div class="mark">RO<span>LIO</span></div>
+          <h1>Create your account</h1>
+          <p class="sub">Start finding your perfect role.</p>
+          <div class="card pad">
+            <div class="field"><label class="label">Full name</label><div class="input">Aarav Mehta</div></div>
+            <div class="field"><label class="label">Email</label><div class="input ph">you@example.com</div></div>
+            <div class="field"><label class="label">Password</label><div class="input ph">At least 8 characters</div></div>
+            <a class="btn" style="width:100%;margin-top:6px">Create account</a>
+            <p class="fine" style="text-align:left;margin-top:14px;line-height:1.6">By continuing you agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+          </div>
+          <p class="fine">Already have an account? <a href="#">Sign in</a></p>
+        </div>
+      </div>`
+  },
+  {
+    group: 'Product', name: 'Onboarding', route: '/onboarding', title: 'Onboarding',
+    desc: 'Four steps, one question each. Progress is a hairline, not a bar chart.',
+    html: `
+      <div class="authpage">
+        <div class="auth" style="max-width:440px">
+          <div class="mark">RO<span>LIO</span></div>
+          <div class="steps"><span class="s on"></span><span class="s on"></span><span class="s"></span><span class="s"></span></div>
+          <p class="label" style="text-align:center">Step 2 of 4</p>
+          <h1 style="font-size:27px;margin-top:8px">Where do you want to work?</h1>
+          <p class="sub">Rolio ranks roles by fit — this narrows the pool first.</p>
+          <div class="chips" style="justify-content:center;margin-bottom:18px">
+            <span class="chip on">Bengaluru</span><span class="chip">Hyderabad</span>
+            <span class="chip">Pune</span><span class="chip">Remote</span><span class="chip">Mumbai</span>
+          </div>
+          <div class="field"><label class="label">Minimum annual compensation</label><div class="input row"><span style="flex:1">₹ 12,00,000</span><span class="mono" style="color:var(--faint);font-size:10px">INR</span></div></div>
+          <a class="btn" style="width:100%;margin-top:8px">Continue</a>
+          <p class="fine">You can change this later in Settings.</p>
+        </div>
+      </div>`
+  },
+
+  /* ─────────── WORKSPACE ─────────── */
+  {
+    group: 'Workspace', name: 'Dashboard', route: '/dashboard', title: 'Dashboard',
+    desc: 'Greeting, four numbers, then the ranked list and a pipeline summary.',
+    html: `
+      ${APPNAV('Dashboard')}
+      <div class="page">
+        <div class="pagehead">
+          <div>
+            <p class="eyebrow">Wednesday, 3 December</p>
+            <h1 style="margin-top:10px">Good evening, Aarav</h1>
+            <p class="sub">Nine roles moved since yesterday. Two close this week.</p>
+          </div>
+          <div class="act"><a class="btn ghost sm">Refresh matches</a><a class="btn sm">Find roles</a></div>
+        </div>
+        <div class="stats">
+          ${STAT('14', 'Strong matches', '+3 this week')}
+          ${STAT('9', 'Applications', '2 awaiting reply')}
+          ${STAT('3', 'Interviews', 'next Thursday')}
+          ${STAT('1', 'Offer', 'decide by 12 Dec')}
+        </div>
+        <div class="col2">
+          <section>
+            <div class="sect-head"><h3>Recommended for you</h3><span>Ranked by fit</span></div>
+            ${JOB({t:'SDE — Intern', co:'OneAssure', loc:'Karnataka, IN', meta:'Python, SQL', fit:'96', tags:['Internship','On-site'], when:'posted 2d'})}
+            ${JOB({t:'Software Engineering Intern, Bengaluru', co:'Honeywell', loc:'Bengaluru, IN', meta:'Java, C++', fit:'91', tags:['Internship','On-site'], when:'posted 3d'})}
+            ${JOB({t:'Software Engineer — Intern (Frontend)', co:'Merkle Science', loc:'Bengaluru, IN', meta:'React, TypeScript', fit:'88', tags:['Internship','Hybrid'], when:'posted 4d'})}
+          </section>
+          <aside>
+            <div class="card pad" style="margin-bottom:16px">
+              <div class="sect-head" style="border:0;padding:0;margin-bottom:14px"><h3>Pipeline</h3><span>12 tracked</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:12px"><span>Saved</span><span class="mono">12</span></div>
+              <div class="meter"><i style="width:100%"></i></div>
+              <div style="display:flex;justify-content:space-between;font-size:12px"><span>Applied</span><span class="mono">8</span></div>
+              <div class="meter"><i style="width:66%"></i></div>
+              <div style="display:flex;justify-content:space-between;font-size:12px"><span>Interview</span><span class="mono">3</span></div>
+              <div class="meter ember"><i style="width:25%"></i></div>
+              <div style="display:flex;justify-content:space-between;font-size:12px"><span>Offer</span><span class="mono">1</span></div>
+              <div class="meter ember"><i style="width:9%"></i></div>
+            </div>
+            <div class="card pad">
+              <div class="sect-head" style="border:0;padding:0;margin-bottom:10px"><h3>Recent activity</h3></div>
+              <div class="exp"><div class="r"><b style="font-size:12.5px">Merkle Science</b><em>2h</em></div><p>Applied · frontend intern</p></div>
+              <div class="exp"><div class="r"><b style="font-size:12.5px">Wayfair</b><em>1d</em></div><p>Recruiter viewed your profile</p></div>
+              <div class="exp"><div class="r"><b style="font-size:12.5px">Honeywell</b><em>2d</em></div><p>Interview scheduled, 11 Dec</p></div>
+            </div>
+          </aside>
+        </div>
+      </div>`
+  },
+  {
+    group: 'Workspace', name: 'Jobs', route: '/jobs', title: 'Jobs',
+    desc: 'One search field, quiet filters, fit stamps down the right edge so scores compare down a column.',
+    html: `
+      ${APPNAV('Jobs')}
+      <div class="page">
+        <div class="pagehead" style="padding-bottom:0;border:0;margin-bottom:14px">
+          <div><h1 style="font-size:30px">Jobs</h1><p class="sub">11 matches for this search · Google for Jobs, ranked by fit</p></div>
+        </div>
+        <div class="searchbar">
+          <span class="q">sde internship <em>· Bengaluru, IN</em></span>
+          <a class="btn sm">Search</a>
+        </div>
+        <div class="chips" style="margin-bottom:18px">
+          <span class="chip on">All sources</span><span class="chip">Remote</span><span class="chip">Internship</span>
+          <span class="chip">Posted this week</span><span class="chip">Fit ≥ 80</span>
+        </div>
+        <div class="col2">
+          <section>
+            ${JOB({t:'SDE — Intern', co:'OneAssure', loc:'Karnataka, IN', meta:'Python, SQL', fit:'96', tags:['Internship','On-site','₹ 6–8 LPA'], when:'2d'})}
+            ${JOB({t:'Software Engineering Intern, Bengaluru', co:'Honeywell', loc:'Bengaluru, IN', meta:'Java, C++', fit:'91', tags:['Internship','On-site','₹ 5–7 LPA'], when:'3d'})}
+            ${JOB({t:'Software Engineer — Intern (Frontend)', co:'Merkle Science', loc:'Bengaluru, IN', meta:'React, TypeScript', fit:'88', tags:['Internship','Hybrid','₹ 6 LPA'], when:'4d'})}
+            ${JOB({t:'Software Engineer (SDE) + Instructor', co:'Bosscoder Academy', loc:'Bengaluru, IN', meta:'DSA, teaching', fit:'84', tags:['Internship','Remote'], when:'5d'})}
+            ${JOB({t:'Software Engineer — Intern (AI-First)', co:'Wayfair', loc:'Bengaluru, IN', meta:'Python, LLMs', fit:'82', tags:['Internship','Hybrid'], when:'1w'})}
+          </section>
+          <aside>
+            <div class="card pad" style="margin-bottom:16px">
+              <div class="sect-head" style="border:0;padding:0;margin-bottom:12px"><h3>Refine</h3><span>Clear</span></div>
+              <p class="label" style="margin-bottom:8px">Seniority</p>
+              <div class="chips" style="margin-bottom:16px"><span class="chip on">Intern</span><span class="chip">Junior</span><span class="chip">Mid</span></div>
+              <p class="label" style="margin-bottom:8px">Work mode</p>
+              <div class="chips" style="margin-bottom:16px"><span class="chip">Remote</span><span class="chip on">On-site</span><span class="chip on">Hybrid</span></div>
+              <p class="label" style="margin-bottom:8px">Posted</p>
+              <div class="chips"><span class="chip on">24h</span><span class="chip">7 days</span><span class="chip">30 days</span></div>
+            </div>
+            <div class="card pad">
+              <div class="sect-head" style="border:0;padding:0;margin-bottom:8px"><h3>Skill gaps</h3></div>
+              <div class="chips" style="margin-bottom:10px">
+                <span class="chip" style="text-decoration:line-through;text-decoration-color:#8a5c42">Kubernetes</span>
+                <span class="chip" style="text-decoration:line-through;text-decoration-color:#8a5c42">GraphQL</span>
+              </div>
+              <p style="font-size:11.5px;line-height:1.6;color:var(--faint)">Appears in 6 of 11 matches. Close one gap, gain four rankings.</p>
+            </div>
+          </aside>
+        </div>
+      </div>`
+  },
+  {
+    group: 'Workspace', name: 'Job detail', route: '/jobs/[id]', title: 'Job detail',
+    desc: 'Description on the left, the fit rationale and apply action held in a right column.',
+    html: `
+      ${APPNAV('Jobs')}
+      <div class="page">
+        <p style="font-family:-apple-system,'Segoe UI',sans-serif;font-size:10.5px;color:var(--faint);margin-bottom:18px">← Back to jobs</p>
+        <div class="col2">
+          <section>
+            <h1 style="font-size:31px">SDE — Intern</h1>
+            <p class="meta" style="font-family:-apple-system,'Segoe UI',sans-serif;font-size:12.5px;color:var(--faint);margin-top:9px">OneAssure · <span style="color:var(--ember)">Karnataka, IN</span> · Insurance tech</p>
+            <div class="chips" style="margin:16px 0 24px">
+              <span class="chip">Internship</span><span class="chip">On-site</span><span class="chip">₹ 6–8 LPA</span><span class="chip">Posted 2 days ago</span>
+            </div>
+            <div class="rule" style="padding-top:22px">
+              <h3 style="margin-bottom:10px">About the role</h3>
+              <p style="font-size:13px;line-height:1.75">Join the platform team building the underwriting pipeline. You will own small services end to end — schema, tests, deploy — and pair with a senior engineer on the parts that touch money.</p>
+              <h3 style="margin:22px 0 10px">What you'll do</h3>
+              <p style="font-size:13px;line-height:1.75">Ship Python services behind a queue. Instrument what you build. Write the runbook while the context is fresh.</p>
+              <h3 style="margin:22px 0 10px">Requirements</h3>
+              <p style="font-size:13px;line-height:1.75">Comfortable in Python or Go. Understands SQL beyond SELECT. Final year or recent graduate. No prior internship required.</p>
+            </div>
+          </section>
+          <aside>
+            <div class="card pad" style="margin-bottom:16px">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div><p class="label">Fit score</p><span class="big" style="font-size:38px">96</span></div>
+                <div class="fit" style="transform:none">96<small>fit</small></div>
+              </div>
+              <p style="font-family:-apple-system,'Segoe UI',sans-serif;font-size:11px;color:var(--faint);margin-top:12px;line-height:1.6">Strong on language and location. Two stack items missing.</p>
+              <a class="btn" style="width:100%;margin-top:16px">Apply now</a>
+              <a class="btn ghost" style="width:100%;margin-top:8px">Save for later</a>
+            </div>
+            <div class="card pad">
+              <div class="sect-head" style="border:0;padding:0;margin-bottom:14px"><h3>Match breakdown</h3></div>
+              <div style="display:flex;justify-content:space-between;font-size:12px"><span>Python</span><span class="mono">98</span></div>
+              <div class="meter"><i style="width:98%"></i></div>
+              <div style="display:flex;justify-content:space-between;font-size:12px"><span>SQL</span><span class="mono">91</span></div>
+              <div class="meter"><i style="width:91%"></i></div>
+              <div style="display:flex;justify-content:space-between;font-size:12px"><span>Django</span><span class="mono">74</span></div>
+              <div class="meter ember"><i style="width:74%"></i></div>
+              <div style="display:flex;justify-content:space-between;font-size:12px"><span>System design</span><span class="mono">58</span></div>
+              <div class="meter ember"><i style="width:58%"></i></div>
+            </div>
+          </aside>
+        </div>
+      </div>`
+  },
+  {
+    group: 'Workspace', name: 'Saved', route: '/saved', title: 'Saved jobs',
+    desc: 'Card grid instead of rows — saved items are a shortlist you revisit, not a feed.',
+    html: `
+      ${APPNAV('Saved')}
+      <div class="page">
+        <div class="pagehead">
+          <div><h1 style="font-size:30px">Saved jobs</h1><p class="sub">7 saved opportunities · 2 close this week</p></div>
+          <div class="act"><a class="btn ghost sm">Sort by fit</a></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          ${[['SDE — Intern','OneAssure','Karnataka, IN','96','saved 2d ago'],
+             ['Software Engineering Intern','Honeywell','Bengaluru, IN','91','saved 3d ago'],
+             ['SWE Intern (Frontend)','Merkle Science','Bengaluru, IN','88','saved 4d ago'],
+             ['Software Engineer, SDE','Bosscoder Academy','Remote','84','saved 5d ago'],
+             ['SWE Intern (AI-First)','Wayfair','Bengaluru, IN','82','saved 1w ago'],
+             ['Backend Intern','Zerodha','Bengaluru, IN','79','saved 1w ago']].map(([t,c,l,f,w]) => `
+            <div class="card pad">
+              <div style="display:flex;justify-content:space-between;gap:10px">
+                <div><h4>${t}</h4><p style="font-family:-apple-system,'Segoe UI',sans-serif;font-size:11px;color:var(--faint);margin-top:4px">${c} · ${l}</p></div>
+                <span class="mono" style="color:var(--ember);font-size:13px">${f}</span>
+              </div>
+              <div class="chips" style="margin-top:14px;align-items:center">
+                <span class="chip">View role</span><span class="chip">Applied</span>
+                <span style="margin-left:auto;font-family:'Courier New',monospace;font-size:9.5px;color:#6d6455">${w}</span>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>`
+  },
+  {
+    group: 'Workspace', name: 'Pipeline', route: '/kanban', title: 'Application pipeline',
+    desc: 'Four columns, thin cards, stage counts in mono. Drag affordance left implicit.',
+    html: `
+      ${APPNAV('Pipeline')}
+      <div class="page">
+        <div class="pagehead">
+          <div><h1 style="font-size:30px">Application pipeline</h1><p class="sub">12 active · last moved 2 hours ago</p></div>
+          <div class="act"><a class="btn ghost sm">Filter</a><a class="btn sm">Add application</a></div>
+        </div>
+        <div class="cols">
+          <div class="col">
+            <div class="ch"><span>Saved</span><b>3</b></div>
+            <div class="kcard"><h4>SDE — Intern</h4><p>OneAssure</p><div class="m"><span>96 fit</span><span>· 2d</span></div></div>
+            <div class="kcard"><h4>SWE Intern (AI)</h4><p>Wayfair</p><div class="m"><span>82 fit</span><span>· 1w</span></div></div>
+            <div class="kcard"><h4>Backend Intern</h4><p>Zerodha</p><div class="m"><span>79 fit</span><span>· 1w</span></div></div>
+          </div>
+          <div class="col">
+            <div class="ch"><span>Applied</span><b>5</b></div>
+            <div class="kcard"><h4>SWE Intern</h4><p>Honeywell</p><div class="m"><span>91 fit</span><span>· 3d</span></div></div>
+            <div class="kcard"><h4>Frontend Intern</h4><p>Merkle Science</p><div class="m"><span>88 fit</span><span>· 4d</span></div></div>
+            <div class="kcard"><h4>SDE + Instructor</h4><p>Bosscoder</p><div class="m"><span>84 fit</span><span>· 5d</span></div></div>
+          </div>
+          <div class="col">
+            <div class="ch"><span>Interview</span><b>2</b></div>
+            <div class="kcard"><h4>SWE Intern</h4><p>Honeywell</p><div class="m"><span style="color:var(--ember)">11 Dec · 10:30</span></div></div>
+            <div class="kcard"><h4>Platform Intern</h4><p>Freshworks</p><div class="m"><span style="color:var(--ember)">16 Dec · 15:00</span></div></div>
+          </div>
+          <div class="col">
+            <div class="ch"><span>Offer</span><b>1</b></div>
+            <div class="kcard" style="border-color:#5e4437"><h4>SDE Intern</h4><p>Thoughtworks</p><div class="m"><span style="color:var(--ember)">decide by 12 Dec</span></div></div>
+          </div>
+        </div>
+      </div>`
+  },
+  {
+    group: 'Workspace', name: 'Applications', route: '/applications', title: 'Applications',
+    desc: 'The same records as a table: stage, last update, fit. Built for scanning, not browsing.',
+    html: `
+      ${APPNAV('Applications')}
+      <div class="page">
+        <div class="pagehead">
+          <div><h1 style="font-size:30px">Applications</h1><p class="sub">9 submitted · 3 in conversation</p></div>
+          <div class="act"><a class="btn ghost sm">Export</a></div>
+        </div>
+        <div class="chips" style="margin-bottom:20px">
+          <span class="chip on">All</span><span class="chip">Applied</span><span class="chip">Interview</span><span class="chip">Offer</span><span class="chip">Rejected</span>
+        </div>
+        <table>
+          <thead><tr><th>Role</th><th>Company</th><th>Stage</th><th>Updated</th><th style="text-align:right">Fit</th></tr></thead>
+          <tbody>
+            <tr><td>SDE — Intern</td><td class="dim">OneAssure</td><td><span class="badge ok">Interview</span></td><td class="dim">2h ago</td><td class="mono" style="text-align:right;color:var(--ember)">96</td></tr>
+            <tr><td>SWE Intern</td><td class="dim">Honeywell</td><td><span class="badge ok">Interview</span></td><td class="dim">2d ago</td><td class="mono" style="text-align:right;color:var(--ember)">91</td></tr>
+            <tr><td>SWE Intern (Frontend)</td><td class="dim">Merkle Science</td><td><span class="badge">Applied</span></td><td class="dim">4d ago</td><td class="mono" style="text-align:right">88</td></tr>
+            <tr><td>SWE (SDE) + Instructor</td><td class="dim">Bosscoder</td><td><span class="badge">Applied</span></td><td class="dim">5d ago</td><td class="mono" style="text-align:right">84</td></tr>
+            <tr><td>SDE Intern</td><td class="dim">Thoughtworks</td><td><span class="badge hot">Offer</span></td><td class="dim">1w ago</td><td class="mono" style="text-align:right;color:var(--ember)">86</td></tr>
+            <tr><td>SWE Intern (AI-First)</td><td class="dim">Wayfair</td><td><span class="badge">Applied</span></td><td class="dim">1w ago</td><td class="mono" style="text-align:right">82</td></tr>
+            <tr><td>Backend Intern</td><td class="dim">Zerodha</td><td><span class="badge">Rejected</span></td><td class="dim">2w ago</td><td class="mono" style="text-align:right;color:var(--faint)">79</td></tr>
+          </tbody>
+        </table>
+      </div>`
+  },
+
+  /* ─────────── STUDIO ─────────── */
+  {
+    group: 'Studio', name: 'AI Desk', route: '/ai-chat', title: 'AI Desk',
+    desc: 'Conversation set in the same serif as the rest of the product; answers marked with a single ember rule.',
+    html: `
+      ${APPNAV('')}
+      <div class="chatwrap">
+        <div class="chatscroll">
+          <div style="margin-bottom:26px">
+            <p class="eyebrow">AI desk</p>
+            <h1 style="font-size:27px;margin-top:8px">Ask anything about your career</h1>
+            <p class="sub" style="font-family:-apple-system,'Segoe UI',sans-serif;font-size:12px;margin-top:7px">Grounded in your profile, resume and the roles you've saved.</p>
+          </div>
+          <div class="msg user"><span class="who">You</span><span class="bubble">Is the OneAssure internship a good fit for me?</span></div>
+          <div class="msg ai">
+            <span class="who">Rolio</span>
+            <span class="bubble">
+              Yes — it's your strongest match at 96. The role asks for Python and SQL, both strong on your profile, and it's on-site in Karnataka where you've set your search.
+              <ul>
+                <li>Two gaps: Django (74) and system design (58).</li>
+                <li>Your queueing work on the campus project maps to their platform team.</li>
+                <li>Compensation sits at ₹6–8 LPA, inside your stated range.</li>
+              </ul>
+              Want me to draft the cover letter for this one?
+            </span>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--line);padding:16px 44px 22px;background:var(--bg)">
+          <div style="max-width:760px;margin:0 auto">
+            <div class="suggests">
+              <span class="chip">Draft a cover letter</span><span class="chip">What am I missing?</span><span class="chip">Compare top 3</span>
+            </div>
+            <div class="composer">
+              <span style="flex:1;font-family:-apple-system,'Segoe UI',sans-serif;font-size:12.5px;color:#6f6557">Ask about a role, a gap, or your pipeline…</span>
+              <a class="btn sm">Send</a>
+            </div>
+          </div>
+        </div>
+      </div>`
+  },
+  {
+    group: 'Studio', name: 'Cover letter', route: '/cover-letter', title: 'Cover letter',
+    desc: 'Form on the left, letter on paper stock to the right — the one place the theme goes light.',
+    html: `
+      ${APPNAV('')}
+      <div class="page">
+        <div class="pagehead">
+          <div><h1 style="font-size:30px">Cover letter</h1><p class="sub">Tailored letters, drawn from your resume and the posting.</p></div>
+        </div>
+        <div class="split">
+          <div>
+            <div class="field"><label class="label">Role</label><div class="input row"><span style="flex:1">SDE — Intern · OneAssure</span><span style="color:var(--faint)">▾</span></div></div>
+            <div class="field"><label class="label">Tone</label>
+              <div class="chips"><span class="chip on">Direct</span><span class="chip">Warm</span><span class="chip">Formal</span></div>
+            </div>
+            <div class="field"><label class="label">Length</label>
+              <div class="chips"><span class="chip">Short</span><span class="chip on">Standard</span><span class="chip">Detailed</span></div>
+            </div>
+            <div class="field"><label class="label">Emphasise</label><div class="input ph">Queueing project, Python, on-site availability</div></div>
+            <a class="btn" style="width:100%;margin-top:6px">Generate letter</a>
+            <p style="font-family:-apple-system,'Segoe UI',sans-serif;font-size:10.5px;color:var(--faint);margin-top:12px;line-height:1.6">Regenerating replaces the draft. Edits are kept until you leave the page.</p>
+          </div>
+          <div class="card" style="padding:14px">
+            <div class="sheet">
+              <h5>Aarav Mehta</h5>
+              <div class="c">Bengaluru, IN · aarav.mehta@gmail.com · github.com/aarav</div>
+              <p style="color:#3b3026;font-size:10px;margin-bottom:8px">2 December 2026</p>
+              <p style="color:#3b3026;font-size:10.5px;line-height:1.65">Dear OneAssure hiring team,</p>
+              <p style="color:#3b3026;font-size:10.5px;line-height:1.65;margin-top:6px">I'm applying for the SDE internship on the platform team. I built the queueing layer for my campus scheduling project in Python — 4,000 events a day, retries and dead-letter handling included — which is the shape of the work you describe.</p>
+              <p style="color:#3b3026;font-size:10.5px;line-height:1.65;margin-top:6px">I'm based in Bengaluru, available on-site from January, and happy to walk through the service design in an interview.</p>
+              <div class="sec">Selected work</div>
+              <div class="li"><b>Campus scheduler — queueing</b><em>2026</em></div>
+              <div class="li" style="margin-top:4px"><b>Underwriting dataset audit</b><em>2025</em></div>
+            </div>
+          </div>
+        </div>
+      </div>`
+  },
+  {
+    group: 'Studio', name: 'Interview prep', route: '/interview-prep', title: 'Interview prep',
+    desc: 'One card at a time, deck position in mono. Answer stays folded until asked for.',
+    html: `
+      ${APPNAV('')}
+      <div class="page">
+        <div class="pagehead">
+          <div><h1 style="font-size:30px">Interview prep</h1><p class="sub">Frontend intern · Merkle Science · 12 cards</p></div>
+          <div class="act"><a class="btn ghost sm">Change role</a></div>
+        </div>
+        <div class="flash">
+          <span class="tab">Question 3 of 12</span>
+          <p class="label">Technical</p>
+          <p class="q">Walk me through how you'd keep a list of 10,000 rows responsive when filters change on every keystroke.</p>
+          <a class="btn ghost sm">Reveal answer</a>
+          <div class="ans" style="opacity:.55">
+            <p style="font-size:12.5px;color:var(--muted)">Start with what the user actually waits for — debounce the input, keep the filter state outside the list, and virtualise the rows so only the visible window renders. Name the trade-off: stale results for 150ms versus a janky keystroke.</p>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:center;gap:10px;margin-top:22px">
+          <a class="btn ghost sm">← Previous</a>
+          <a class="btn sm">Next card</a>
+        </div>
+        <p style="text-align:center;font-family:-apple-system,'Segoe UI',sans-serif;font-size:10.5px;color:var(--faint);margin-top:16px">Cards regenerate from the posting; your ratings are kept.</p>
+      </div>`
+  },
+  {
+    group: 'Studio', name: 'Resume builder', route: '/resume-builder', title: 'Resume builder',
+    desc: 'Form and paper side by side. The preview stays on warm stock so it reads as a document.',
+    html: `
+      ${APPNAV('')}
+      <div class="page">
+        <div class="pagehead">
+          <div><h1 style="font-size:30px">Resume builder</h1><p class="sub">One source of truth for every version you send.</p></div>
+          <div class="act"><a class="btn ghost sm">Download PDF</a></div>
+        </div>
+        <div class="split">
+          <div>
+            <div class="sect-head"><h3>Basics</h3></div>
+            <div class="field"><label class="label">Name</label><div class="input">Aarav Mehta</div></div>
+            <div class="field"><label class="label">Headline</label><div class="input">Final-year CS · backend & platform</div></div>
+            <div class="field"><label class="label">Summary</label><div class="input" style="line-height:1.6;font-size:12px">Backend-leaning CS student. Built and shipped a queueing service handling 4k events a day.</div></div>
+            <div class="sect-head" style="margin-top:22px"><h3>Experience</h3><span>2 entries</span></div>
+            <div class="exp"><div class="r"><b style="font-size:13px">Platform intern · OneAssure</b><em>2025</em></div><p>Rebuilt the retry path for the underwriting queue.</p></div>
+            <div class="exp"><div class="r"><b style="font-size:13px">Teaching assistant · DSA</b><em>2024</em></div><p>Ran weekly problem sessions for 40 students.</p></div>
+            <a class="btn ghost sm" style="margin-top:16px">+ Add entry</a>
+          </div>
+          <div class="card" style="padding:14px">
+            <div class="sheet">
+              <h5>Aarav Mehta</h5>
+              <div class="c">Bengaluru, IN · aarav.mehta@gmail.com · +91 98••• ••210</div>
+              <div class="sec">Summary</div>
+              <p style="color:#3b3026;font-size:10px;line-height:1.6">Backend-leaning CS student. Built and shipped a queueing service handling 4k events a day.</p>
+              <div class="sec">Experience</div>
+              <div class="li"><b>Platform intern — OneAssure</b><em>2025</em></div>
+              <p style="color:#3b3026;font-size:10px;line-height:1.55;margin:2px 0 6px">Rebuilt the retry path for the underwriting queue; cut failed jobs by 38%.</p>
+              <div class="li"><b>Teaching assistant — DSA</b><em>2024</em></div>
+              <p style="color:#3b3026;font-size:10px;line-height:1.55;margin:2px 0 0">Weekly problem sessions for 40 students.</p>
+              <div class="sec">Education</div>
+              <div class="li"><b>B.E. Computer Science</b><em>2022–2026</em></div>
+              <div class="sec">Skills</div>
+              <p style="color:#3b3026;font-size:10px;line-height:1.6">Python · Go · SQL · React · TypeScript · Docker</p>
+            </div>
+          </div>
+        </div>
+      </div>`
+  },
+
+  /* ─────────── INSIGHT ─────────── */
+  {
+    group: 'Insight', name: 'Analytics', route: '/analytics', title: 'Analytics',
+    desc: 'Quiet bars, one accounted-for accent, and a funnel read as text first.',
+    html: `
+      ${APPNAV('Analytics')}
+      <div class="page">
+        <div class="pagehead">
+          <div><h1 style="font-size:30px">Analytics</h1><p class="sub">Last 8 weeks · 9 applications, 3 conversations</p></div>
+          <div class="act"><a class="btn ghost sm">8 weeks ▾</a></div>
+        </div>
+        <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+          ${STAT('34%', 'Response rate', '+9 pts vs last period')}
+          ${STAT('11', 'Days to first reply', '−3 days')}
+          ${STAT('3.1×', 'Interviews per offer', 'median for your track')}
+        </div>
+        <div class="col2">
+          <section>
+            <div class="sect-head"><h3>Applications per week</h3><span>8 weeks</span></div>
+            <div class="bars">
+              ${[['W1',26],['W2',44],['W3',32],['W4',58],['W5',40],['W6',72],['W7',54],['W8',88]]
+                .map(([w,h],i) => `<div class="b ${i===7?'on':''}"><i style="height:${h}%"></i><span>${w}</span></div>`).join('')}
+            </div>
+            <div class="legend"><span><i style="background:#6b5a45"></i>Submitted</span><span><i style="background:var(--accent)"></i>Current week</span></div>
+            <div class="sect-head" style="margin-top:28px"><h3>Funnel</h3><span>this period</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>Viewed</span><span class="mono">9</span></div>
+            <div class="meter"><i style="width:100%"></i></div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>Replied</span><span class="mono">3</span></div>
+            <div class="meter"><i style="width:33%"></i></div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>Interview</span><span class="mono">2</span></div>
+            <div class="meter ember"><i style="width:22%"></i></div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>Offer</span><span class="mono">1</span></div>
+            <div class="meter ember"><i style="width:11%"></i></div>
+          </section>
+          <aside>
+            <div class="card pad" style="margin-bottom:16px">
+              <div class="sect-head" style="border:0;padding:0;margin-bottom:10px"><h3>Where you lose rank</h3></div>
+              <div class="exp"><div class="r"><b style="font-size:12.5px">System design</b><em>−14</em></div><p>Named in 6 of 11 matches.</p></div>
+              <div class="exp"><div class="r"><b style="font-size:12.5px">Kubernetes</b><em>−8</em></div><p>Named in 4 matches.</p></div>
+              <div class="exp"><div class="r"><b style="font-size:12.5px">GraphQL</b><em>−5</em></div><p>Named in 2 matches.</p></div>
+            </div>
+            <div class="card pad">
+              <div class="sect-head" style="border:0;padding:0;margin-bottom:8px"><h3>Reading</h3></div>
+              <p style="font-size:11.5px;line-height:1.7;color:var(--faint)">Your response rate climbs when the letter mentions a project by name. Applications sent within 48 hours of posting reply twice as often.</p>
+            </div>
+          </aside>
+        </div>
+      </div>`
+  },
+  {
+    group: 'Insight', name: 'Salary', route: '/salary', title: 'Salary analytics',
+    desc: 'The number set large, the range explained underneath, no chart furniture.',
+    html: `
+      ${APPNAV('Salary')}
+      <div class="page">
+        <div class="pagehead">
+          <div><h1 style="font-size:30px">Salary analytics</h1><p class="sub">Compensation benchmarks · India, annual INR</p></div>
+        </div>
+        <div class="chips" style="margin-bottom:24px">
+          <span class="chip on">SDE / Software Engineer</span><span class="chip">Frontend</span><span class="chip">Data</span><span class="chip">Product</span>
+        </div>
+        <div class="col2">
+          <section>
+            <div class="card pad">
+              <p class="label">Mid-level median · Bengaluru</p>
+              <p class="big" style="margin-top:10px">₹18.4L<small>per year</small></p>
+              <div class="range">
+                <span class="fill"></span>
+                <span class="mark" style="left:22%"></span>
+                <span class="mark" style="left:52%;background:var(--ember)"></span>
+                <span class="mark" style="left:82%"></span>
+              </div>
+              <div class="range-legend"><span>p25 ₹12.6L</span><span>median ₹18.4L</span><span>p75 ₹26.1L</span></div>
+            </div>
+            <div class="sect-head" style="margin-top:26px"><h3>Role comparison</h3><span>mid-level median</span></div>
+            ${[['Software Engineer','18.4',78],['Frontend Engineer','16.2',69],['Data Engineer','19.8',84],['Product Manager','24.6',100],['QA Engineer','11.4',48]]
+              .map(([r,v,w]) => `<div style="padding:9px 0;border-bottom:1px solid var(--line-2)">
+                <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>${r}</span><span class="mono">₹${v}L</span></div>
+                <div class="meter" style="margin:7px 0 0"><i style="width:${w}%"></i></div>
+              </div>`).join('')}
+          </section>
+          <aside>
+            <div class="card pad" style="margin-bottom:16px">
+              <div class="sect-head" style="border:0;padding:0;margin-bottom:12px"><h3>Location multipliers</h3></div>
+              ${[['Bengaluru','1.00'],['Hyderabad','0.94'],['Pune','0.88'],['Mumbai','1.08'],['Remote (IN)','0.96']]
+                .map(([c,m]) => `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line-2);font-size:12.5px"><span>${c}</span><span class="mono" style="color:var(--faint)">${m}×</span></div>`).join('')}
+            </div>
+            <div class="card pad">
+              <div class="sect-head" style="border:0;padding:0;margin-bottom:8px"><h3>In your pipeline</h3></div>
+              <p style="font-size:11.5px;line-height:1.7;color:var(--faint)">Two saved roles sit below the p25 for their band. One offer is at the median — worth a counter.</p>
+            </div>
+          </aside>
+        </div>
+      </div>`
+  },
+
+  /* ─────────── ACCOUNT ─────────── */
+  {
+    group: 'Account', name: 'Profile', route: '/profile', title: 'Profile',
+    desc: 'Strength reads as a figure, not a ring chart. Sections separated by hairlines only.',
+    html: `
+      ${APPNAV('')}
+      <div class="page">
+        <div class="pagehead" style="align-items:center">
+          <div class="phead" style="margin:0">
+            <div class="pavatar">A</div>
+            <div>
+              <h1 style="font-size:26px">Aarav Mehta</h1>
+              <p class="sub" style="margin-top:5px">Final-year CS · Bengaluru · open to internships</p>
+            </div>
+          </div>
+          <div class="act"><a class="btn ghost sm">Edit</a><a class="btn sm">Upload resume</a></div>
+        </div>
+        <div class="col2">
+          <section>
+            <div class="sect-head"><h3>Basic information</h3><span>synced from resume</span></div>
+            <div class="kv">
+              <span class="k">Email</span><span>aarav.mehta@gmail.com</span>
+              <span class="k">Phone</span><span>+91 98••• ••210</span>
+              <span class="k">Location</span><span>Bengaluru, Karnataka</span>
+              <span class="k">Looking for</span><span>Internship · backend / platform</span>
+            </div>
+            <div class="sect-head" style="margin-top:26px"><h3>Experience</h3><span>2</span></div>
+            <div class="exp"><div class="r"><b>Platform intern — OneAssure</b><em>May – Aug 2025</em></div><p>Rebuilt the retry path for the underwriting queue; failed jobs down 38%.</p></div>
+            <div class="exp"><div class="r"><b>Teaching assistant — DSA</b><em>2024</em></div><p>Weekly problem sessions for 40 students.</p></div>
+            <div class="sect-head" style="margin-top:26px"><h3>Education</h3><span>1</span></div>
+            <div class="exp"><div class="r"><b>B.E. Computer Science</b><em>2022 – 2026</em></div><p>PES University · CGPA 8.6</p></div>
+          </section>
+          <aside>
+            <div class="card pad" style="margin-bottom:16px">
+              <div class="sect-head" style="border:0;padding:0;margin-bottom:10px"><h3>Profile strength</h3><span>72%</span></div>
+              <div class="meter" style="height:7px"><i style="width:72%"></i></div>
+              <p style="font-family:-apple-system,'Segoe UI',sans-serif;font-size:11px;color:var(--faint);margin-top:10px;line-height:1.65">Add two projects and a GitHub link to pass 90%. Stronger profiles surface in more searches.</p>
+            </div>
+            <div class="card pad" style="margin-bottom:16px">
+              <div class="sect-head" style="border:0;padding:0;margin-bottom:12px"><h3>Skills</h3><span>11</span></div>
+              <div class="chips"><span class="chip">Python</span><span class="chip">Go</span><span class="chip">SQL</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Docker</span><span class="chip">Redis</span></div>
+              <a class="btn ghost sm" style="margin-top:14px">Add skill</a>
+            </div>
+            <div class="card pad">
+              <div class="sect-head" style="border:0;padding:0;margin-bottom:8px"><h3>Resume</h3></div>
+              <p style="font-family:-apple-system,'Segoe UI',sans-serif;font-size:11px;color:var(--faint)">aarav_mehta_2026.pdf · updated 4 days ago</p>
+              <a class="btn ghost sm" style="margin-top:12px">Open builder</a>
+            </div>
+          </aside>
+        </div>
+      </div>`
+  },
+  {
+    group: 'Account', name: 'Settings', route: '/settings', title: 'Settings',
+    desc: 'Rows with a single control each. The active theme is shown here as a real setting, not a demo.',
+    html: `
+      ${APPNAV('')}
+      <div class="page" style="max-width:780px">
+        <div class="pagehead">
+          <div><h1 style="font-size:30px">Settings</h1><p class="sub">Account, sync and appearance.</p></div>
+        </div>
+        <div class="sect-head"><h3>Inbox sync</h3></div>
+        <div class="srow" style="padding-top:6px">
+          <div class="txt"><h4>Gmail auto-sync</h4><p>Reads replies from your inbox to move applications between stages. Read-only.</p></div>
+          <span class="tog on"><i></i></span>
+        </div>
+        <div class="srow">
+          <div class="txt"><h4>Weekly digest</h4><p>One email, Monday morning: new strong matches and anything going quiet.</p></div>
+          <span class="tog on"><i></i></span>
+        </div>
+        <div class="srow">
+          <div class="txt"><h4>Interview reminders</h4><p>Notified 24 hours and 1 hour before.</p></div>
+          <span class="tog"><i></i></span>
+        </div>
+        <div class="sect-head" style="margin-top:28px"><h3>Appearance</h3></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 0">
+          <div class="card" style="padding:12px;border-color:#5e4437">
+            <div style="height:34px;border-radius:2px;background:#16130f;border:1px solid #382f26;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.24em">ROLIO</div>
+            <p style="font-family:-apple-system,'Segoe UI',sans-serif;font-size:10.5px;margin-top:8px;display:flex;justify-content:space-between"><span>Night Press</span><span style="color:var(--ember)">●</span></p>
+          </div>
+          <div class="card" style="padding:12px">
+            <div style="height:34px;border-radius:2px;background:#0d0f12;border:1px solid #262b31;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.24em;color:#9aa3af">ROLIO</div>
+            <p style="font-family:-apple-system,'Segoe UI',sans-serif;font-size:10.5px;margin-top:8px">Graphite</p>
+          </div>
+          <div class="card" style="padding:12px">
+            <div style="height:34px;border-radius:2px;background:#f8f5ed;border:1px solid #ded6c6;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.24em;color:#2b2620">ROLIO</div>
+            <p style="font-family:-apple-system,'Segoe UI',sans-serif;font-size:10.5px;margin-top:8px">Newsprint</p>
+          </div>
+        </div>
+        <div class="sect-head" style="margin-top:24px"><h3>Account</h3></div>
+        <div class="srow">
+          <div class="txt"><h4>Email</h4><p>aarav.mehta@gmail.com · verified</p></div>
+          <a class="btn ghost sm">Change</a>
+        </div>
+        <div class="srow" style="border:0">
+          <div class="txt"><h4 style="color:var(--ember)">Delete account</h4><p>Removes your profile, applications and generated documents. Cannot be undone.</p></div>
+          <a class="btn ghost sm" style="color:var(--ember);border-color:#5e4437">Delete</a>
+        </div>
+      </div>`
+  },
+  {
+    group: 'Account', name: 'Company', route: '/company/[id]', title: 'Company',
+    desc: 'A company page as a small dossier: facts first, open roles listed beneath.',
+    html: `
+      ${APPNAV('Jobs')}
+      <div class="page">
+        <p style="font-family:-apple-system,'Segoe UI',sans-serif;font-size:10.5px;color:var(--faint);margin-bottom:18px">← Back to jobs</p>
+        <div class="pagehead" style="align-items:flex-start">
+          <div>
+            <p class="eyebrow">Insurance technology</p>
+            <h1 style="font-size:34px;margin-top:8px">OneAssure</h1>
+            <p class="sub">Bengaluru, IN · 240 employees · founded 2019</p>
+          </div>
+          <div class="act"><a class="btn ghost sm">Follow</a><a class="btn sm">View website</a></div>
+        </div>
+        <div class="col2">
+          <section>
+            <h3 style="margin-bottom:10px">About</h3>
+            <p style="font-size:13px;line-height:1.75">OneAssure builds the underwriting layer behind retail insurance products — the pricing engine, the document pipeline and the audit trail. The team is small, the systems are consequential, and engineers sit close to actuaries.</p>
+            <div class="sect-head" style="margin-top:26px"><h3>Open positions</h3><span>6 roles</span></div>
+            ${JOB({t:'SDE — Intern', co:'Platform team', loc:'Karnataka, IN', meta:'Python, SQL', fit:'96', tags:['Internship','On-site']})}
+            ${JOB({t:'Backend Engineer', co:'Platform team', loc:'Bengaluru, IN', meta:'Go, Postgres', fit:'81', tags:['Full-time','Hybrid']})}
+            ${JOB({t:'Data Analyst', co:'Underwriting', loc:'Bengaluru, IN', meta:'SQL, dbt', fit:'74', tags:['Full-time','On-site']})}
+          </section>
+          <aside>
+            <div class="card pad" style="margin-bottom:16px">
+              <div class="sect-head" style="border:0;padding:0;margin-bottom:12px"><h3>At a glance</h3></div>
+              <div class="kv" style="grid-template-columns:110px 1fr">
+                <span class="k">Industry</span><span>Insurance tech</span>
+                <span class="k">Size</span><span>201–500</span>
+                <span class="k">Founded</span><span>2019</span>
+                <span class="k">Glassdoor</span><span class="mono">3.9 / 5</span>
+              </div>
+            </div>
+            <div class="card pad">
+              <div class="sect-head" style="border:0;padding:0;margin-bottom:8px"><h3>Your history</h3></div>
+              <p style="font-size:11.5px;line-height:1.7;color:var(--faint)">1 application in progress · interview on 9 Dec. The posting has been live 12 days.</p>
+            </div>
+          </aside>
+        </div>
+      </div>`
+  },
+
+  /* ─────────── SYSTEM ─────────── */
+  {
+    group: 'System', name: 'Legal', route: '/privacy · /terms', title: 'Legal',
+    desc: 'One narrow column, long measure, section rules. Same document shell for both pages.',
+    html: `
+      <div class="legal">
+        <p class="eyebrow">Rolio</p>
+        <h1 style="font-size:34px;margin:10px 0 8px">Privacy Policy</h1>
+        <p style="font-family:-apple-system,'Segoe UI',sans-serif;font-size:11px;color:var(--faint);margin-bottom:26px">Last updated 12 November 2026</p>
+        <div class="rule" style="padding-top:22px">
+          <p>Rolio collects what it needs to match you against open roles and to keep your applications in order. This page describes that in plain terms; the <a href="#" style="color:var(--accent)">Terms of Use</a> cover the rest.</p>
+          <h2>What we store</h2>
+          <p>Your account details, the resume you upload, the profile fields you fill in, and a record of the roles you save and apply to. Job postings come from third-party sources and are not your data.</p>
+          <h2>How matching works</h2>
+          <p>Your resume is parsed into skills, titles and locations. Those signals are scored against each posting. Scores are generated on our servers and are never sold or shared with employers without your action.</p>
+          <h2>Inbox sync</h2>
+          <p>If you enable Gmail sync, we read only messages from hiring domains, only to identify stage changes, and only while the setting is on. Body text is not stored.</p>
+          <h2>Your controls</h2>
+          <p>You can export or delete your data from Settings at any time. Deletion removes your profile, applications and generated documents within 30 days.</p>
+          <div class="hair" style="margin-top:26px;padding-top:16px">
+            <p style="font-family:-apple-system,'Segoe UI',sans-serif;font-size:10.5px;color:var(--faint)">Questions: privacy@rolio.app</p>
+          </div>
+        </div>
+      </div>`
+  },
+  {
+    group: 'System', name: 'Email + password states', route: '/verify-email · /forgot-password · /reset-password', title: 'Account states',
+    desc: 'The utility screens: verification, reset, confirmation. Same centred card, one line of copy.',
+    html: `
+      <div class="authpage">
+        <div class="auth" style="max-width:400px">
+          <div class="mark">RO<span>LIO</span></div>
+          <div class="card pad" style="text-align:center;padding:32px 28px">
+            <p class="label">Check your inbox</p>
+            <h1 style="font-size:26px;margin:12px 0 10px">Verify your email</h1>
+            <p style="font-size:12.5px;line-height:1.7">We sent a link to <span style="color:var(--ink)">aarav.mehta@gmail.com</span>. It expires in 24 hours.</p>
+            <a class="btn" style="width:100%;margin-top:20px">Open mail app</a>
+            <a class="btn ghost" style="width:100%;margin-top:8px">Resend link</a>
+            <div class="hair" style="margin:22px 0 16px"></div>
+            <p class="label" style="margin-bottom:10px">Also in this set</p>
+            <p style="font-size:11.5px;line-height:1.9;color:var(--faint)">
+              Forgot password — email field, one button<br/>
+              Reset password — new password, confirmation<br/>
+              All set — confirmation with a single way forward
+            </p>
+          </div>
+          <p class="fine">Wrong address? <a href="#">Sign in with another account</a></p>
+        </div>
+      </div>`
+  }
+];
+
+/* ── rail ── */
+const list = document.getElementById('list');
+const frame = document.getElementById('frame');
+const titleEl = document.getElementById('title');
+const routeEl = document.getElementById('route');
+const descEl = document.getElementById('desc');
+const urlEl = document.getElementById('url');
+
+let lastGroup = null;
+const buttons = PAGES.map((p, i) => {
+  if (p.group !== lastGroup) {
+    lastGroup = p.group;
+    const g = document.createElement('div');
+    g.className = 'grp';
+    g.textContent = p.group;
+    list.appendChild(g);
+  }
+  const b = document.createElement('button');
+  b.className = 'item';
+  b.type = 'button';
+  b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+  b.innerHTML = `<span>${p.name}</span><span class="ix">${String(i + 1).padStart(2, '0')}</span>`;
+  b.addEventListener('click', () => select(i));
+  list.appendChild(b);
+  return b;
+});
+
+document.getElementById('count').textContent = PAGES.length + ' pages · 24 routes';
+
+let current = 0;
+function select(i) {
+  current = i;
+  const p = PAGES[i];
+  buttons.forEach((b, j) => b.setAttribute('aria-selected', j === i ? 'true' : 'false'));
+  frame.innerHTML = '<div class="np">' + p.html + '</div>';
+  frame.scrollTop = 0;
+  titleEl.textContent = p.title;
+  routeEl.textContent = p.route;
+  descEl.textContent = p.desc;
+  urlEl.textContent = 'rolio.app' + p.route.split(' ')[0];
+  buttons[i].scrollIntoView({ block: 'nearest' });
+}
+
+select(0);
+
+document.addEventListener('keydown', (e) => {
+  const tag = (e.target && e.target.tagName) || '';
+  if (/INPUT|TEXTAREA/.test(tag)) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); select((current + 1) % PAGES.length); }
+  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); select((current - 1 + PAGES.length) % PAGES.length); }
+});
+</script>
+</body>
+</html>

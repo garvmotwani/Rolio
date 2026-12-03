@@ -25,16 +25,16 @@ export default function EmptyState({ icon, title, description, actionLabel, acti
         initial={{ scale: 0.8, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 0.1, type: 'spring', damping: 20 }}
-        className="w-16 h-16 rounded-2xl bg-white/[0.03] border border-white/[0.05] flex items-center justify-center mb-5"
+        className="w-16 h-16 rounded-sm bg-[var(--bg-hover)] border border-[var(--border-primary)] flex items-center justify-center mb-5"
       >
-        <div className="text-white/20">{icon}</div>
+        <div className="text-[var(--text-muted)]">{icon}</div>
       </motion.div>
 
       <motion.h3
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.2 }}
-        className="text-base font-semibold text-white/70 mb-2"
+        className="font-serif text-[17px] font-semibold text-[var(--text-secondary)] mb-2"
       >
         {title}
       </motion.h3>
@@ -43,7 +43,7 @@ export default function EmptyState({ icon, title, description, actionLabel, acti
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.3 }}
-        className="text-sm text-white/30 max-w-sm mb-6"
+        className="text-sm text-[var(--text-tertiary)] max-w-sm mb-6"
       >
         {description}
       </motion.p>
@@ -56,7 +56,7 @@ export default function EmptyState({ icon, title, description, actionLabel, acti
         >
           <Link
             href={actionHref}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black text-sm font-medium hover:bg-white/90 transition-all shadow-lg shadow-white/10"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--accent)] text-[var(--text-inverse)] text-sm font-medium hover:bg-[var(--text-primary)] transition-all shadow-lg shadow-white/10"
           >
             {actionLabel}
             <ArrowRight size={14} />
@@ -72,7 +72,7 @@ export default function EmptyState({ icon, title, description, actionLabel, acti
         >
           <button
             onClick={onAction}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black text-sm font-medium hover:bg-white/90 transition-all shadow-lg shadow-white/10"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--accent)] text-[var(--text-inverse)] text-sm font-medium hover:bg-[var(--text-primary)] transition-all shadow-lg shadow-white/10"
           >
             {actionLabel}
             <ArrowRight size={14} />

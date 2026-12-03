@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rolio — The Career Daily</title>
+<style>
+  :root{
+    --paper:#f1ece0;
+    --paper-2:#e9e3d4;
+    --ink:#17140f;
+    --ink-soft:#403a30;
+    --ink-faint:#6b6353;
+    --rule:#1b1813;
+    --accent:#8e2f1d;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+    --display:"Playfair Display","Bodoni MT","Didot","Times New Roman",Georgia,serif;
+    --mono:"Courier New",Courier,monospace;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  html{background:#cfc7b6}
+
+  body{
+    font-family:var(--serif);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* aged paper grain + foxing */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:50;
+    opacity:.55;
+    mix-blend-mode:multiply;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E"),
+      radial-gradient(circle at 12% 78%, rgba(142,47,29,.05) 0 11%, transparent 12%),
+      radial-gradient(circle at 84% 22%, rgba(142,47,29,.04) 0 7%, transparent 8%);
+    background-size:300px 300px, 100% 100%, 100% 100%;
+  }
+
+  .paper{
+    max-width:1240px;
+    margin:0 auto;
+    padding:34px 46px 70px;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.35), transparent 22%),
+      var(--paper);
+    box-shadow:0 0 0 1px rgba(27,24,19,.12), 0 30px 80px rgba(0,0,0,.18);
+  }
+
+  a{color:inherit}
+
+  /* ───────── dateline ───────── */
+  .dateline{
+    display:flex;
+    justify-content:space-between;
+    gap:14px;
+    flex-wrap:wrap;
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    padding-bottom:8px;
+    border-bottom:1px solid var(--rule);
+  }
+
+  /* ───────── masthead ───────── */
+  .masthead{
+    text-align:center;
+    padding:20px 0 14px;
+    border-bottom:3px double var(--rule);
+  }
+
+  .masthead h1{
+    font-family:var(--display);
+    font-weight:900;
+    font-size:clamp(46px, 11.2vw, 138px);
+    line-height:.86;
+    letter-spacing:-.035em;
+    text-transform:uppercase;
+    transform:scaleY(1.04);
+    transform-origin:center bottom;
+  }
+
+  .masthead .tagline{
+    margin-top:14px;
+    font-size:11px;
+    letter-spacing:.42em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  .rail{
+    display:flex;
+    justify-content:center;
+    gap:26px;
+    flex-wrap:wrap;
+    padding:9px 0;
+    border-bottom:1px solid var(--rule);
+    font-size:11px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+  }
+  .rail span{position:relative;cursor:pointer}
+  .rail span:hover{color:var(--accent)}
+  .rail span + span::before{
+    content:"◆";
+    position:absolute;
+    left:-16px;
+    font-size:6px;
+    top:4px;
+    color:var(--ink-faint);
+  }
+
+  /* ───────── lead grid ───────── */
+  .lead{
+    display:grid;
+    grid-template-columns:2.35fr 1px 1fr;
+    gap:30px;
+    padding:30px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .vr{background:var(--rule);opacity:.55}
+
+  .kicker{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    background:var(--ink);
+    color:var(--paper);
+    padding:3px 8px;
+    margin-bottom:14px;
+  }
+
+  h2.headline{
+    font-family:var(--display);
+    font-size:clamp(34px, 5.4vw, 66px);
+    line-height:.95;
+    letter-spacing:-.02em;
+    text-transform:uppercase;
+    font-weight:900;
+    margin-bottom:14px;
+  }
+  h2.headline em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--ink-soft);
+    letter-spacing:-.01em;
+  }
+
+  .deck{
+    font-size:17px;
+    line-height:1.45;
+    color:var(--ink-soft);
+    max-width:60ch;
+    padding-bottom:16px;
+    border-bottom:1px solid rgba(27,24,19,.22);
+    margin-bottom:16px;
+  }
+
+  .byline{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin-bottom:14px;
+  }
+
+  .body-cols{
+    column-count:2;
+    column-gap:26px;
+    column-rule:1px solid rgba(27,24,19,.18);
+    font-size:14.5px;
+    line-height:1.62;
+    text-align:justify;
+    hyphens:auto;
+  }
+  .body-cols p + p{text-indent:1.4em}
+  .body-cols p{margin-bottom:10px}
+
+  .dropcap::first-letter{
+    float:left;
+    font-family:var(--display);
+    font-size:58px;
+    line-height:.82;
+    padding:4px 8px 0 0;
+    font-weight:900;
+  }
+
+  .photo{margin:18px 0 8px;break-inside:avoid}
+  .halftone{
+    height:170px;
+    border:1px solid var(--rule);
+    background-color:#ded7c5;
+    background-image:
+      radial-gradient(circle, rgba(23,20,15,.85) .9px, transparent 1.4px),
+      radial-gradient(ellipse at 50% 108%, rgba(23,20,15,.92) 0 36%, transparent 37%),
+      radial-gradient(circle at 50% 34%, rgba(23,20,15,.88) 0 12%, transparent 13%);
+    background-size:3.5px 3.5px, 100% 100%, 100% 100%;
+    filter:contrast(1.05);
+  }
+  .caption{
+    font-size:11px;
+    font-style:italic;
+    color:var(--ink-faint);
+    border-top:1px solid rgba(27,24,19,.2);
+    padding-top:5px;
+    margin-top:6px;
+  }
+
+  /* ───────── sidebar ───────── */
+  .side{padding-top:2px}
+  .side h3{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    padding-bottom:6px;
+    border-bottom:2px solid var(--rule);
+    margin-bottom:12px;
+  }
+
+  .weather{
+    font-size:13px;
+    line-height:1.5;
+    padding-bottom:14px;
+    border-bottom:1px solid rgba(27,24,19,.25);
+    margin-bottom:18px;
+  }
+  .weather strong{display:block;font-family:var(--display);font-size:19px;margin-bottom:4px;letter-spacing:-.01em}
+
+  .chart{margin-bottom:6px}
+  .bar-row{
+    display:grid;
+    grid-template-columns:1fr 40px;
+    align-items:center;
+    gap:8px;
+    font-family:var(--mono);
+    font-size:9.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    margin-bottom:9px;
+  }
+  .bar-row .label{grid-column:1/-1;margin-bottom:3px;color:var(--ink-soft)}
+  .bar{
+    height:11px;
+    border:1px solid var(--rule);
+    background:repeating-linear-gradient(45deg, var(--ink) 0 2px, transparent 2px 4px);
+  }
+  .bar-val{text-align:right}
+
+  .pull{
+    margin-top:20px;
+    padding:14px 12px;
+    border-top:3px solid var(--rule);
+    border-bottom:3px solid var(--rule);
+    font-family:var(--display);
+    font-size:20px;
+    line-height:1.15;
+    letter-spacing:-.01em;
+    font-style:italic;
+  }
+  .pull span{display:block;font-family:var(--mono);font-style:normal;font-size:9px;letter-spacing:.2em;margin-top:8px;text-transform:uppercase;color:var(--ink-faint)}
+
+  /* ───────── section heads ───────── */
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    padding:26px 0 10px;
+    border-bottom:3px double var(--rule);
+    margin-bottom:18px;
+  }
+  .section-head h2{
+    font-family:var(--display);
+    font-size:clamp(22px,3vw,34px);
+    text-transform:uppercase;
+    letter-spacing:-.01em;
+    font-weight:900;
+    white-space:nowrap;
+  }
+  .section-head .thin{
+    flex:1;
+    height:1px;
+    background:var(--rule);
+    opacity:.35;
+  }
+  .section-head .note{
+    font-family:var(--mono);
+    font-size:9.5px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    white-space:nowrap;
+  }
+
+  /* ───────── classifieds ───────── */
+  .classifieds{
+    column-count:3;
+    column-gap:26px;
+    column-rule:1px solid rgba(27,24,19,.2);
+  }
+  .ad{
+    break-inside:avoid;
+    padding-bottom:12px;
+    margin-bottom:12px;
+    border-bottom:1px dotted rgba(27,24,19,.45);
+  }
+  .ad:hover .ad-title{background:var(--ink);color:var(--paper)}
+  .ad-title{
+    font-family:var(--display);
+    font-size:16.5px;
+    font-weight:700;
+    line-height:1.15;
+    letter-spacing:-.01em;
+    display:inline;
+    transition:background .15s,color .15s;
+  }
+  .ad-meta{
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin:4px 0 5px;
+  }
+  .ad p{font-size:12.5px;line-height:1.45;color:var(--ink-soft)}
+  .ad-foot{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:6px;
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+  }
+  .fit{
+    border:1.5px solid var(--accent);
+    color:var(--accent);
+    padding:1px 5px;
+    transform:rotate(-3deg);
+    display:inline-block;
+    font-weight:700;
+  }
+
+  /* ───────── appointments table ───────── */
+  .ledger{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+  }
+  .ledger th{
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    text-align:left;
+    padding:7px 8px;
+    border-bottom:2px solid var(--rule);
+    border-top:1px solid var(--rule);
+    color:var(--ink-soft);
+    font-weight:400;
+  }
+  .ledger td{
+    padding:9px 8px;
+    border-bottom:1px solid rgba(27,24,19,.18);
+    vertical-align:middle;
+  }
+  .ledger td.company{font-family:var(--display);font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .ledger td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
+  .ledger tr:hover td{background:rgba(23,20,15,.045)}
+  .stamp{
+    display:inline-block;
+    border:1.5px solid var(--ink);
+    padding:1px 7px;
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+  }
+  .stamp.offer{border-color:var(--accent);color:var(--accent)}
+  .stamp.interview{border-style:dashed}
+
+  .twocol{
+    display:grid;
+    grid-template-columns:1.55fr 1fr;
+    gap:34px;
+    padding-top:6px;
+  }
+
+  .op-ed{
+    font-size:14px;
+    line-height:1.62;
+    column-count:2;
+    column-gap:24px;
+    column-rule:1px solid rgba(27,24,19,.18);
+    text-align:justify;
+  }
+  .op-ed p{margin-bottom:9px}
+  .op-ed p:first-child::first-letter{
+    float:left;
+    font-family:var(--display);
+    font-size:46px;
+    line-height:.84;
+    padding:3px 7px 0 0;
+    font-weight:900;
+  }
+
+  .box{
+    border:1px solid var(--rule);
+    padding:16px 16px 14px;
+    background:rgba(255,255,255,.18);
+  }
+  .box h4{
+    font-family:var(--mono);
+    font-size:9.5px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    border-bottom:1px solid var(--rule);
+    padding-bottom:6px;
+    margin-bottom:10px;
+  }
+  .steps{list-style:none;font-size:13px;line-height:1.4}
+  .steps li{
+    display:grid;
+    grid-template-columns:22px 1fr;
+    gap:10px;
+    padding:7px 0;
+    border-bottom:1px dotted rgba(27,24,19,.4);
+  }
+  .steps li:last-child{border-bottom:none}
+  .steps b{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--accent);font-weight:400;padding-top:2px}
+  .steps span{color:var(--ink-soft)}
+  .steps strong{display:block;font-family:var(--display);font-size:14px;color:var(--ink)}
+
+  /* ───────── subscription strip ───────── */
+  .subscribe{
+    margin-top:32px;
+    border-top:3px double var(--rule);
+    border-bottom:3px double var(--rule);
+    padding:18px 6px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .subscribe p{
+    font-family:var(--display);
+    font-size:clamp(18px,2.4vw,26px);
+    letter-spacing:-.01em;
+  }
+  .subscribe p small{
+    display:block;
+    font-family:var(--serif);
+    font-size:12px;
+    letter-spacing:0;
+    color:var(--ink-soft);
+    margin-top:3px;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    background:var(--ink);
+    color:var(--paper);
+    border:none;
+    padding:12px 22px;
+    cursor:pointer;
+    border:1px solid var(--ink);
+  }
+  .btn:hover{background:var(--paper);color:var(--ink)}
+
+  /* ───────── footer ───────── */
+  .folio{
+    display:flex;
+    justify-content:space-between;
+    gap:14px;
+    flex-wrap:wrap;
+    padding-top:18px;
+    margin-top:22px;
+    font-family:var(--mono);
+    font-size:9.5px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+  }
+
+  @media (max-width:960px){
+    .paper{padding:22px 20px 50px}
+    .section-head{flex-wrap:wrap;row-gap:4px}
+    .section-head .note{white-space:normal}
+    .section-head .thin{display:none}
+    .lead{grid-template-columns:1fr;gap:20px}
+    .vr{display:none}
+    .classifieds{column-count:2}
+    .twocol{grid-template-columns:1fr;gap:22px}
+  }
+  @media (max-width:640px){
+    .classifieds{column-count:1}
+    .body-cols{column-count:1}
+    .op-ed{column-count:1}
+    .dateline{font-size:9px;gap:8px}
+    .rail{gap:16px;font-size:9.5px}
+    .rail span + span::before{display:none}
+  }
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media print{
+    body::before{display:none}
+    body{background:#fff}
+    .paper{box-shadow:none;max-width:none;padding:0}
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+
+  <div class="dateline">
+    <span>Vol. I · No. 12</span>
+    <span>Bengaluru Edition</span>
+    <span>Wednesday, December 3, 2026</span>
+    <span>Price: Free</span>
+  </div>
+
+  <header class="masthead">
+    <h1>The Rolio Daily</h1>
+    <p class="tagline">All the opportunities that fit — printed daily</p>
+  </header>
+
+  <nav class="rail">
+    <span>Front Page</span>
+    <span>Classifieds</span>
+    <span>Appointments</span>
+    <span>Match Report</span>
+    <span>Resume Desk</span>
+    <span>Careers</span>
+  </nav>
+
+  <!-- ───────── lead ───────── -->
+  <section class="lead">
+    <article>
+      <span class="kicker">The Match Edition</span>
+      <h2 class="headline">Stop searching.<br /><em>Start matching.</em></h2>
+      <p class="deck">
+        A career platform that reads your skills, experience and ambitions, ranks the
+        openings that genuinely fit, and prints the reason on every card.
+      </p>
+      <p class="byline">From the Career Desk · Bengaluru · Five-minute read</p>
+
+      <div class="body-cols">
+        <p class="dropcap">
+          For years the job hunt has been a search problem: endless listings, keyword
+          roulette, and applications fired into silence. Rolio treats it as a matching
+          problem instead. Build a profile once — skills, experience, education,
+          preferred roles — and the engine scores every opening against it.
+        </p>
+        <p>
+          The difference is the explanation. Each recommendation arrives with the
+          skills that matched, the requirements that did not, and the gap between the
+          two. No black box, no mystery percentage: a plain accounting of why this job,
+          and not the other one.
+        </p>
+
+        <figure class="photo">
+          <div class="halftone"></div>
+          <figcaption class="caption">
+            A candidate, pictured at the exact moment the shortlist arrives.
+          </figcaption>
+        </figure>
+
+        <p>
+          From there the pipeline is ordinary and honest work: save a job, apply, note
+          the reply, move the card. Saved, applied, screening, interview, offer — the
+          whole hunt on one page, in one hand, with nothing lost between tabs.
+        </p>
+        <p>
+          Live listings arrive from Google for Jobs alongside Rolio's own board, so the
+          classifieds below are refreshed daily, not archived. The desk recommends
+          reading the match column first. It is the only number in this paper that
+          matters.
+        </p>
+      </div>
+    </article>
+
+    <div class="vr"></div>
+
+    <aside class="side">
+      <h3>Today's Fit Report</h3>
+
+      <div class="weather">
+        <strong>Clear skies for applicants</strong>
+        Strong demand for backend and platform interns across Bengaluru this week.
+      </div>
+
+      <div class="chart">
+        <div class="bar-row"><span class="label">Skill match</span><div class="bar" style="width:94%"></div><span class="bar-val">94</span></div>
+        <div class="bar-row"><span class="label">Experience fit</span><div class="bar" style="width:81%"></div><span class="bar-val">81</span></div>
+        <div class="bar-row"><span class="label">Location fit</span><div class="bar" style="width:100%"></div><span class="bar-val">100</span></div>
+        <div class="bar-row"><span class="label">Salary fit</span><div class="bar" style="width:63%"></div><span class="bar-val">63</span></div>
+      </div>
+
+      <blockquote class="pull">
+        “Every recommendation shows exactly which skills match — and which don't.”
+        <span>Rolio product note</span>
+      </blockquote>
+    </aside>
+  </section>
+
+  <!-- ───────── classifieds ───────── -->
+  <div class="section-head">
+    <h2>Classifieds</h2>
+    <span class="thin"></span>
+    <span class="note">Situations vacant · SDE internships · Bengaluru</span>
+  </div>
+
+  <section class="classifieds">
+    <div class="ad">
+      <span class="ad-title">SDE — Intern</span>
+      <div class="ad-meta">OneAssure · Karnataka, IN</div>
+      <p>Application and platform engineering internship. Python, SQL, and a genuine interest in shipping.</p>
+      <div class="ad-foot"><span>Ref. 4-B</span><span class="fit">Fit 96%</span></div>
+    </div>
+
+    <div class="ad">
+      <span class="ad-title">Software Engineering Intern, Bengaluru</span>
+      <div class="ad-meta">Honeywell · Bengaluru, Karnataka, IN</div>
+      <p>Structured summer internship inside an established engineering organisation.</p>
+      <div class="ad-foot"><span>Ref. 4-C</span><span class="fit">Fit 91%</span></div>
+    </div>
+
+    <div class="ad">
+      <span class="ad-title">Software Engineer — Intern (Frontend)</span>
+      <div class="ad-meta">Merkle Science · Bengaluru, Karnataka, IN</div>
+      <p>Interface work on a compliance product. React and TypeScript strongly preferred.</p>
+      <div class="ad-foot"><span>Ref. 4-D</span><span class="fit">Fit 88%</span></div>
+    </div>
+
+    <div class="ad">
+      <span class="ad-title">Software Engineer (SDE) + Instructor — Internship</span>
+      <div class="ad-meta">Bosscoder Academy · Bengaluru, Karnataka, IN</div>
+      <p>Half building, half teaching. Suits candidates who can explain what they write.</p>
+      <div class="ad-foot"><span>Ref. 4-E</span><span class="fit">Fit 84%</span></div>
+    </div>
+
+    <div class="ad">
+      <span class="ad-title">Software Engineer — Intern (AI-First)</span>
+      <div class="ad-meta">Wayfair · Bengaluru, Karnataka, IN</div>
+      <p>GenAI-focused internship on a large-scale commerce platform.</p>
+      <div class="ad-foot"><span>Ref. 4-F</span><span class="fit">Fit 82%</span></div>
+    </div>
+
+    <div class="ad">
+      <span class="ad-title">Software Engineer — Summer Internship</span>
+      <div class="ad-meta">Nbyula · Bengaluru, Karnataka, IN</div>
+      <p>Product engineering internship with an early-stage team.</p>
+      <div class="ad-foot"><span>Ref. 4-G</span><span class="fit">Fit 79%</span></div>
+    </div>
+
+    <div class="ad">
+      <span class="ad-title">Fresher Software Engineer Intern</span>
+      <div class="ad-meta">PayPal · Bengaluru, Karnataka, IN</div>
+      <p>Graduate intake programme at a payments company.</p>
+      <div class="ad-foot"><span>Ref. 4-H</span><span class="fit">Fit 77%</span></div>
+    </div>
+
+    <div class="ad">
+      <span class="ad-title">Intern — Software</span>
+      <div class="ad-meta">Newspace · Bengaluru, Karnataka, IN</div>
+      <p>Software internship in a research-adjacent environment.</p>
+      <div class="ad-foot"><span>Ref. 4-I</span><span class="fit">Fit 74%</span></div>
+    </div>
+
+    <div class="ad">
+      <span class="ad-title">And 42 more in today's edition</span>
+      <div class="ad-meta">Google for Jobs · Refreshed daily</div>
+      <p>Live results are merged with the Rolio board and ranked against your profile.</p>
+      <div class="ad-foot"><span>Continued on p. 4</span><span class="fit">See all</span></div>
+    </div>
+  </section>
+
+  <!-- ───────── appointments + op-ed ───────── -->
+  <div class="section-head">
+    <h2>The Appointments Ledger</h2>
+    <span class="thin"></span>
+    <span class="note">Your pipeline, this week</span>
+  </div>
+
+  <div class="twocol">
+    <div>
+      <table class="ledger">
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Role</th>
+            <th>File</th>
+            <th>Stage</th>
+            <th class="num" style="text-align:right">Fit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="company">OneAssure</td>
+            <td>SDE — Intern</td>
+            <td class="num">12 Mar</td>
+            <td><span class="stamp offer">Offer</span></td>
+            <td class="num">96%</td>
+          </tr>
+          <tr>
+            <td class="company">Merkle Science</td>
+            <td>Software Engineer Intern</td>
+            <td class="num">11 Mar</td>
+            <td><span class="stamp interview">Interview</span></td>
+            <td class="num">88%</td>
+          </tr>
+          <tr>
+            <td class="company">Wayfair</td>
+            <td>SWE Intern — AI First</td>
+            <td class="num">10 Mar</td>
+            <td><span class="stamp interview">Interview</span></td>
+            <td class="num">82%</td>
+          </tr>
+          <tr>
+            <td class="company">Honeywell</td>
+            <td>Software Engineering Intern</td>
+            <td class="num">09 Mar</td>
+            <td><span class="stamp">Applied</span></td>
+            <td class="num">91%</td>
+          </tr>
+          <tr>
+            <td class="company">Bosscoder Academy</td>
+            <td>SDE + Instructor</td>
+            <td class="num">08 Mar</td>
+            <td><span class="stamp">Applied</span></td>
+            <td class="num">84%</td>
+          </tr>
+          <tr>
+            <td class="company">Nbyula</td>
+            <td>Summer Internship</td>
+            <td class="num">07 Mar</td>
+            <td><span class="stamp">Saved</span></td>
+            <td class="num">79%</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="caption" style="border-top:none;margin-top:8px">
+        Figures are illustrative. Your ledger is, of course, your own.
+      </p>
+    </div>
+
+    <aside class="box">
+      <h4>How the desk works</h4>
+      <ol class="steps">
+        <li><b>01</b><span><strong>Build your profile</strong>Import a resume or enter skills, experience and preferences.</span></li>
+        <li><b>02</b><span><strong>Rolio reads it</strong>Skills, level and preferences become a career profile.</span></li>
+        <li><b>03</b><span><strong>Ranked openings</strong>Recommendations arrive with explainable scores.</span></li>
+        <li><b>04</b><span><strong>Apply and track</strong>One ledger from saved to offer.</span></li>
+      </ol>
+    </aside>
+  </div>
+
+  <!-- ───────── op-ed ───────── -->
+  <div class="section-head">
+    <h2>From the Resume Desk</h2>
+    <span class="thin"></span>
+    <span class="note">Opinion · The gap column</span>
+  </div>
+
+  <section class="twocol">
+    <div class="op-ed">
+      <p>
+        A rejection is rarely a verdict on ability. More often it is a mismatch nobody
+        bothered to name: a stack you have not used, a seniority band you sit outside,
+        a city you would not move to. Rolio's contribution is modest and useful — it
+        names those things before you spend an evening on a cover letter.
+      </p>
+      <p>
+        The gap column is the most honest part of this paper. Read it as a syllabus
+        rather than a scoreboard. Three missing skills across five applications is not
+        failure; it is next quarter's reading list, printed in advance.
+      </p>
+      <p>
+        Upload a resume and the desk will parse it, propose improvements, and draft the
+        correspondence you have been postponing. It will not apply on your behalf. Some
+        columns are still written by hand.
+      </p>
+    </div>
+
+    <aside class="box">
+      <h4>In this edition</h4>
+      <ol class="steps">
+        <li><b>p.2</b><span><strong>Explainable matching</strong>Why a score without a reason is noise.</span></li>
+        <li><b>p.3</b><span><strong>Interview prep</strong>Notes from the hiring desk.</span></li>
+        <li><b>p.4</b><span><strong>Full classifieds</strong>Every live listing, ranked.</span></li>
+        <li><b>p.5</b><span><strong>Salary report</strong>What the market is actually paying.</span></li>
+      </ol>
+    </aside>
+  </section>
+
+  <div class="subscribe">
+    <p>
+      Get tomorrow's edition, matched to you.
+      <small>Free to start. No credit card, no recruiter spam.</small>
+    </p>
+    <button class="btn">Start your subscription</button>
+  </div>
+
+  <div class="folio">
+    <span>© 2026 Rolio · Career Desk</span>
+    <span>Theme mockup · listings are sample data</span>
+    <span>Page 1 of 5</span>
+  </div>
+</div>
+</body>
+</html>

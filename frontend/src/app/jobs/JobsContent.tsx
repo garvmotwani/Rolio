@@ -203,8 +203,8 @@ export default function JobsContent() {
 
       <div className="relative z-10">
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Find Jobs</h1>
-          <p className="text-white/30 text-sm mt-1">
+          <h1 className="font-serif text-[30px] md:text-[34px] font-semibold tracking-tight leading-[1.08]">Find Jobs</h1>
+          <p className="text-[var(--text-tertiary)] text-[13px] mt-2">
             Search across {results?.total || 0} opportunities
           </p>
         </motion.div>
@@ -219,7 +219,7 @@ export default function JobsContent() {
         >
           <div className="flex gap-2">
             <div className="flex-1 relative" ref={searchRef}>
-              <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/15" />
+              <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
               <input
                 type="text"
                 value={query}
@@ -232,18 +232,18 @@ export default function JobsContent() {
                 <motion.div
                   initial={{ opacity: 0, y: -5 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="absolute top-full left-0 right-0 mt-1 bg-[#0a0a0a] border border-white/10 rounded-xl shadow-2xl overflow-hidden z-50"
+                  className="absolute top-full left-0 right-0 mt-1 bg-[var(--bg-tertiary)] border border-[var(--border-primary)] rounded-sm shadow-2xl overflow-hidden z-50"
                 >
-                  <div className="px-3 py-2 text-[10px] text-white/25 uppercase tracking-wider">
+                  <div className="px-3 py-2 text-[10px] text-[var(--text-muted)] uppercase tracking-wider">
                     {query.length > 0 ? 'Suggestions' : 'Popular searches'}
                   </div>
                   {suggestions.map((s, i) => (
                     <button
                       key={s}
                       onClick={() => { setQuery(s); setShowSuggestions(false); handleSearch(new Event('submit') as any); }}
-                      className="w-full px-3 py-2 text-left text-sm text-white/60 hover:bg-white/[0.05] hover:text-white/80 flex items-center gap-2 transition-colors"
+                      className="w-full px-3 py-2 text-left text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] flex items-center gap-2 transition-colors"
                     >
-                      <Search size={12} className="text-white/20" />
+                      <Search size={12} className="text-[var(--text-muted)]" />
                       {s}
                     </button>
                   ))}
@@ -251,7 +251,7 @@ export default function JobsContent() {
               )}
             </div>
             <div className="w-52 relative">
-              <MapPin size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/15" />
+              <MapPin size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
               <input
                 type="text"
                 value={location}
@@ -262,7 +262,7 @@ export default function JobsContent() {
             </div>
             <button
               type="submit"
-              className="bg-white text-black px-6 py-2.5 rounded-lg font-medium text-sm hover:bg-white/90 transition-all flex-shrink-0"
+              className="bg-[var(--accent)] text-[var(--text-inverse)] px-6 py-2.5 rounded-sm font-medium text-[11px] uppercase tracking-[0.12em] hover:bg-[var(--text-primary)] transition-colors flex-shrink-0"
             >
               Search
             </button>
@@ -271,7 +271,7 @@ export default function JobsContent() {
                 type="button"
                 onClick={saveCurrentSearch}
                 title="Save this search for later"
-                className="px-3 py-2.5 rounded-lg border border-white/[0.06] text-sm text-white/35 hover:text-white/55 hover:border-white/[0.12] transition-all duration-300 flex-shrink-0"
+                className="px-3 py-2.5 rounded-lg border border-[var(--border-secondary)] text-sm text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] hover:border-[var(--border-secondary)] transition-all duration-300 flex-shrink-0"
               >
                 <Bookmark size={14} />
               </button>
@@ -281,7 +281,7 @@ export default function JobsContent() {
                 type="button"
                 onClick={() => setShowHistory(!showHistory)}
                 className={`px-3 py-2.5 rounded-lg border text-sm flex items-center gap-1.5 transition-all duration-300 flex-shrink-0 ${
-                  showHistory ? 'border-white/15 text-white/70 bg-white/[0.04]' : 'border-white/[0.06] text-white/35 hover:text-white/55 hover:border-white/[0.1]'
+                  showHistory ? 'border-[var(--border-secondary)] text-[var(--text-secondary)] bg-[var(--bg-hover)]' : 'border-[var(--border-secondary)] text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] hover:border-[var(--border-secondary)]'
                 }`}
                 title="Recent searches"
               >
@@ -293,8 +293,8 @@ export default function JobsContent() {
               onClick={() => setShowFilters(!showFilters)}
               className={`px-3 py-2.5 rounded-lg border text-sm flex items-center gap-1.5 transition-all duration-300 ${
                 showFilters || hasFilters
-                  ? 'border-white/15 text-white/70 bg-white/[0.04]'
-                  : 'border-white/[0.06] text-white/35 hover:text-white/55 hover:border-white/[0.1]'
+                  ? 'border-[var(--border-secondary)] text-[var(--text-secondary)] bg-[var(--bg-hover)]'
+                  : 'border-[var(--border-secondary)] text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] hover:border-[var(--border-secondary)]'
               }`}
             >
               <Filter size={14} />
@@ -310,10 +310,10 @@ export default function JobsContent() {
               initial={{ opacity: 0, y: -5 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -5 }}
-              className="mb-6 p-4 bg-[#050505] border border-white/[0.05] rounded-xl"
+              className="mb-6 p-4 bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm"
             >
               <div className="flex items-center justify-between mb-3">
-                <span className="text-[10px] uppercase tracking-wider text-white/25 flex items-center gap-1.5">
+                <span className="text-[10px] uppercase tracking-wider text-[var(--text-muted)] flex items-center gap-1.5">
                   <History size={10} /> Recent Searches
                 </span>
                 <button
@@ -323,7 +323,7 @@ export default function JobsContent() {
                       setSearchHistory([]);
                     } catch (err) { console.error(err); }
                   }}
-                  className="text-[10px] text-white/20 hover:text-white/40 transition-colors"
+                  className="text-[10px] text-[var(--text-muted)] hover:text-[var(--text-tertiary)] transition-colors"
                 >
                   Clear all
                 </button>
@@ -332,27 +332,27 @@ export default function JobsContent() {
                 {searchHistory.map((entry) => (
                   <div
                     key={entry.id}
-                    className="group flex items-center gap-1.5 bg-white/[0.03] border border-white/[0.06] hover:border-white/[0.12] rounded-lg transition-all"
+                    className="group flex items-center gap-1.5 bg-[var(--bg-hover)] border border-[var(--border-secondary)] hover:border-[var(--border-secondary)] rounded-lg transition-all"
                   >
                     <button
                       onClick={() => applySearch(entry)}
-                      className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-white/50 hover:text-white/75 transition-colors"
+                      className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-[var(--text-tertiary)] hover:text-[rgb(var(--text-primary-rgb)/0.75)] transition-colors"
                     >
-                      <Search size={10} className="text-white/20" />
+                      <Search size={10} className="text-[var(--text-muted)]" />
                       {entry.query || 'All jobs'}
                       {entry.location && (
-                        <span className="text-white/25">· {entry.location}</span>
+                        <span className="text-[var(--text-muted)]">· {entry.location}</span>
                       )}
                       {entry.experience_level && (
-                        <span className="text-[9px] text-white/20 uppercase">{entry.experience_level}</span>
+                        <span className="text-[9px] text-[var(--text-muted)] uppercase">{entry.experience_level}</span>
                       )}
                       {entry.results_count > 0 && (
-                        <span className="text-[9px] font-mono text-white/20">{entry.results_count}</span>
+                        <span className="text-[9px] font-mono text-[var(--text-muted)]">{entry.results_count}</span>
                       )}
                     </button>
                     <button
                       onClick={() => deleteSearch(entry.id)}
-                      className="pr-2 text-white/15 hover:text-white/50 transition-colors"
+                      className="pr-2 text-[var(--text-muted)] hover:text-[var(--text-tertiary)] transition-colors"
                       title="Remove"
                     >
                       <X size={10} />
@@ -374,20 +374,20 @@ export default function JobsContent() {
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="overflow-hidden"
             >
-              <div className="p-5 bg-[#050505] border border-white/[0.04] rounded-xl">
+              <div className="p-5 bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm">
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs text-white/25 uppercase tracking-wider">Filters</span>
+                  <span className="text-xs text-[var(--text-muted)] uppercase tracking-wider">Filters</span>
                   {hasFilters && (
-                    <button onClick={clearFilters} className="text-xs text-white/25 hover:text-white/50 flex items-center gap-1 transition-colors">
+                    <button onClick={clearFilters} className="text-xs text-[var(--text-muted)] hover:text-[var(--text-tertiary)] flex items-center gap-1 transition-colors">
                       <X size={12} /> Clear all
                     </button>
                   )}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
                   <div>
-                    <label className="block text-[10px] text-white/25 mb-2 uppercase tracking-wider">Location</label>
+                    <label className="block text-[10px] text-[var(--text-muted)] mb-2 uppercase tracking-wider">Location</label>
                     <div className="relative">
-                      <MapPin size={12} className="absolute left-3 top-1/2 -translate-y-1/2 text-white/20" />
+                      <MapPin size={12} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
                       <input
                         type="text"
                         value={location}
@@ -398,7 +398,7 @@ export default function JobsContent() {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[10px] text-white/25 mb-2 uppercase tracking-wider">Work Type</label>
+                    <label className="block text-[10px] text-[var(--text-muted)] mb-2 uppercase tracking-wider">Work Type</label>
                     <div className="flex flex-wrap gap-1.5">
                       {workTypes.map((wt) => (
                         <button
@@ -406,8 +406,8 @@ export default function JobsContent() {
                           onClick={() => setWorkType(workType === wt ? '' : wt)}
                           className={`px-3 py-1.5 rounded-full text-xs capitalize transition-all duration-300 ${
                             workType === wt
-                              ? 'bg-white text-black font-medium'
-                              : 'bg-white/[0.04] text-white/45 hover:text-white/65 hover:bg-white/[0.06]'
+                              ? 'bg-[var(--accent)] text-[var(--text-inverse)] font-medium'
+                              : 'bg-[var(--bg-hover)] text-[var(--text-tertiary)] hover:text-[rgb(var(--text-primary-rgb)/0.65)] hover:bg-[var(--bg-active)]'
                           }`}
                         >
                           {wt}
@@ -416,7 +416,7 @@ export default function JobsContent() {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[10px] text-white/25 mb-2 uppercase tracking-wider">Experience</label>
+                    <label className="block text-[10px] text-[var(--text-muted)] mb-2 uppercase tracking-wider">Experience</label>
                     <div className="flex flex-wrap gap-1.5">
                       {experienceLevels.map((el) => (
                         <button
@@ -424,8 +424,8 @@ export default function JobsContent() {
                           onClick={() => setExperienceLevel(experienceLevel === el ? '' : el)}
                           className={`px-3 py-1.5 rounded-full text-xs capitalize transition-all duration-300 ${
                             experienceLevel === el
-                              ? 'bg-white text-black font-medium'
-                              : 'bg-white/[0.04] text-white/45 hover:text-white/65 hover:bg-white/[0.06]'
+                              ? 'bg-[var(--accent)] text-[var(--text-inverse)] font-medium'
+                              : 'bg-[var(--bg-hover)] text-[var(--text-tertiary)] hover:text-[rgb(var(--text-primary-rgb)/0.65)] hover:bg-[var(--bg-active)]'
                           }`}
                         >
                           {el}
@@ -434,7 +434,7 @@ export default function JobsContent() {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[10px] text-white/25 mb-2 uppercase tracking-wider">Sort By</label>
+                    <label className="block text-[10px] text-[var(--text-muted)] mb-2 uppercase tracking-wider">Sort By</label>
                     <div className="flex flex-wrap gap-1.5">
                       {sortOptions.map((opt) => (
                         <button
@@ -442,8 +442,8 @@ export default function JobsContent() {
                           onClick={() => setSortBy(opt.value)}
                           className={`px-3 py-1.5 rounded-full text-xs transition-all duration-300 flex items-center gap-1 ${
                             sortBy === opt.value
-                              ? 'bg-white text-black font-medium'
-                              : 'bg-white/[0.04] text-white/45 hover:text-white/65 hover:bg-white/[0.06]'
+                              ? 'bg-[var(--accent)] text-[var(--text-inverse)] font-medium'
+                              : 'bg-[var(--bg-hover)] text-[var(--text-tertiary)] hover:text-[rgb(var(--text-primary-rgb)/0.65)] hover:bg-[var(--bg-active)]'
                           }`}
                         >
                           <span className="text-[10px]">{opt.icon}</span>
@@ -454,8 +454,8 @@ export default function JobsContent() {
                   </div>
                 </div>
                 {/* Source toggle */}
-                <div className="mt-4 pt-4 border-t border-white/[0.04]">
-                  <label className="block text-[10px] text-white/25 mb-2 uppercase tracking-wider">Job Source</label>
+                <div className="mt-4 pt-4 border-t border-[var(--border-primary)]">
+                  <label className="block text-[10px] text-[var(--text-muted)] mb-2 uppercase tracking-wider">Job Source</label>
                   <div className="flex gap-1.5">
                     {([
                       { value: 'all' as const, label: 'All Jobs', icon: '🌐' },
@@ -467,8 +467,8 @@ export default function JobsContent() {
                         onClick={() => { setSearchSource(opt.value); setPage(1); }}
                         className={`px-3 py-1.5 rounded-full text-xs transition-all duration-300 flex items-center gap-1 ${
                           searchSource === opt.value
-                            ? 'bg-white text-black font-medium'
-                            : 'bg-white/[0.04] text-white/45 hover:text-white/65 hover:bg-white/[0.06]'
+                            ? 'bg-[var(--accent)] text-[var(--text-inverse)] font-medium'
+                            : 'bg-[var(--bg-hover)] text-[var(--text-tertiary)] hover:text-[rgb(var(--text-primary-rgb)/0.65)] hover:bg-[var(--bg-active)]'
                         }`}
                       >
                         <span className="text-[10px]">{opt.icon}</span>
@@ -496,10 +496,10 @@ export default function JobsContent() {
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.8 }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/[0.04] border border-white/[0.08] rounded-full text-xs text-white/50"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bg-hover)] border border-[var(--border-secondary)] rounded-full text-xs text-[var(--text-tertiary)]"
                 >
                   <span className="capitalize">{workType}</span>
-                  <button onClick={() => setWorkType('')} className="hover:text-white/80 transition-colors"><X size={10} /></button>
+                  <button onClick={() => setWorkType('')} className="hover:text-[var(--text-primary)] transition-colors"><X size={10} /></button>
                 </motion.span>
               )}
               {experienceLevel && (
@@ -507,10 +507,10 @@ export default function JobsContent() {
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.8 }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/[0.04] border border-white/[0.08] rounded-full text-xs text-white/50 capitalize"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bg-hover)] border border-[var(--border-secondary)] rounded-full text-xs text-[var(--text-tertiary)] capitalize"
                 >
                   {experienceLevel}
-                  <button onClick={() => setExperienceLevel('')} className="hover:text-white/80 transition-colors"><X size={10} /></button>
+                  <button onClick={() => setExperienceLevel('')} className="hover:text-[var(--text-primary)] transition-colors"><X size={10} /></button>
                 </motion.span>
               )}
               {location && (
@@ -518,10 +518,10 @@ export default function JobsContent() {
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.8 }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/[0.04] border border-white/[0.08] rounded-full text-xs text-white/50"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bg-hover)] border border-[var(--border-secondary)] rounded-full text-xs text-[var(--text-tertiary)]"
                 >
                   {location}
-                  <button onClick={() => setLocation('')} className="hover:text-white/80 transition-colors"><X size={10} /></button>
+                  <button onClick={() => setLocation('')} className="hover:text-[var(--text-primary)] transition-colors"><X size={10} /></button>
                 </motion.span>
               )}
             </motion.div>
@@ -537,7 +537,7 @@ export default function JobsContent() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: i * 0.05 }}
-                className="skeleton h-40 rounded-xl"
+                className="skeleton h-40 rounded-sm"
               />
             ))}
           </div>
@@ -568,17 +568,17 @@ export default function JobsContent() {
                 <button
                   onClick={() => setPage(Math.max(1, page - 1))}
                   disabled={page <= 1}
-                  className="px-4 py-2 text-sm text-white/35 hover:text-white/60 disabled:opacity-25 disabled:cursor-not-allowed border border-white/[0.06] rounded-lg transition-all hover:border-white/[0.12]"
+                  className="px-4 py-2 text-sm text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] disabled:opacity-25 disabled:cursor-not-allowed border border-[var(--border-secondary)] rounded-lg transition-all hover:border-[var(--border-secondary)]"
                 >
                   Previous
                 </button>
-                <span className="text-sm text-white/25 font-mono">
+                <span className="text-sm text-[var(--text-muted)] font-mono">
                   {page} / {Math.ceil(results.total / results.per_page)}
                 </span>
                 <button
                   onClick={() => setPage(page + 1)}
                   disabled={page >= Math.ceil(results.total / results.per_page)}
-                  className="px-4 py-2 text-sm text-white/35 hover:text-white/60 disabled:opacity-25 disabled:cursor-not-allowed border border-white/[0.06] rounded-lg transition-all hover:border-white/[0.12]"
+                  className="px-4 py-2 text-sm text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] disabled:opacity-25 disabled:cursor-not-allowed border border-[var(--border-secondary)] rounded-lg transition-all hover:border-[var(--border-secondary)]"
                 >
                   Next
                 </button>
@@ -591,22 +591,22 @@ export default function JobsContent() {
             animate={{ opacity: 1, y: 0 }}
             className="text-center py-24"
           >
-            <div className="w-16 h-16 rounded-2xl bg-white/[0.03] border border-white/[0.05] flex items-center justify-center mx-auto mb-5">
-              <Briefcase size={28} className="text-white/10" />
+            <div className="w-16 h-16 rounded-sm bg-[var(--bg-card)] border border-[var(--border-primary)] flex items-center justify-center mx-auto mb-5">
+              <Briefcase size={28} className="text-[var(--text-muted)]" />
             </div>
             <h3 className="text-lg font-semibold mb-2">No jobs found</h3>
-            <p className="text-white/25 text-sm max-w-sm mx-auto leading-relaxed mb-6">
+            <p className="text-[var(--text-muted)] text-sm max-w-sm mx-auto leading-relaxed mb-6">
               Try adjusting your search terms or filters to discover more opportunities.
             </p>
             {hasFilters ? (
               <button
                 onClick={clearFilters}
-                className="inline-flex items-center gap-2 bg-white text-black px-6 py-2.5 rounded-full text-sm font-medium hover:bg-white/90 transition-all"
+                className="inline-flex items-center gap-2 bg-[var(--accent)] text-[var(--text-inverse)] px-6 py-2.5 rounded-sm text-[11px] uppercase tracking-[0.12em] font-medium transition-colors"
               >
                 Clear all filters
               </button>
             ) : (
-              <p className="text-xs text-white/15">Try different keywords or check back later</p>
+              <p className="text-xs text-[var(--text-muted)]">Try different keywords or check back later</p>
             )}
           </motion.div>
         )}

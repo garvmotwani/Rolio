@@ -13,7 +13,7 @@ import {
 
 export default function CoverLetterPageWrapper() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#050505] flex items-center justify-center"><Loader2 className="animate-spin text-white/40" size={24} /></div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[var(--bg-card)] flex items-center justify-center"><Loader2 className="animate-spin text-[var(--text-tertiary)]" size={24} /></div>}>
       <CoverLetterPage />
     </Suspense>
   );
@@ -104,12 +104,12 @@ function CoverLetterPage() {
         transition={{ duration: 0.5 }}
       >
         <div className="flex items-center gap-3 mb-8">
-          <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center">
-            <FileText size={18} className="text-white/40" />
+          <div className="w-10 h-10 rounded-sm bg-[var(--bg-hover)] border border-[var(--border-secondary)] flex items-center justify-center">
+            <FileText size={18} className="text-[var(--text-tertiary)]" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Cover Letter Generator</h1>
-            <p className="text-white/25 text-sm">AI-tailored letters for each application</p>
+            <h1 className="font-serif text-[30px] font-semibold tracking-tight">Cover Letter Generator</h1>
+            <p className="text-[var(--text-muted)] text-sm">AI-tailored letters for each application</p>
           </div>
         </div>
 
@@ -117,14 +117,14 @@ function CoverLetterPage() {
           {/* Controls */}
           <div className="space-y-4">
             {/* Job Selection */}
-            <div className="bg-[#050505] border border-white/[0.04] rounded-xl p-5">
+            <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm p-5">
               <h3 className="text-[13px] font-semibold mb-3">Select Application</h3>
               {fetching ? (
                 <div className="skeleton h-10 rounded-lg" />
               ) : applications.length === 0 ? (
                 <div className="text-center py-6">
-                  <p className="text-xs text-white/25">No applications yet</p>
-                  <Link href="/jobs" className="text-xs text-white/40 hover:text-white/60 mt-2 inline-flex items-center gap-1">
+                  <p className="text-xs text-[var(--text-muted)]">No applications yet</p>
+                  <Link href="/jobs" className="text-xs text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] mt-2 inline-flex items-center gap-1">
                     Find jobs <ArrowRight size={10} />
                   </Link>
                 </div>
@@ -135,7 +135,7 @@ function CoverLetterPage() {
                     const app = applications.find(a => a.job_id === parseInt(e.target.value));
                     setSelectedJob(app || null);
                   }}
-                  className="w-full bg-[#0a0a0a] border border-white/[0.06] rounded-lg px-3 py-2.5 text-sm text-white/70 outline-none focus:border-white/[0.12] transition-colors appearance-none cursor-pointer"
+                  className="w-full bg-[var(--bg-tertiary)] border border-[var(--border-secondary)] rounded-lg px-3 py-2.5 text-sm text-[var(--text-secondary)] outline-none focus:border-[var(--border-secondary)] transition-colors appearance-none cursor-pointer"
                 >
                   <option value="">Choose a job...</option>
                   {applications.map(app => (
@@ -148,7 +148,7 @@ function CoverLetterPage() {
             </div>
 
             {/* Tone */}
-            <div className="bg-[#050505] border border-white/[0.04] rounded-xl p-5">
+            <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm p-5">
               <h3 className="text-[13px] font-semibold mb-3">Tone</h3>
               <div className="space-y-2">
                 {[
@@ -161,19 +161,19 @@ function CoverLetterPage() {
                     onClick={() => setTone(t.value)}
                     className={`w-full text-left p-3 rounded-lg border transition-all duration-200 ${
                       tone === t.value
-                        ? 'bg-white/[0.06] border-white/[0.12]'
-                        : 'bg-transparent border-white/[0.04] hover:border-white/[0.08]'
+                        ? 'bg-[var(--bg-active)] border-[var(--border-secondary)]'
+                        : 'bg-transparent border-[var(--border-primary)] hover:border-[var(--border-secondary)]'
                     }`}
                   >
-                    <p className="text-sm font-medium text-white/70">{t.label}</p>
-                    <p className="text-[11px] text-white/25 mt-0.5">{t.desc}</p>
+                    <p className="text-sm font-medium text-[var(--text-secondary)]">{t.label}</p>
+                    <p className="text-[11px] text-[var(--text-muted)] mt-0.5">{t.desc}</p>
                   </button>
                 ))}
               </div>
             </div>
 
             {/* Length */}
-            <div className="bg-[#050505] border border-white/[0.04] rounded-xl p-5">
+            <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm p-5">
               <h3 className="text-[13px] font-semibold mb-3">Length</h3>
               <div className="space-y-2">
                 {[
@@ -186,12 +186,12 @@ function CoverLetterPage() {
                     onClick={() => setLength(l.value)}
                     className={`w-full text-left p-3 rounded-lg border transition-all duration-200 ${
                       length === l.value
-                        ? 'bg-white/[0.06] border-white/[0.12]'
-                        : 'bg-transparent border-white/[0.04] hover:border-white/[0.08]'
+                        ? 'bg-[var(--bg-active)] border-[var(--border-secondary)]'
+                        : 'bg-transparent border-[var(--border-primary)] hover:border-[var(--border-secondary)]'
                     }`}
                   >
-                    <p className="text-sm font-medium text-white/70">{l.label}</p>
-                    <p className="text-[11px] text-white/25 mt-0.5">{l.desc}</p>
+                    <p className="text-sm font-medium text-[var(--text-secondary)]">{l.label}</p>
+                    <p className="text-[11px] text-[var(--text-muted)] mt-0.5">{l.desc}</p>
                   </button>
                 ))}
               </div>
@@ -201,7 +201,7 @@ function CoverLetterPage() {
             <button
               onClick={generate}
               disabled={!selectedJob || loading}
-              className="w-full bg-white text-black py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 hover:bg-white/90 transition-colors disabled:opacity-30 disabled:cursor-not-allowed press-scale"
+              className="w-full bg-[var(--accent)] text-[var(--text-inverse)] py-3 rounded-sm font-semibold text-sm flex items-center justify-center gap-2 hover:bg-[var(--text-primary)] transition-colors disabled:opacity-30 disabled:cursor-not-allowed press-scale"
             >
               {loading ? (
                 <><Loader2 size={16} className="animate-spin" /> Generating...</>
@@ -213,21 +213,21 @@ function CoverLetterPage() {
 
           {/* Output */}
           <div className="lg:col-span-2">
-            <div className="bg-[#050505] border border-white/[0.04] rounded-xl min-h-[500px]">
-              <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.04]">
+            <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm min-h-[500px]">
+              <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border-primary)]">
                 <h3 className="text-[13px] font-semibold">Generated Letter</h3>
                 {letter && (
                   <div className="flex items-center gap-2">
                     <button
                       onClick={generate}
-                      className="p-1.5 rounded-lg hover:bg-white/[0.05] transition-colors"
+                      className="p-1.5 rounded-lg hover:bg-[var(--bg-hover)] transition-colors"
                       title="Regenerate"
                     >
-                      <RefreshCw size={14} className="text-white/30" />
+                      <RefreshCw size={14} className="text-[var(--text-tertiary)]" />
                     </button>
                     <button
                       onClick={copyToClipboard}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.1] transition-colors text-xs text-white/50"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--bg-active)] hover:bg-[var(--accent-muted)] transition-colors text-xs text-[var(--text-tertiary)]"
                     >
                       {copied ? <Check size={12} /> : <Copy size={12} />}
                       {copied ? 'Copied!' : 'Copy'}
@@ -238,13 +238,13 @@ function CoverLetterPage() {
               <div className="p-6">
                 {loading ? (
                   <div className="flex flex-col items-center justify-center py-20">
-                    <Loader2 size={24} className="text-white/20 animate-spin mb-4" />
-                    <p className="text-sm text-white/30 mb-4">Crafting your cover letter...</p>
+                    <Loader2 size={24} className="text-[var(--text-muted)] animate-spin mb-4" />
+                    <p className="text-sm text-[var(--text-tertiary)] mb-4">Crafting your cover letter...</p>
                     {streamingText && (
                       <div className="w-full max-w-lg">
-                        <div className="text-sm text-white/50 font-serif leading-relaxed whitespace-pre-wrap">
+                        <div className="text-sm text-[var(--text-tertiary)] font-serif leading-relaxed whitespace-pre-wrap">
                           {streamingText}
-                          <span className="animate-pulse text-white/30">|</span>
+                          <span className="animate-pulse text-[var(--text-tertiary)]">|</span>
                         </div>
                       </div>
                     )}
@@ -255,15 +255,15 @@ function CoverLetterPage() {
                     animate={{ opacity: 1 }}
                     className="prose prose-invert max-w-none"
                   >
-                    <div className="text-sm text-white/60 leading-relaxed whitespace-pre-wrap font-serif">
+                    <div className="text-sm text-[var(--text-secondary)] leading-relaxed whitespace-pre-wrap font-serif">
                       {letter}
                     </div>
                   </motion.div>
                 ) : (
                   <div className="flex flex-col items-center justify-center py-20 text-center">
-                    <FileText size={32} className="text-white/10 mb-4" />
-                    <p className="text-sm text-white/25">Select a job and click generate</p>
-                    <p className="text-xs text-white/15 mt-1">Your letter will appear here</p>
+                    <FileText size={32} className="text-[var(--text-muted)] mb-4" />
+                    <p className="text-sm text-[var(--text-muted)]">Select a job and click generate</p>
+                    <p className="text-xs text-[var(--text-muted)] mt-1">Your letter will appear here</p>
                   </div>
                 )}
               </div>

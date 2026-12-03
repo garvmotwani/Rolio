@@ -76,8 +76,8 @@ export default function SavedJobsPage() {
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
           <div className="flex items-start justify-between">
             <div>
-              <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Saved Jobs</h1>
-              <p className="text-white/30 text-sm mt-1">{savedJobs.length} saved opportunit{savedJobs.length === 1 ? 'y' : 'ies'}</p>
+              <h1 className="text-2xl md:font-serif text-[32px] font-semibold tracking-tight">Saved Jobs</h1>
+              <p className="text-[var(--text-tertiary)] text-sm mt-1">{savedJobs.length} saved opportunit{savedJobs.length === 1 ? 'y' : 'ies'}</p>
             </div>
             {savedJobs.length > 0 && (
               <button
@@ -95,7 +95,7 @@ export default function SavedJobsPage() {
                   }
                 }}
                 disabled={exporting}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-white/[0.04] border border-white/[0.06] rounded-full text-xs text-white/40 hover:text-white/60 hover:bg-white/[0.06] transition-all disabled:opacity-50"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bg-hover)] border border-[var(--border-secondary)] rounded-full text-xs text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] hover:bg-[var(--bg-active)] transition-all disabled:opacity-50"
               >
                 <Download size={12} className={exporting ? 'animate-bounce' : ''} />
                 {exporting ? 'Exporting...' : 'Export CSV'}
@@ -106,7 +106,7 @@ export default function SavedJobsPage() {
 
         {loading ? (
           <div className="space-y-3">
-            {[1, 2, 3].map((i) => <div key={i} className="skeleton h-28 rounded-xl" />)}
+            {[1, 2, 3].map((i) => <div key={i} className="skeleton h-28 rounded-sm" />)}
           </div>
         ) : savedJobs.length === 0 ? (
           <motion.div
@@ -114,16 +114,16 @@ export default function SavedJobsPage() {
             animate={{ opacity: 1, y: 0 }}
             className="text-center py-24"
           >
-            <div className="w-16 h-16 rounded-2xl bg-white/[0.03] border border-white/[0.05] flex items-center justify-center mx-auto mb-5">
-              <Bookmark size={28} className="text-white/10" />
+            <div className="w-16 h-16 rounded-sm bg-[var(--bg-hover)] border border-[var(--border-primary)] flex items-center justify-center mx-auto mb-5">
+              <Bookmark size={28} className="text-[var(--text-muted)]" />
             </div>
             <h3 className="text-lg font-semibold mb-2">Nothing saved yet</h3>
-            <p className="text-white/25 text-sm max-w-sm mx-auto leading-relaxed mb-6">
+            <p className="text-[var(--text-muted)] text-sm max-w-sm mx-auto leading-relaxed mb-6">
               Save jobs you&apos;re interested in and they&apos;ll appear here for quick access.
             </p>
             <Link
               href="/jobs"
-              className="inline-flex items-center gap-2 bg-white text-black px-6 py-2.5 rounded-full text-sm font-medium hover:bg-white/90 transition-all"
+              className="inline-flex items-center gap-2 bg-[var(--accent)] text-[var(--text-inverse)] px-6 py-2.5 rounded-full text-sm font-medium hover:bg-[var(--text-primary)] transition-all"
             >
               Browse jobs <ArrowRight size={14} />
             </Link>
@@ -151,17 +151,17 @@ export default function SavedJobsPage() {
                     transition={{ delay: i * 0.03, duration: 0.4 }}
                   >
                     <TiltCard tiltAmount={2}>
-                      <div className="section-card p-5 hover:border-white/[0.08] transition-all duration-500 relative overflow-hidden group">
+                      <div className="section-card p-5 hover:border-[var(--border-secondary)] transition-all duration-500 relative overflow-hidden group">
                         {/* Hover glow */}
-                        <div className="absolute -top-16 -right-16 w-32 h-32 bg-white/[0.015] rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+                        <div className="absolute -top-16 -right-16 w-32 h-32 bg-[var(--bg-hover)] rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
                         <div className="relative z-10 flex items-start justify-between gap-4">
                           <Link href={`/jobs/${job.job_id}`} className="flex items-start gap-3 flex-1 min-w-0 group/link">
-                            <CompanyLogo src={job.company_logo} name={job.company_name || ''} size="md" className="flex-shrink-0 group-hover:border-white/[0.1] transition-colors duration-500" />
+                            <CompanyLogo src={job.company_logo} name={job.company_name || ''} size="md" className="flex-shrink-0 group-hover:border-[var(--border-secondary)] transition-colors duration-500" />
                             <div>
-                              <h3 className="font-semibold text-sm group-hover/link:text-white transition-colors">{job.job_title}</h3>
-                              <p className="text-xs text-white/30 mt-0.5">{job.company_name}</p>
-                              <div className="flex items-center gap-3 mt-1.5 text-xs text-white/25 flex-wrap">
+                              <h3 className="font-semibold text-sm group-hover/link:text-[var(--text-primary)] transition-colors">{job.job_title}</h3>
+                              <p className="text-xs text-[var(--text-tertiary)] mt-0.5">{job.company_name}</p>
+                              <div className="flex items-center gap-3 mt-1.5 text-xs text-[var(--text-muted)] flex-wrap">
                                 <span className="flex items-center gap-1"><MapPin size={11} />{job.job_location}</span>
                                 <span className="capitalize">{job.job_work_type}</span>
                                 {job.job_salary_min > 0 && (
@@ -171,7 +171,7 @@ export default function SavedJobsPage() {
                               {skills.length > 0 && (
                                 <div className="flex flex-wrap gap-1.5 mt-2">
                                   {skills.slice(0, 4).map((s) => (
-                                    <span key={s} className="px-2 py-0.5 bg-white/[0.03] border border-white/[0.03] rounded text-xs text-white/35">{s}</span>
+                                    <span key={s} className="px-2 py-0.5 bg-[var(--bg-hover)] border border-[var(--border-primary)] rounded text-xs text-[var(--text-tertiary)]">{s}</span>
                                   ))}
                                 </div>
                               )}
@@ -180,17 +180,17 @@ export default function SavedJobsPage() {
                           <div className="flex flex-col items-end gap-2 flex-shrink-0">
                             {score !== null && (
                               <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
-                                score >= 80 ? 'bg-white/10 text-white' : 'bg-white/[0.04] text-white/50'
+                                score >= 80 ? 'bg-[var(--bg-active)] text-[var(--text-primary)]' : 'bg-[var(--bg-hover)] text-[var(--text-tertiary)]'
                               }`}>
                                 {score}%
                               </span>
                             )}
                             {job.is_applied && (
-                              <span className="text-[11px] text-white/25 bg-white/[0.03] px-2 py-0.5 rounded-full">Applied</span>
+                              <span className="text-[11px] text-[var(--text-muted)] bg-[var(--bg-hover)] px-2 py-0.5 rounded-full">Applied</span>
                             )}
                             <button
                               onClick={() => handleUnsave(job.job_id)}
-                              className="p-1.5 text-white/15 hover:text-red-400 transition-colors rounded-lg hover:bg-white/[0.03]"
+                              className="p-1.5 text-[var(--text-muted)] hover:text-[var(--ember)] transition-colors rounded-lg hover:bg-[var(--bg-hover)]"
                             >
                               <Trash2 size={14} />
                             </button>

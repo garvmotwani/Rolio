@@ -84,10 +84,10 @@ function MatchBreakdown({ matchData }: { matchData: any }) {
       <div className="text-center py-4">
         <div className="relative inline-flex items-center justify-center">
           <svg width="100" height="100" viewBox="0 0 100 100" className="transform -rotate-90">
-            <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.04)" strokeWidth="3" />
+            <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(222,201,167,0.08)" strokeWidth="3" />
             <motion.circle
               cx="50" cy="50" r="42" fill="none"
-              stroke={isStrong ? 'rgba(255,255,255,0.6)' : 'rgba(255,255,255,0.25)'}
+              stroke={isStrong ? 'rgba(222,201,167,0.08)' : 'rgba(222,201,167,0.08)'}
               strokeWidth="3"
               strokeLinecap="round"
               strokeDasharray={`${2 * Math.PI * 42}`}
@@ -98,10 +98,10 @@ function MatchBreakdown({ matchData }: { matchData: any }) {
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             <p className="text-2xl font-bold">{overall}%</p>
-            <p className="text-[9px] text-white/25 uppercase tracking-wider">Match</p>
+            <p className="text-[9px] text-[var(--text-muted)] uppercase tracking-wider">Match</p>
           </div>
         </div>
-        <p className="text-xs text-white/40 mt-2">
+        <p className="text-xs text-[var(--text-tertiary)] mt-2">
           {overall >= 80 ? 'Strong fit' : overall >= 60 ? 'Good fit' : 'Partial fit'}
         </p>
       </div>
@@ -111,17 +111,17 @@ function MatchBreakdown({ matchData }: { matchData: any }) {
         {bars.map((bar) => (
           <div key={bar.label}>
             <div className="flex items-center justify-between text-xs mb-1">
-              <span className="text-white/35 flex items-center gap-1.5">
+              <span className="text-[var(--text-tertiary)] flex items-center gap-1.5">
                 <span className="text-[10px]">{bar.icon}</span> {bar.label}
               </span>
-              <span className="text-white/50 font-mono text-[11px]">{Math.round(bar.value)}%</span>
+              <span className="text-[var(--text-tertiary)] font-mono text-[11px]">{Math.round(bar.value)}%</span>
             </div>
-            <div className="h-1 bg-white/[0.04] rounded-full overflow-hidden">
+            <div className="h-1 bg-[var(--bg-hover)] rounded-full overflow-hidden">
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${bar.value}%` }}
                 transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className={`h-full rounded-full ${bar.value >= 70 ? 'bg-white/50' : bar.value >= 40 ? 'bg-white/25' : 'bg-white/12'}`}
+                className={`h-full rounded-full ${bar.value >= 70 ? 'bg-[rgb(var(--accent-rgb)/0.50)]' : bar.value >= 40 ? 'bg-[rgb(var(--accent-rgb)/0.25)]' : 'bg-[rgb(var(--accent-rgb)/0.12)]'}`}
               />
             </div>
           </div>
@@ -131,11 +131,11 @@ function MatchBreakdown({ matchData }: { matchData: any }) {
       {/* Strong matches */}
       {matchData.breakdown?.strong_matches?.length > 0 && (
         <div>
-          <p className="text-[10px] text-white/25 mb-2 uppercase tracking-wider">Strong matches</p>
+          <p className="text-[10px] text-[var(--text-muted)] mb-2 uppercase tracking-wider">Strong matches</p>
           <div className="flex flex-wrap gap-1.5">
             {matchData.breakdown.strong_matches.map((s: string) => (
-              <span key={s} className="px-2.5 py-1 bg-white/[0.06] border border-white/[0.08] rounded-full text-xs text-white/60 flex items-center gap-1">
-                <CheckCircle2 size={10} className="text-white/40" /> {s}
+              <span key={s} className="px-2.5 py-1 bg-[var(--bg-active)] border border-[var(--border-secondary)] rounded-full text-xs text-[var(--text-secondary)] flex items-center gap-1">
+                <CheckCircle2 size={10} className="text-[var(--text-tertiary)]" /> {s}
               </span>
             ))}
           </div>
@@ -145,11 +145,11 @@ function MatchBreakdown({ matchData }: { matchData: any }) {
       {/* Strong matches */}
       {matchData.breakdown?.strong_matches?.length > 0 && (
         <div>
-          <p className="text-[10px] text-white/25 mb-2 uppercase tracking-wider">Strong matches</p>
+          <p className="text-[10px] text-[var(--text-muted)] mb-2 uppercase tracking-wider">Strong matches</p>
           <div className="flex flex-wrap gap-1.5">
             {matchData.breakdown.strong_matches.map((s: string) => (
-              <span key={s} className="px-2.5 py-1 bg-white/[0.06] border border-white/[0.08] rounded-full text-xs text-white/60 capitalize flex items-center gap-1">
-                <CheckCircle2 size={10} className="text-white/40" /> {s}
+              <span key={s} className="px-2.5 py-1 bg-[var(--bg-active)] border border-[var(--border-secondary)] rounded-full text-xs text-[var(--text-secondary)] capitalize flex items-center gap-1">
+                <CheckCircle2 size={10} className="text-[var(--text-tertiary)]" /> {s}
               </span>
             ))}
           </div>
@@ -159,13 +159,13 @@ function MatchBreakdown({ matchData }: { matchData: any }) {
       {/* Missing skills — classified by the job's own requirements */}
       {matchData.breakdown?.missing_skill_details?.length > 0 && (
         <div>
-          <p className="text-[10px] text-white/25 mb-2 uppercase tracking-wider">Missing skills</p>
+          <p className="text-[10px] text-[var(--text-muted)] mb-2 uppercase tracking-wider">Missing skills</p>
           <div className="flex flex-wrap gap-1.5">
             {matchData.breakdown.missing_skill_details.map((m: any) => (
               <span key={m.skill} className={`px-2.5 py-1 rounded-full text-xs capitalize flex items-center gap-1 border ${m.importance === 'critical'
-                ? 'bg-white/[0.05] border-white/[0.12] text-white/55'
-                : 'bg-white/[0.02] border-white/[0.04] text-white/30'}`}>
-                <AlertCircle size={10} className={m.importance === 'critical' ? 'text-white/40' : 'text-white/20'} />
+                ? 'bg-[var(--bg-hover)] border-[var(--border-secondary)] text-[var(--text-secondary)]'
+                : 'bg-[var(--bg-hover)] border-[var(--border-primary)] text-[var(--text-tertiary)]'}`}>
+                <AlertCircle size={10} className={m.importance === 'critical' ? 'text-[var(--text-tertiary)]' : 'text-[var(--text-muted)]'} />
                 {m.skill}{m.importance === 'critical' ? ' · required' : ''}
               </span>
             ))}
@@ -175,11 +175,11 @@ function MatchBreakdown({ matchData }: { matchData: any }) {
 
       {/* AI Explanation */}
       {matchData.explanation && (
-        <div className="p-4 bg-white/[0.02] border border-white/[0.04] rounded-xl">
-          <p className="text-[10px] text-white/25 mb-2 uppercase tracking-wider flex items-center gap-1.5">
+        <div className="p-4 bg-[var(--bg-hover)] border border-[var(--border-primary)] rounded-sm">
+          <p className="text-[10px] text-[var(--text-muted)] mb-2 uppercase tracking-wider flex items-center gap-1.5">
             <Brain size={11} /> Why this matches you
           </p>
-          <div className="text-xs text-white/45 leading-relaxed whitespace-pre-wrap">
+          <div className="text-xs text-[var(--text-tertiary)] leading-relaxed whitespace-pre-wrap">
             {matchData.explanation.replace(/\*\*/g, '')}
           </div>
         </div>
@@ -192,27 +192,27 @@ function MatchBreakdown({ matchData }: { matchData: any }) {
 function AiAnswer({ text }: { text: string }) {
   const lines = text.replace(/\*\*/g, '').split('\n');
   return (
-    <div className="text-xs text-white/50 leading-relaxed space-y-1">
+    <div className="text-xs text-[var(--text-tertiary)] leading-relaxed space-y-1">
       {lines.map((line, i) => {
         const trimmed = line.trim();
         if (!trimmed) return <div key={i} className="h-1.5" />;
         if (/^[•\-*/]\s/.test(trimmed)) {
           return (
             <div key={i} className="flex items-start gap-2 ml-1">
-              <span className="text-white/20 mt-1.5">•</span>
-              <span className="text-white/55">{trimmed.replace(/^[•\-*/]\s/, '')}</span>
+              <span className="text-[var(--text-muted)] mt-1.5">•</span>
+              <span className="text-[var(--text-secondary)]">{trimmed.replace(/^[•\-*/]\s/, '')}</span>
             </div>
           );
         }
         if (/^\d+[.)]\s/.test(trimmed)) {
           return (
             <div key={i} className="flex items-start gap-2 ml-1">
-              <span className="text-white/30">{trimmed.match(/^\d+/)?.[0]}.</span>
-              <span className="text-white/55">{trimmed.replace(/^\d+[.)]\s/, '')}</span>
+              <span className="text-[var(--text-tertiary)]">{trimmed.match(/^\d+/)?.[0]}.</span>
+              <span className="text-[var(--text-secondary)]">{trimmed.replace(/^\d+[.)]\s/, '')}</span>
             </div>
           );
         }
-        return <p key={i} className="text-white/55">{trimmed}</p>;
+        return <p key={i} className="text-[var(--text-secondary)]">{trimmed}</p>;
       })}
     </div>
   );
@@ -283,9 +283,9 @@ function AiActionPanel({ job, user }: { job: JobDetail; user: any }) {
   const actions = ACTIONS;
 
   return (
-    <div className="bg-[#050505] border border-white/[0.04] rounded-xl p-5">
+    <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm p-5">
       <h3 className="text-sm font-semibold mb-4 flex items-center gap-2">
-        <Sparkles size={14} className="text-white/30" />
+        <Sparkles size={14} className="text-[var(--text-tertiary)]" />
         AI Assistant
       </h3>
       <div className="space-y-1.5">
@@ -296,8 +296,8 @@ function AiActionPanel({ job, user }: { job: JobDetail; user: any }) {
             disabled={!!loadingAction}
             className={`w-full text-left px-3 py-2.5 rounded-lg text-xs transition-all duration-300 flex items-center gap-2 ${
               activeAction === action.key
-                ? 'bg-white/[0.08] text-white border border-white/[0.08]'
-                : 'text-white/35 hover:text-white/55 hover:bg-white/[0.03] border border-transparent'
+                ? 'bg-[var(--bg-active)] text-[var(--text-primary)] border border-[var(--border-secondary)]'
+                : 'text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] border border-transparent'
             }`}
           >
             {loadingAction === action.key
@@ -317,15 +317,15 @@ function AiActionPanel({ job, user }: { job: JobDetail; user: any }) {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="p-4 bg-white/[0.02] border border-white/[0.04] rounded-xl"
+              className="p-4 bg-[var(--bg-hover)] border border-[var(--border-primary)] rounded-sm"
             >
-              <p className="text-[10px] text-white/20 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+              <p className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider mb-2 flex items-center gap-1.5">
                 <Sparkles size={10} /> {thread.label}
-                {thread.streaming && <Loader2 size={10} className="animate-spin text-white/30" />}
+                {thread.streaming && <Loader2 size={10} className="animate-spin text-[var(--text-tertiary)]" />}
               </p>
               {thread.text
                 ? <AiAnswer text={thread.text} />
-                : <p className="text-xs text-white/25 animate-pulse">Thinking…</p>}
+                : <p className="text-xs text-[var(--text-muted)] animate-pulse">Thinking…</p>}
             </motion.div>
           ))}
         </AnimatePresence>
@@ -412,7 +412,7 @@ export default function JobDetailPage() {
         <div className="grid lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
             <div className="flex items-start gap-4">
-              <div className="skeleton w-14 h-14 rounded-xl shrink-0" />
+              <div className="skeleton w-14 h-14 rounded-sm shrink-0" />
               <div className="space-y-3 flex-1">
                 <div className="skeleton h-7 w-3/4 rounded" />
                 <div className="skeleton h-4 w-1/2 rounded" />
@@ -445,8 +445,8 @@ export default function JobDetailPage() {
             </div>
           </div>
           <div className="space-y-5">
-            <div className="skeleton h-48 rounded-xl" />
-            <div className="skeleton h-64 rounded-xl" />
+            <div className="skeleton h-48 rounded-sm" />
+            <div className="skeleton h-64 rounded-sm" />
           </div>
         </div>
       </div>
@@ -456,8 +456,8 @@ export default function JobDetailPage() {
   if (!job) {
     return (
       <div className="max-w-4xl mx-auto px-6 py-20 text-center">
-        <p className="text-white/40">Job not found</p>
-        <Link href="/jobs" className="text-sm text-white/30 hover:text-white/60 mt-4 inline-block">Back to jobs</Link>
+        <p className="text-[var(--text-tertiary)]">Job not found</p>
+        <Link href="/jobs" className="text-sm text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] mt-4 inline-block">Back to jobs</Link>
       </div>
     );
   }
@@ -471,7 +471,7 @@ export default function JobDetailPage() {
 
       <div className="relative z-10">
         {/* Back button */}
-        <Link href="/jobs" className="inline-flex items-center gap-1.5 text-sm text-white/25 hover:text-white/50 mb-6 transition-colors">
+        <Link href="/jobs" className="inline-flex items-center gap-1.5 text-sm text-[var(--text-muted)] hover:text-[var(--text-tertiary)] mb-6 transition-colors">
           <ArrowLeft size={14} /> Back to jobs
         </Link>
 
@@ -483,9 +483,9 @@ export default function JobDetailPage() {
               <div className="flex items-start gap-4 mb-6">
                 <CompanyLogo src={job.company_logo} name={job.company_name || ''} size="lg" className="flex-shrink-0" />
                 <div>
-                  <h1 className="text-2xl md:text-3xl font-bold tracking-tight">{job.title}</h1>
-                  <div className="flex flex-wrap items-center gap-3 mt-2 text-sm text-white/35">
-                    <Link href={`/company/${job.company_id}`} className="hover:text-white/60 transition-colors">{job.company_name}</Link>
+                  <h1 className="text-2xl md:font-serif text-[32px] font-semibold tracking-tight">{job.title}</h1>
+                  <div className="flex flex-wrap items-center gap-3 mt-2 text-sm text-[var(--text-tertiary)]">
+                    <Link href={`/company/${job.company_id}`} className="hover:text-[var(--text-secondary)] transition-colors">{job.company_name}</Link>
                     <span className="flex items-center gap-1"><MapPin size={13} />{job.location}</span>
                     <span className="capitalize">{job.work_type}</span>
                     <span className="flex items-center gap-1">{(job as any).salary_currency && (job as any).salary_currency !== 'INR' ? <DollarSign size={13} /> : <IndianRupee size={13} />}{formatSalary(job.salary_min, job.salary_max, (job as any).salary_currency, (job as any).salary_raw)}</span>
@@ -497,21 +497,21 @@ export default function JobDetailPage() {
               {/* Action buttons */}
               <div className="flex items-center gap-3 mb-8 flex-wrap">
                 {applied ? (
-                  <span className="bg-white/[0.08] text-white/50 px-5 py-2.5 rounded-full text-sm font-medium flex items-center gap-2">
+                  <span className="bg-[var(--bg-active)] text-[var(--text-tertiary)] px-5 py-2.5 rounded-full text-sm font-medium flex items-center gap-2">
                     <CheckCircle2 size={14} /> Applied
                   </span>
                 ) : (
-                  <button onClick={handleApply} disabled={applying} className="btn-glow bg-white text-black px-6 py-2.5 rounded-full font-semibold text-sm flex items-center gap-2 hover:bg-white/90 transition-all disabled:opacity-50">
+                  <button onClick={handleApply} disabled={applying} className="btn-glow bg-[var(--accent)] text-[var(--text-inverse)] px-6 py-2.5 rounded-full font-semibold text-sm flex items-center gap-2 hover:bg-[var(--text-primary)] transition-all disabled:opacity-50">
                     {applying ? <Loader2 size={14} className="animate-spin" /> : null}
                     {(job.application_url || (job as any).google_link) ? 'Apply Now' : 'Apply'}
                   </button>
                 )}
-                <button onClick={handleSave} className={`px-4 py-2.5 rounded-full text-sm font-medium flex items-center gap-2 border transition-all duration-300 ${saved ? 'border-white/20 text-white bg-white/[0.04]' : 'border-white/[0.06] text-white/35 hover:text-white/55 hover:border-white/[0.15]'}`}>
+                <button onClick={handleSave} className={`px-4 py-2.5 rounded-full text-sm font-medium flex items-center gap-2 border transition-all duration-300 ${saved ? 'border-[var(--border-secondary)] text-[var(--text-primary)] bg-[var(--bg-hover)]' : 'border-[var(--border-secondary)] text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] hover:border-[var(--border-secondary)]'}`}>
                   {saved ? <BookmarkCheck size={14} /> : <Bookmark size={14} />}
                   {saved ? 'Saved' : 'Save'}
                 </button>
                 {((job as any).google_link || job.application_url) && (
-                  <a href={(job as any).google_link || job.application_url} target="_blank" rel="noopener noreferrer" className="px-4 py-2.5 rounded-full text-sm text-white/35 hover:text-white/55 flex items-center gap-2 border border-white/[0.06] hover:border-white/[0.15] transition-all">
+                  <a href={(job as any).google_link || job.application_url} target="_blank" rel="noopener noreferrer" className="px-4 py-2.5 rounded-full text-sm text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] flex items-center gap-2 border border-[var(--border-secondary)] hover:border-[var(--border-secondary)] transition-all">
                     <ExternalLink size={14} /> {(job as any).publisher || 'View on Google'}
                   </a>
                 )}
@@ -545,7 +545,7 @@ export default function JobDetailPage() {
               <Section title="Required skills">
                 <div className="flex flex-wrap gap-2">
                   {requiredSkills.map((s) => (
-                    <span key={s} className="px-3 py-1 bg-white/[0.04] border border-white/[0.06] rounded-lg text-sm text-white/55">{s}</span>
+                    <span key={s} className="px-3 py-1 bg-[var(--bg-hover)] border border-[var(--border-secondary)] rounded-lg text-sm text-[var(--text-secondary)]">{s}</span>
                   ))}
                 </div>
               </Section>
@@ -554,7 +554,7 @@ export default function JobDetailPage() {
                 <Section title="Nice to have">
                   <div className="flex flex-wrap gap-2">
                     {preferredSkills.map((s) => (
-                      <span key={s} className="px-3 py-1 bg-white/[0.02] border border-white/[0.04] rounded-lg text-sm text-white/35">{s}</span>
+                      <span key={s} className="px-3 py-1 bg-[var(--bg-hover)] border border-[var(--border-primary)] rounded-lg text-sm text-[var(--text-tertiary)]">{s}</span>
                     ))}
                   </div>
                 </Section>
@@ -568,9 +568,9 @@ export default function JobDetailPage() {
             {user && (
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
                 <TiltCard tiltAmount={3}>
-                  <div className="bg-[#050505] border border-white/[0.04] rounded-xl p-5">
+                  <div className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm p-5">
                     <h3 className="text-sm font-semibold mb-4 flex items-center gap-2">
-                      <Target size={14} className="text-white/30" />
+                      <Target size={14} className="text-[var(--text-tertiary)]" />
                       Your Match
                     </h3>
                     {matchLoading ? (
@@ -583,7 +583,7 @@ export default function JobDetailPage() {
                     ) : (
                       <div className="flex flex-col items-center py-4">
                         <AnimatedScoreRing score={Math.round(job.match_score)} size={80} strokeWidth={4} />
-                        <p className="text-xs text-white/25 mt-2">Match score</p>
+                        <p className="text-xs text-[var(--text-muted)] mt-2">Match score</p>
                       </div>
                     )}
                   </div>
@@ -599,9 +599,9 @@ export default function JobDetailPage() {
             )}
 
             {!user && (
-              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="bg-[#050505] border border-white/[0.04] rounded-xl p-5 text-center">
-                <p className="text-sm text-white/35 mb-3">Sign in to see your match analysis</p>
-                <Link href="/login" className="text-xs text-white/45 hover:text-white/75 underline underline-offset-4 transition-colors">Sign in</Link>
+              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="bg-[var(--bg-card)] border border-[var(--border-primary)] rounded-sm p-5 text-center">
+                <p className="text-sm text-[var(--text-tertiary)] mb-3">Sign in to see your match analysis</p>
+                <Link href="/login" className="text-xs text-[var(--text-tertiary)] hover:text-[rgb(var(--text-primary-rgb)/0.75)] underline underline-offset-4 transition-colors">Sign in</Link>
               </motion.div>
             )}
           </div>
@@ -626,8 +626,8 @@ export default function JobDetailPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mb-6">
-      <h3 className="text-sm font-semibold text-white/50 mb-3 uppercase tracking-wider">{title}</h3>
-      <div className="text-sm text-white/45 leading-relaxed">{children}</div>
+      <h3 className="text-sm font-semibold text-[var(--text-tertiary)] mb-3 uppercase tracking-wider">{title}</h3>
+      <div className="text-sm text-[var(--text-tertiary)] leading-relaxed">{children}</div>
     </div>
   );
 }
