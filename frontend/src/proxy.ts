@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
 /**
- * Force HTTPS in production.
+ * Force HTTPS in production (Next 16 proxy convention).
  *
  * Enabled when FORCE_HTTPS=true (set it in the deployment environment — the
  * Dockerfile build stage does NOT need it; this runs at request time).
@@ -14,7 +14,7 @@ import { NextResponse, type NextRequest } from 'next/server';
  */
 const FORCE_HTTPS = process.env.FORCE_HTTPS === 'true';
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   if (!FORCE_HTTPS) return NextResponse.next();
 
   const proto = request.headers.get('x-forwarded-proto') ?? request.nextUrl.protocol.replace(':', '');

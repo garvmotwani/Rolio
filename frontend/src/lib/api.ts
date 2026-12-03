@@ -19,7 +19,22 @@
  * entirely in HttpOnly cookies; only the non-HttpOnly CSRF cookie is read.
  */
 
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL || '').trim().replace(/\/$/, '');
+const RAW_API_URL = (process.env.NEXT_PUBLIC_API_URL || '').trim().replace(/\/$/, '');
+
+// A build can bake in a loopback API base from a local .env file. That value is
+// useless — and misleading — anywhere else: a hosted build would ask every
+// visitor's browser to reach its own localhost:8001. Honour it only when the
+// page itself is served from loopback; otherwise fall back to same-origin /api
+// (the Next rewrite, or the platform proxy).
+const LOOPBACK_ORIGIN = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i;
+
+export const API_URL =
+  RAW_API_URL &&
+  LOOPBACK_ORIGIN.test(RAW_API_URL) &&
+  typeof window !== 'undefined' &&
+  !LOOPBACK_ORIGIN.test(window.location.origin)
+    ? ''
+    : RAW_API_URL;
 
 // ─── CSRF ────────────────────────────────────────────────────
 
