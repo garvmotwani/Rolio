@@ -50,6 +50,8 @@ Set these production variables:
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | optional | Google sign-in / Gmail integration |
 | `NEMOTRON_API_KEY`, `JSEARCH_API_KEY` | optional | AI and live job listings |
 | `RESEND_API_KEY`, `EMAIL_FROM` | optional | Email verification and reset messages |
+| `S3_BUCKET`, `S3_ENDPOINT`, `S3_REGION` | recommended | Object storage for uploaded resumes (resume files must not live on Vercel's ephemeral disk) |
+| `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | recommended | Credentials for the bucket; omit on AWS when using an instance/task role |
 
 The function returns generic production errors and logs detailed failures only in Vercel logs. Do not configure secrets in frontend environment variables.
 
@@ -91,7 +93,9 @@ GOOGLE_REDIRECT_URI=https://YOUR-FRONTEND/api/gmail/callback
 
 ## Operational notes
 
-- Vercel’s filesystem is ephemeral. Store production resume uploads in object storage rather than local disk.
+- Vercel’s filesystem is ephemeral. With `S3_BUCKET` set, the original resume is written to
+  `<S3_PREFIX>/<uuid>.<ext>` in the bucket and only the parsed text lives in Postgres; without it
+  the file stays on local disk (development) and is lost on serverless hosts after the request.
 - Configure Redis for multi-instance rate limiting and caching.
 - Keep regular PostgreSQL backups and monitor `/api/health`.
 - Never commit `.env` files, database files, uploaded resumes, API keys, OAuth secrets, or production dumps.

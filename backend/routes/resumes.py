@@ -15,7 +15,8 @@ import uuid
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
 from sqlalchemy.orm import Session
 
-from config import UPLOAD_DIR, MAX_UPLOAD_SIZE_BYTES, ALLOWED_UPLOAD_EXTENSIONS
+from config import MAX_UPLOAD_SIZE_BYTES, ALLOWED_UPLOAD_EXTENSIONS
+from services import storage
 from database.connection import get_db
 from models.models import User, Resume, Skill, Profile
 from utils.auth import get_current_user
@@ -72,10 +73,11 @@ async def upload_resume(
             detail=f"Only {', '.join(ALLOWED_UPLOAD_EXTENSIONS)} files are supported",
         )
 
-    # Stream upload to disk with size limit
-    os.makedirs(UPLOAD_DIR, exist_ok=True)
+    # Stream the upload to the storage backend's staging path with a size cap.
+    # Local development writes straight to its final location; object storage
+    # stages in the temp dir and commits only after validation and parsing.
     safe_filename = f"{uuid.uuid4()}{ext}"
-    file_path = os.path.join(UPLOAD_DIR, safe_filename)
+    file_path = storage.staging_path(safe_filename)
     original_name = file.filename
 
     total_size = 0
@@ -88,7 +90,7 @@ async def upload_resume(
                 total_size += len(chunk)
                 if total_size > MAX_UPLOAD_SIZE_BYTES:
                     f.close()
-                    os.remove(file_path)
+                    storage.discard(file_path)
                     raise HTTPException(
                         status_code=413,
                         detail=f"File too large. Maximum size is {MAX_UPLOAD_SIZE_BYTES // (1024*1024)}MB",
@@ -97,13 +99,12 @@ async def upload_resume(
     except HTTPException:
         raise
     except Exception:
-        if os.path.exists(file_path):
-            os.remove(file_path)
+        storage.discard(file_path)
         raise HTTPException(status_code=500, detail="Failed to save file")
 
     # Validate content via magic bytes (+ DOCX structural check)
     if not _validate_file_content(file_path, ext):
-        os.remove(file_path)
+        storage.discard(file_path)
         log_upload_event(user.id, original_name, total_size, success=False, detail="invalid_content")
         raise HTTPException(
             status_code=400,
@@ -114,32 +115,27 @@ async def upload_resume(
     try:
         parsed = process_resume(file_path)
     except Exception:
-        if os.path.exists(file_path):
-            os.remove(file_path)
+        storage.discard(file_path)
         raise HTTPException(status_code=400, detail="Failed to parse resume")
 
     if "error" in parsed:
-        if os.path.exists(file_path):
-            os.remove(file_path)
+        storage.discard(file_path)
         raise HTTPException(status_code=400, detail=parsed["error"])
 
-    # The physical file is a processing artifact: everything of value was
-    # extracted into the database above/below. Serverless /tmp is ephemeral
-    # and nothing ever reads the file again, so delete it immediately.
+    # Persist the validated original so it outlives this request (local disk in
+    # development, object storage in deployment).
     try:
-        os.remove(file_path)
-    except OSError:
-        pass
+        storage.commit(safe_filename, file_path)
+    except Exception as exc:
+        storage.discard(file_path)
+        log_upload_event(user.id, original_name, total_size, success=False, detail="storage_write_failed")
+        raise HTTPException(status_code=500, detail="Failed to store file") from exc
 
-    # Delete previous resume file if replacing
+    # Delete the previous resume file if replacing
     existing = db.query(Resume).filter(Resume.user_id == user.id).first()
     if existing:
-        old_path = os.path.join(UPLOAD_DIR, existing.filename)
-        if os.path.exists(old_path) and old_path != file_path:
-            try:
-                os.remove(old_path)
-            except Exception:
-                pass  # Best effort cleanup
+        if existing.filename and existing.filename != safe_filename:
+            storage.delete(existing.filename)
 
         existing.filename = safe_filename
         existing.raw_text = parsed.get("raw_text", "")
@@ -236,13 +232,7 @@ def delete_resume(
     if not resume:
         raise HTTPException(status_code=404, detail="No resume found")
 
-    # Delete file from disk
-    file_path = os.path.join(UPLOAD_DIR, resume.filename)
-    if os.path.exists(file_path):
-        try:
-            os.remove(file_path)
-        except Exception:
-            pass
+    storage.delete(resume.filename)
 
     db.delete(resume)
     db.commit()

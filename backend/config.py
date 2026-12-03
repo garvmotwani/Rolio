@@ -150,11 +150,13 @@ RESEND_API_KEY = os.getenv("RESEND_API_KEY", "")
 EMAIL_FROM = os.getenv("EMAIL_FROM", "Rolio <onboarding@resend.dev>")
 
 # ─── Uploads ─────────────────────────────────────────────────
-# Serverless filesystems (Vercel /var/task) are READ-ONLY except /tmp.
-# Resume files are processing artifacts only: they are uploaded, validated,
-# parsed, and their extracted content persisted to the database within a
-# single request. The physical file is never served or read again, so /tmp is
-# the correct location on Vercel — no object storage required.
+# Uploaded resumes are validated and parsed for text; the extracted content is
+# persisted on the Resume row. The original file is kept in the storage backend
+# (Object storage block below) so a user's document survives past the request
+# that received it.
+#
+# UPLOAD_DIR is the local store in development and the staging directory on
+# serverless hosts (Vercel's /var/task is READ-ONLY except /tmp).
 UPLOAD_DIR = os.getenv("UPLOAD_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "uploads"))
 if os.getenv("VERCEL") and not os.getenv("UPLOAD_DIR"):
     UPLOAD_DIR = "/tmp/rolio-uploads"
@@ -182,6 +184,23 @@ except OSError:
 MAX_UPLOAD_SIZE_MB = int(os.getenv("MAX_UPLOAD_SIZE_MB", "10"))
 MAX_UPLOAD_SIZE_BYTES = MAX_UPLOAD_SIZE_MB * 1024 * 1024
 ALLOWED_UPLOAD_EXTENSIONS = {".pdf", ".docx"}
+
+# ─── Object storage (uploads) ────────────────────────────────
+# Set S3_BUCKET to keep uploads in an S3-compatible bucket instead of the local
+# disk: AWS S3, Cloudflare R2, Backblaze B2 or MinIO all work.
+#
+#   S3_BUCKET=rolio-resumes
+#   S3_ENDPOINT=https://<account-id>.r2.cloudflarestorage.com   (R2/MinIO)
+#   S3_ACCESS_KEY_ID=... / S3_SECRET_ACCESS_KEY=...
+#
+# Leave S3_BUCKET empty in development: files stay in UPLOAD_DIR.
+S3_BUCKET = os.getenv("S3_BUCKET", "").strip()
+S3_ENDPOINT = os.getenv("S3_ENDPOINT", "").strip()
+S3_REGION = os.getenv("S3_REGION", "auto").strip()
+S3_ACCESS_KEY_ID = os.getenv("S3_ACCESS_KEY_ID", "").strip()
+S3_SECRET_ACCESS_KEY = os.getenv("S3_SECRET_ACCESS_KEY", "").strip()
+# Key prefix inside the bucket (keeps resumes separate from other objects).
+S3_PREFIX = os.getenv("S3_PREFIX", "resumes").strip().strip("/")
 
 # ─── Rate Limiting ───────────────────────────────────────────
 RATE_LIMIT_LOGIN_PER_MINUTE = int(os.getenv("RATE_LIMIT_LOGIN_PER_MINUTE", "10"))

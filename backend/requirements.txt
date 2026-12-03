@@ -34,6 +34,9 @@ APScheduler==3.11.3
 alembic==1.19.1
 psycopg2-binary==2.9.10
 
+# Object storage for resume uploads — used when S3_BUCKET is set
+boto3==1.44.18
+
 # Security
 cryptography==50.0.0
 # 4.0.x: passlib 1.7.4 reads bcrypt.__about__ which was removed in 4.1+
