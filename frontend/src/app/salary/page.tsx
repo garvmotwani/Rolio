@@ -29,10 +29,10 @@ const ROLE_OPTIONS = [
 
 const LEVELS: (keyof RoleBenchmark)[] = ['junior', 'mid', 'senior', 'lead'];
 const LEVEL_COLORS: Record<string, string> = {
-  junior: 'bg-[rgb(var(--accent-rgb)/0.38)]',
-  mid: 'bg-[rgb(var(--accent-rgb)/0.38)]',
+  junior: 'bg-[rgb(var(--accent-rgb)/0.50)]',
+  mid: 'bg-[rgb(var(--accent-rgb)/0.50)]',
   senior: 'bg-[var(--ember)]',
-  lead: 'bg-[rgb(var(--accent-rgb)/0.38)]',
+  lead: 'bg-[rgb(var(--accent-rgb)/0.50)]',
 };
 
 const container = {
@@ -179,7 +179,7 @@ export default function SalaryPage() {
                         initial={{ width: 0 }}
                         animate={{ width: `${(roleData[level].max / maxSalary) * 100}%` }}
                         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                        className="absolute top-0 left-0 h-full bg-[rgb(var(--accent-rgb)/0.34)] rounded-lg"
+                        className="absolute top-0 left-0 h-full bg-[rgb(var(--accent-rgb)/0.44)] rounded-lg"
                       />
                       {/* Median marker */}
                       <motion.div
@@ -215,7 +215,7 @@ export default function SalaryPage() {
                       initial={{ width: 0 }}
                       animate={{ width: `${((data.mid?.median || 0) / maxSalary) * 100}%` }}
                       transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                      className="h-full bg-[rgb(var(--accent-rgb)/0.38)] rounded-full"
+                      className="h-full bg-[rgb(var(--accent-rgb)/0.50)] rounded-full"
                     />
                   </div>
                   <span className="text-xs text-[var(--text-tertiary)] w-14 text-right">{formatSalary(data.mid?.median || 0)}</span>
