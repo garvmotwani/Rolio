@@ -3,13 +3,14 @@
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuthStore, apiGet, apiPut, apiFetch, apiPost, apiDelete } from '@/lib/store';
+import { apiDownload } from '@/lib/api';
 import { formatINR } from '@/lib/format';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
   MapPin, Briefcase, GraduationCap, Code, Edit3, Upload, Plus, X,
   Check, Link as LinkIcon, Github, Linkedin, User, Sparkles,
-  ChevronRight, Trash2
+  ChevronRight, Trash2, Download
 } from 'lucide-react';
 import FloatingOrbs from '@/components/FloatingOrbs';
 import TiltCard from '@/components/TiltCard';
@@ -50,6 +51,7 @@ interface Profile {
 interface ResumeData {
   id: number;
   filename: string;
+  download_name?: string;
   parsed_name: string;
   parsed_email: string;
   parsed_phone: string;
@@ -133,6 +135,12 @@ export default function ProfilePage() {
       loadProfile();
     } catch (err) { console.error(err); }
     finally { setUploading(false); if (fileRef.current) fileRef.current.value = ''; }
+  };
+
+  const handleDownloadResume = async () => {
+    try {
+      await apiDownload('/api/resume/download', resume?.download_name || resume?.filename || 'resume');
+    } catch (err) { console.error(err); }
   };
 
   const handleAddSkill = async () => {
@@ -513,16 +521,24 @@ export default function ProfilePage() {
             </div>
             <div className="section-card-body">
               {resume ? (
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-[var(--bg-hover)] border border-[var(--border-secondary)] flex items-center justify-center">
-                    <span className="text-lg">📄</span>
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-lg bg-[var(--bg-hover)] border border-[var(--border-secondary)] flex items-center justify-center flex-shrink-0">
+                      <span className="text-lg">📄</span>
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-[var(--text-secondary)] truncate">{resume.filename}</p>
+                      {resume.parsed_skills?.length > 0 && (
+                        <p className="text-xs text-[var(--text-muted)] mt-0.5">{resume.parsed_skills.length} skills extracted</p>
+                      )}
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-sm font-medium text-[var(--text-secondary)]">{resume.filename}</p>
-                    {resume.parsed_skills?.length > 0 && (
-                      <p className="text-xs text-[var(--text-muted)] mt-0.5">{resume.parsed_skills.length} skills extracted</p>
-                    )}
-                  </div>
+                  <button
+                    onClick={handleDownloadResume}
+                    className="text-xs text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] flex items-center gap-1.5 border border-[var(--border-secondary)] px-3.5 py-2 rounded-full transition-all flex-shrink-0"
+                  >
+                    <Download size={13} /> Download
+                  </button>
                 </div>
               ) : (
                 <div className="text-center py-8">

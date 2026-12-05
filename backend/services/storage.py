@@ -44,6 +44,13 @@ _CONTENT_TYPES = {
 
 _client_cache = None
 
+# Error codes S3-compatible providers use for "this object is not there".
+_MISSING_CODES = {"404", "NoSuchKey", "NotFound", "NoSuchBucket"}
+
+
+class ObjectNotFound(Exception):
+    """The stored file is missing (deleted out of band, lost /tmp, bad row)."""
+
 
 def is_object_storage() -> bool:
     """True when uploads are served by an S3-compatible bucket."""
@@ -97,6 +104,26 @@ def _extension(key: str) -> str:
     return os.path.splitext(key)[1].lower()
 
 
+def content_type(key: str) -> str:
+    """MIME type for a stored key."""
+    return _CONTENT_TYPES.get(_extension(key), "application/octet-stream")
+
+
+def _checked_key(key: str) -> str:
+    """Only bare filenames are valid keys — never a path that could escape
+    the local upload directory."""
+    if not key or key != os.path.basename(key) or key in {".", ".."}:
+        raise ObjectNotFound(key)
+    return key
+
+
+def _is_missing(exc: Exception) -> bool:
+    response = getattr(exc, "response", None)
+    if not isinstance(response, dict):
+        return False
+    return str(response.get("Error", {}).get("Code", "")) in _MISSING_CODES
+
+
 def staging_path(key: str) -> str:
     """Path to stream the upload into before validation and parsing.
 
@@ -143,6 +170,56 @@ def delete(key: str) -> None:
         _client().delete_object(Bucket=S3_BUCKET, Key=_object_key(key))
     except Exception as exc:  # noqa: BLE001 — cleanup must never fail a request
         logger.warning("Could not delete s3://%s/%s: %s", S3_BUCKET, _object_key(key), exc)
+
+
+def stat(key: str) -> int:
+    """Size in bytes of a stored file. Raises :class:`ObjectNotFound`."""
+    key = _checked_key(key)
+    if not is_object_storage():
+        try:
+            return os.path.getsize(os.path.join(UPLOAD_DIR, key))
+        except OSError as exc:
+            raise ObjectNotFound(key) from exc
+
+    try:
+        head = _client().head_object(Bucket=S3_BUCKET, Key=_object_key(key))
+    except Exception as exc:
+        if _is_missing(exc):
+            raise ObjectNotFound(key) from exc
+        raise
+    return int(head["ContentLength"])
+
+
+def iter_chunks(key: str, chunk_size: int = 64 * 1024):
+    """Yield a stored file's bytes without loading it all into memory.
+
+    Used by the authenticated download route, so the bucket can stay private
+    (no public or presigned URLs) and ownership is checked before streaming.
+    """
+    key = _checked_key(key)
+    if not is_object_storage():
+        try:
+            handle = open(os.path.join(UPLOAD_DIR, key), "rb")
+        except OSError as exc:
+            raise ObjectNotFound(key) from exc
+        with handle:
+            while True:
+                chunk = handle.read(chunk_size)
+                if not chunk:
+                    return
+                yield chunk
+        return
+
+    try:
+        body = _client().get_object(Bucket=S3_BUCKET, Key=_object_key(key))["Body"]
+    except Exception as exc:
+        if _is_missing(exc):
+            raise ObjectNotFound(key) from exc
+        raise
+    with body:
+        for chunk in body.iter_chunks(chunk_size):
+            if chunk:
+                yield chunk
 
 
 def discard(staged_path: str) -> None:

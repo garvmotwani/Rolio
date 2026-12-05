@@ -10,9 +10,13 @@ Security measures:
 - Content is streamed to disk, not held entirely in memory for large files.
 """
 import os
+import re
 import json
 import uuid
+from urllib.parse import quote
+
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
+from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
 from config import MAX_UPLOAD_SIZE_BYTES, ALLOWED_UPLOAD_EXTENSIONS
@@ -24,6 +28,18 @@ from services.resume_service import process_resume
 from utils.security_logging import log_upload_event
 
 router = APIRouter(prefix="/api", tags=["resumes"])
+
+# Filenames are derived server-side from parsed data, so strip anything that is
+# not safe in a Content-Disposition header.
+_UNSAFE_FILENAME_CHARS = re.compile(r"[^A-Za-z0-9 ._-]+")
+
+
+def _download_name(resume: Resume) -> str:
+    """Human-friendly filename for the stored original ("Jane_Doe.pdf")."""
+    ext = os.path.splitext(resume.filename or "")[1].lower() or ".pdf"
+    base = _UNSAFE_FILENAME_CHARS.sub("", resume.parsed_name or "").strip()
+    return f"{base.replace(' ', '_') or 'resume'}{ext}"
+
 
 # File magic bytes for validation
 MAGIC_BYTES = {
@@ -184,6 +200,7 @@ async def upload_resume(
         "resume": {
             "id": resume.id,
             "filename": resume.filename,
+            "download_name": _download_name(resume),
             "parsed_name": resume.parsed_name,
             "parsed_email": resume.parsed_email,
             "parsed_phone": resume.parsed_phone,
@@ -209,6 +226,7 @@ def get_resume(
         "resume": {
             "id": resume.id,
             "filename": resume.filename,
+            "download_name": _download_name(resume),
             "parsed_name": resume.parsed_name,
             "parsed_email": resume.parsed_email,
             "parsed_phone": resume.parsed_phone,
@@ -220,6 +238,43 @@ def get_resume(
             "uploaded_at": resume.uploaded_at.isoformat(),
         }
     }
+
+
+@router.get("/resume/download")
+def download_resume(
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Stream the user's stored resume back to them.
+
+    The object is proxied through the API instead of handed out as a signed
+    URL: the bucket stays private, and the same session auth that guards every
+    other route decides who may read the file.
+    """
+    resume = db.query(Resume).filter(Resume.user_id == user.id).first()
+    if not resume or not resume.filename:
+        raise HTTPException(status_code=404, detail="No resume found")
+
+    try:
+        size = storage.stat(resume.filename)
+    except storage.ObjectNotFound:
+        raise HTTPException(status_code=404, detail="Resume file not found") from None
+
+    download_name = _download_name(resume)
+    headers = {
+        "Content-Disposition": (
+            f'attachment; filename="{download_name}"; '
+            f"filename*=UTF-8''{quote(download_name)}"
+        ),
+        "Content-Length": str(size),
+        # A resume is personal data — never store it in a shared cache.
+        "Cache-Control": "private, no-store",
+    }
+    return StreamingResponse(
+        storage.iter_chunks(resume.filename),
+        media_type=storage.content_type(resume.filename),
+        headers=headers,
+    )
 
 
 @router.delete("/resume")

@@ -47,3 +47,5 @@ redis==5.0.1
 
 # Test dependencies
 pytest==9.1.1
+# moto[mock_aws] lets the S3 storage path run against a fake in-process bucket
+moto[s3]==5.2.6
