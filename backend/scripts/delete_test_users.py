@@ -36,6 +36,7 @@ TARGET_EMAILS = [
     "live-682@rolio-test.com",           # deploy verification
     "probe2@sec.example.com",            # security-audit probe
     "probe3@sec.example.com",            # security-audit probe
+    "s3test+1796402277@example.com",     # S3 upload verification
 ]
 
 # One statement per child table, most-dependent first. `:email` is bound
