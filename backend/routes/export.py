@@ -15,11 +15,21 @@ from utils.auth import get_current_user
 router = APIRouter(prefix="/api/export", tags=["export"])
 
 
+# Spreadsheet apps treat a leading one of these as a formula, even inside a
+# quoted CSV field. Job titles and company names come from third-party job
+# boards, so an attacker-supplied listing is enough to plant one.
+_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+
+
 def _safe_str(val) -> str:
-    """Convert a value to a clean string for CSV."""
+    """Convert a value to a clean string for CSV (no formula injection)."""
     if val is None:
         return ""
-    return str(val).replace("\n", " ").replace("\r", "")
+    text = str(val).replace("\n", " ").replace("\r", "")
+    if text.startswith(_FORMULA_PREFIXES):
+        # Leading apostrophe forces text evaluation in Excel/Sheets/LibreOffice.
+        text = "'" + text
+    return text
 
 
 @router.get("/applications")

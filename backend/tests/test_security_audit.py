@@ -285,6 +285,47 @@ class TestMassAssignment:
 
 # ═══════════════════ Query-injection smoke (non-destructive) ═══════════════════
 
+# ═══════════════════ User update schema ═══════════════════
+
+class TestUserUpdateValidation:
+    """PUT /users/me used to take an untyped dict: a non-string name raised a
+    500 and a huge string bloated the row."""
+
+    @pytest.mark.parametrize("payload", [
+        {"name": 123},
+        {"name": None},
+        {"name": ""},
+        {"name": "   "},
+        {"name": "x" * 101},
+        {},
+    ])
+    def test_invalid_names_rejected(self, client, payload):
+        _register(client, f"userupdate-{abs(hash(str(payload)))%10**8}@sec.example.com")
+        csrf = client.cookies.get("rolio_csrf", "")
+        resp = client.put(
+            "/api/users/me", json=payload, headers={"X-CSRF-Token": csrf},
+        )
+        assert resp.status_code == 422, f"{payload!r} -> {resp.status_code}"
+
+    def test_valid_name_saved_and_trimmed(self, client):
+        _register(client, "userupdate-ok@sec.example.com")
+        csrf = client.cookies.get("rolio_csrf", "")
+        resp = client.put(
+            "/api/users/me",
+            json={"name": "  Grace Hopper  "},
+            headers={"X-CSRF-Token": csrf},
+        )
+        assert resp.status_code == 200, resp.text
+
+        db = SessionLocal()
+        try:
+            user = db.query(User).filter(User.email == "userupdate-ok@sec.example.com").first()
+            assert user is not None
+            assert user.name == "Grace Hopper"
+        finally:
+            db.close()
+
+
 class TestInjectionSmoke:
     def test_search_handles_injection_payloads(self, client):
         for payload in ["' OR 1=1 --", '"; DROP TABLE users; --', "%27%29%3B--"]:

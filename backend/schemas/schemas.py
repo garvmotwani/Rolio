@@ -40,6 +40,25 @@ class Token(BaseModel):
     """Response after login/register/refresh. No token in body — tokens are in HttpOnly cookies."""
     user: dict
 
+class UserUpdate(BaseModel):
+    """Editable user fields for PUT /users/me.
+
+    An untyped dict here previously let any JSON value through: a non-string
+    raised a 500 and a multi-megabyte string bloated the row. Unknown keys are
+    ignored, so the user cannot set email/is_active/email_verified.
+    """
+
+    name: str = Field(min_length=1, max_length=100)
+
+    @field_validator("name")
+    @classmethod
+    def _clean_name(cls, v: str) -> str:
+        cleaned = v.strip()
+        if not cleaned:
+            raise ValueError("Name is required")
+        return cleaned
+
+
 class UserResponse(BaseModel):
     id: int
     email: str

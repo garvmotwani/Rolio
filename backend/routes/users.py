@@ -3,7 +3,10 @@ from sqlalchemy.orm import Session
 
 from database.connection import get_db
 from models.models import User, Profile, Skill, Experience, Education, Project
-from schemas.schemas import ProfileUpdate, ProfileResponse, OnboardingData, SkillResponse, ExperienceResponse, EducationResponse, ProjectResponse
+from schemas.schemas import (
+    ProfileUpdate, ProfileResponse, OnboardingData, SkillResponse,
+    ExperienceResponse, EducationResponse, ProjectResponse, UserUpdate,
+)
 from utils.auth import get_current_user
 
 router = APIRouter(prefix="/api", tags=["users"])
@@ -22,12 +25,11 @@ def get_current_user_info(user: User = Depends(get_current_user)):
 
 @router.put("/users/me")
 def update_user_info(
-    data: dict,
+    data: UserUpdate,
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    if "name" in data:
-        user.name = data["name"]
+    user.name = data.name
     db.commit()
     return {"message": "Updated"}
 

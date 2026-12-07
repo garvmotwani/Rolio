@@ -100,6 +100,54 @@ class TestUploadRateLimit:
         assert resp.status_code == 400, resp.text
 
 
+class TestCsvFormulaInjection:
+    """Job titles and company names come from third-party job boards. A CSV
+    export must not hand a spreadsheet a live formula."""
+
+    @pytest.mark.parametrize("payload", ["=1+1", "+SUM(A1)", "-2+3", "@SUM(A1)", "\t=1+1"])
+    def test_safe_str_escapes_formula_prefixes(self, payload):
+        from routes.export import _safe_str
+
+        assert _safe_str(payload).startswith("'")
+
+    def test_safe_str_leaves_ordinary_values_alone(self):
+        from routes.export import _safe_str
+
+        assert _safe_str("Senior Engineer") == "Senior Engineer"
+        assert _safe_str(None) == ""
+        assert _safe_str(85) == "85"
+
+    def test_export_neutralises_formula_job_title(self, test_client):
+        from database.connection import SessionLocal
+        from models.models import Company, Job
+
+        cookies, csrf = _login(test_client, "csvexport@example.com")
+
+        db = SessionLocal()
+        try:
+            company = Company(name='=HYPERLINK("http://evil.example","x")')
+            db.add(company)
+            db.flush()
+            job = Job(company_id=company.id, title="=1+1", location="Remote", is_active=True)
+            db.add(job)
+            db.commit()
+            job_id = job.id
+        finally:
+            db.close()
+
+        created = test_client.post(
+            "/api/applications",
+            json={"job_id": job_id},
+            cookies=cookies,
+            headers={"X-CSRF-Token": csrf},
+        )
+        assert created.status_code == 200, created.text
+
+        body = test_client.get("/api/export/applications", cookies=cookies).text
+        assert "'=1+1" in body, body
+        assert ",=1+1" not in body, body
+
+
 class TestTokenEncryption:
     """Test Fernet token encryption for Gmail tokens."""
 
