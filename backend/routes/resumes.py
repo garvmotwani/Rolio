@@ -15,17 +15,21 @@ import json
 import uuid
 from urllib.parse import quote
 
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Request
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
-from config import MAX_UPLOAD_SIZE_BYTES, ALLOWED_UPLOAD_EXTENSIONS
+from config import (
+    MAX_UPLOAD_SIZE_BYTES, ALLOWED_UPLOAD_EXTENSIONS, RATE_LIMIT_UPLOAD_PER_HOUR,
+)
 from services import storage
 from database.connection import get_db
 from models.models import User, Resume, Skill, Profile
 from utils.auth import get_current_user
 from services.resume_service import process_resume
-from utils.security_logging import log_upload_event
+from utils.security_logging import log_upload_event, log_rate_limit_violation
+from utils.rate_limiter import get_rate_limiter
+from utils.client_ip import get_client_ip
 
 router = APIRouter(prefix="/api", tags=["resumes"])
 
@@ -75,10 +79,28 @@ def _validate_file_content(file_path: str, expected_ext: str) -> bool:
 
 @router.post("/resume/upload")
 async def upload_resume(
+    request: Request,
     file: UploadFile = File(...),
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
+    # Uploads write up to MAX_UPLOAD_SIZE_BYTES to object storage and parse the
+    # document server-side. Per-user (not per-IP) so shared networks don't
+    # starve each other and a single account can't run up storage costs.
+    if not get_rate_limiter().check(
+        "resume_upload", f"user:{user.id}", RATE_LIMIT_UPLOAD_PER_HOUR, 3600,
+    ):
+        log_rate_limit_violation(
+            endpoint="/api/resume/upload",
+            ip_address=get_client_ip(request),
+            limit=RATE_LIMIT_UPLOAD_PER_HOUR,
+            window=3600,
+        )
+        raise HTTPException(
+            status_code=429,
+            detail="Upload limit reached. Please try again later.",
+        )
+
     if not file.filename:
         raise HTTPException(status_code=400, detail="No file provided")
 

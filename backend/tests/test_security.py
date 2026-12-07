@@ -51,6 +51,55 @@ class TestUploadSecurity:
         assert resp.status_code == 400
 
 
+class TestUploadRateLimit:
+    """Regression: uploads are capped per user per hour (RATE_LIMIT_UPLOAD_PER_HOUR).
+
+    The cap runs before the file is parsed, so a deliberately invalid payload
+    exercises the limiter without writing anything to the upload store.
+    """
+
+    @staticmethod
+    def _upload(test_client, cookies, csrf):
+        return test_client.post(
+            "/api/resume/upload",
+            cookies=cookies,
+            headers={"X-CSRF-Token": csrf},
+            files={"file": ("cv.pdf", io.BytesIO(b"not-a-pdf"), "application/pdf")},
+        )
+
+    def test_upload_limit_trips_after_hourly_cap(self, test_client):
+        from config import RATE_LIMIT_UPLOAD_PER_HOUR
+
+        cookies, csrf = _login(test_client, "uploadlimit1@example.com")
+
+        codes = [
+            self._upload(test_client, cookies, csrf).status_code
+            for _ in range(RATE_LIMIT_UPLOAD_PER_HOUR)
+        ]
+        # Rejected content still counts against the limit.
+        assert codes == [400] * RATE_LIMIT_UPLOAD_PER_HOUR, codes
+
+        resp = self._upload(test_client, cookies, csrf)
+        assert resp.status_code == 429, resp.text
+        assert "upload limit" in resp.json()["detail"].lower()
+
+    def test_upload_limit_is_per_user(self, test_client):
+        from config import RATE_LIMIT_UPLOAD_PER_HOUR
+        from fastapi.testclient import TestClient as TC
+        from main import app
+
+        cookies_a, csrf_a = _login(test_client, "uploadlimit2@example.com")
+        for _ in range(RATE_LIMIT_UPLOAD_PER_HOUR + 1):
+            self._upload(test_client, cookies_a, csrf_a)
+        assert self._upload(test_client, cookies_a, csrf_a).status_code == 429
+
+        # A different account is not penalised for another user's uploads.
+        other = TC(app)
+        cookies_b, csrf_b = _login(other, "uploadlimit3@example.com")
+        resp = self._upload(other, cookies_b, csrf_b)
+        assert resp.status_code == 400, resp.text
+
+
 class TestTokenEncryption:
     """Test Fernet token encryption for Gmail tokens."""
 

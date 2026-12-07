@@ -195,15 +195,6 @@ function LoginForm() {
           </Link>
         </motion.p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.5 }}
-          className="mt-8 p-4 border border-[var(--border-primary)] rounded-sm bg-[var(--bg-hover)]"
-        >
-          <p className="text-[10px] text-[var(--text-muted)] mb-1.5 uppercase tracking-wider">Demo credentials</p>
-          <p className="text-xs text-[var(--text-tertiary)] font-mono">demo@rolio.com / password</p>
-        </motion.div>
           </div>
         </AnimatedBorder>
       </motion.div>

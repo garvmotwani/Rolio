@@ -6,7 +6,8 @@ uvicorn[standard]==0.24.0
 sqlalchemy==2.0.23
 # PyJWT replaces python-jose (PYSEC-2025-185 has no fixed release; ecdsa
 # advisory is unfixable in the 0.19 line). API-compatible for our HS256 use.
-PyJWT==2.13.0
+# 2.15.x clears the 2026 advisory set (incl. GHSA-pxh4-856f-4h89, fixed 2.14.0).
+PyJWT==2.15.1
 passlib[bcrypt]==1.7.4
 python-multipart==0.0.32
 python-dotenv==1.2.3
